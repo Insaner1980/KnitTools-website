@@ -280,6 +280,8 @@ const faqItems = [
 </PageLayout>
 
 <script>
+  import { matchesMetricNeedleSize } from "../../lib/toolSearch";
+
   const searchInput = document.getElementById(
     "needle-search",
   ) as HTMLInputElement | null;
@@ -334,7 +336,7 @@ const faqItems = [
               ? uk === query
               : targetCol === "jp"
                 ? jp === query
-                : mm.startsWith(query) ||
+                : matchesMetricNeedleSize(mm, query) ||
                   us === query ||
                   uk === query ||
                   jp === query;

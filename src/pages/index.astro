@@ -23,8 +23,9 @@ import {
   SITE_URL,
 } from "../config/brand";
 
+const renderedAtMs = Date.now();
 const phase = getLaunchPhase(
-  Date.now(),
+  renderedAtMs,
   PRICING.launchStartMs,
   PRICING.launchEndMs,
 );
@@ -83,7 +84,8 @@ const jsonLd = {
   <script
     is:inline
     type="application/ld+json"
-    data-pricing-schema
+    data-pricing-schema={phase}
+    data-pricing-rendered-at={renderedAtMs}
     data-launch-offers={JSON.stringify(getStructuredOffers("launch"))}
     data-permanent-offers={JSON.stringify(getStructuredOffers("permanent"))}
     set:html={JSON.stringify(jsonLd)}

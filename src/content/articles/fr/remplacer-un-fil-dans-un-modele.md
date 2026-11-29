@@ -94,8 +94,8 @@ Avant d'acheter :
 Après l'achat de fil pour l'échantillon :
 
 6. Tricote le point indiqué, à plat ou en rond comme l'ouvrage, en commençant par les aiguilles conseillées.
-7. Lave et bloque selon les consignes du fil et l'entretien prévu. Laisse sécher complètement.
-8. Compare mailles et rangs dans l'état demandé et évalue le tissu. Change d'aiguilles seulement si les mesures et le tissu conviennent ensemble ; sinon, choisis un autre fil.
+7. Si le modèle indique une densité avant lavage, mesure l’échantillon et note les valeurs avant de le laver. Lave-le et bloque-le selon les consignes du fil et l’entretien prévu. Laisse-le sécher complètement avant d’évaluer le tissu.
+8. Utilise les valeurs notées avant lavage si le modèle les demande. Sinon, mesure l’échantillon lavé et sec. Compare les mesures à celles du modèle et évalue le tissu après la finition. Si les mesures diffèrent, essaie une autre taille d’aiguilles et tricote un nouvel échantillon. Vérifie à nouveau les mesures et le tissu. Choisis un autre fil si l’un des deux ne convient toujours pas.
 
 ## FAQ
 

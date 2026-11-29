@@ -1,4 +1,5 @@
 ---
+import { getAbbreviationSearchTerms } from "../../lib/toolSearch";
 import AppCta from "../../components/AppCta.astro";
 import KnitPhoto from "../../components/KnitPhoto.astro";
 import { getToolSwatch } from "../../lib/knitwork";
@@ -291,7 +292,7 @@ const faqs = [
               abbreviations.map((item) => (
                 <li
                   class="abbr-row"
-                  data-abbr={item.abbr.toLowerCase()}
+                  data-abbr={getAbbreviationSearchTerms(item.abbr)}
                   data-def={item.def.toLowerCase()}
                   data-cats={item.categories.join(" ")}
                   data-catlabels={item.categories
@@ -305,8 +306,12 @@ const faqs = [
             }
           </ul>
 
-          <p class="no-results" id="no-results" hidden>
-            No matching abbreviations found.
+          <p
+            class="no-results"
+            id="no-results"
+            role="status"
+            data-empty-message="No matching abbreviations found."
+          >
           </p>
         </div>
       </div>
@@ -563,7 +568,8 @@ const faqs = [
       if (isVisible) visibleCount += 1;
     });
 
-    noResults.hidden = visibleCount > 0;
+    noResults.textContent =
+      visibleCount > 0 ? "" : (noResults.dataset.emptyMessage ?? "");
   };
 
   searchInput?.addEventListener("input", applyFilters);
@@ -690,7 +696,7 @@ const faqs = [
     line-height: 1.55;
   }
 
-  .no-results {
+  .no-results:not(:empty) {
     font-family: var(--body-ed);
     font-style: italic;
     color: var(--terracotta);

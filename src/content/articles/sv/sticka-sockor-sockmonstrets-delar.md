@@ -96,7 +96,7 @@ Magic loop använder en lång rundsticka, ofta cirka 80 cm eller längre, **mät
 
 Med två rundstickor av samma tjocklek håller varje sticka en del av sockans maskor. Sticka dessa med **samma rundstickas båda spetsar**, medan den andra vilar. Håll reda på hälens och ovansidans gränser även om de inte sammanfaller med stickbytena.
 
-Välj stickstorlek efter mönstrets mask- och varvfasthet och ett lämpligt socktyg. [Sticka en provlapp](/sv/artiklar/sticka-provlapp-steg-for-steg/) runt, tvätta och torka enligt banderollen och mät utan att sträcka den. En viss stickstorlek eller banderollens stickfasthet bestämmer inte alla sockors passform.
+Välj stickstorlek efter mönstrets mask- och varvfasthet och ett lämpligt socktyg. [Sticka en provlapp](/sv/artiklar/sticka-provlapp-steg-for-steg/) runt och mät den utan att sträcka i det skick mönstret anger. Om mönstret inte anger något, behandla provlappen som den färdiga sockan. En viss stickstorlek eller banderollens stickfasthet bestämmer inte alla sockors passform.
 
 ## Kunskaper du behöver innan du börjar
 

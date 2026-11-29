@@ -144,7 +144,7 @@ Es gibt keine verlässliche Durchschnittszeit: Breite, Länge, Garn und Übung b
 Ja. Wähle zum Garn empfohlene Nadeln, stricke eine kraus rechte Maschenprobe und berechne die Maschenzahl für deine gewünschte Breite. Prüfe auch den Garnbedarf; dieselbe Maschenzahl ergibt mit anderer Garnstärke nicht denselben Schal.
 
 **Was, wenn ich einen Fehler mache?**
-Eine rein optische Unregelmäßigkeit kann bleiben; sichere eine verlorene offene Masche vor dem Weiterstricken. Wenn du eine Masche fallen lässt und es sofort merkst, setz sie zurück auf die linke Nadel. Wenn sie mehrere Reihen nach unten gelaufen ist, zeigt der [Guide zu fallengelassenen Maschen](/de/artikel/fallengelassene-maschen-retten-ohne-aufzuribbeln/), wie du sie mit einer Häkelnadel wieder hochholst.
+Eine rein optische Unregelmäßigkeit kann bleiben; sichere eine verlorene offene Masche vor dem Weiterstricken. Ist die Masche noch nicht aufgelöst, hebe eine ungestrickte Masche zurück auf die linke Nadel und eine gerade gestrickte Masche auf die rechte Nadel. Wenn sie mehrere Reihen nach unten gelaufen ist, zeigt der [Guide zu fallengelassenen Maschen](/de/artikel/fallengelassene-maschen-retten-ohne-aufzuribbeln/), wie du sie mit einer Häkelnadel wieder hochholst.
 
 **Das Garn ist mitten im Schal gerissen. Was jetzt?**
 Behandle es wie ein neues Knäuel. Wenn genug Faden da ist, ribble bis zum Reihenanfang zurück und setz dort neu an. Wenn nicht, setz an der Bruchstelle an, lass an beiden Enden etwa 15 cm hängen und vernähe sie beim Fertigstellen. Verlass dich nicht auf einen Knoten, um den Schal zusammenzuhalten. Löse an der Bruchstelle genügend Maschen, damit ein vernähbares Fadenende bleibt.

@@ -85,7 +85,7 @@ Et udskifteligt rundpindesæt er værd at overveje, når du ved, hvilke størrel
 
 Ujævne masker er almindelige i starten. Øv dig i at føre garnet jævnt og forme maskerne på pindens jævntykke skaft, ikke kun på spidsen. Øvelse og valg af størrelse til den rette strikkefasthed er dog to forskellige opgaver: du må gerne justere størrelsen allerede i første projekt.
 
-Strik prøven i opskriftens angivne mønster med projektets garn og pinde og samme metode, frem og tilbage eller rundt. Lav den større end måleområdet, vask og tør efter garnets og projektets anvisninger, og tæl masker og pinde eller omgange midt på prøven over den afstand, opskriften angiver.
+Strik prøven i opskriftens angivne mønster med projektets garn og pinde og samme metode, frem og tilbage eller rundt. Lav prøven større end måleområdet. Mål den i den tilstand, opskriften angiver, før eller efter vask. Hvis opskriften ikke angiver en tilstand, skal du behandle prøven som det færdige arbejde. Tæl masker og pinde eller omgange midt på prøven over den angivne afstand.
 
 For mange masker på samme afstand: prøv tykkere pinde. For få: prøv tyndere. Strik og mål igen; et størrelsestrin giver ingen fast ændring. Vurdér også, hvordan strikketøjet føles, og kontrollér højden i pinde eller omgange. Det rette maskeantal alene garanterer ikke egnet strikketøj eller pasform: færdige mål og bevægelsesrum skal også passe.
 

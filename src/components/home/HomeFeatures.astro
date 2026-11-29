@@ -107,8 +107,9 @@ const [first] = features;
                   class="stripe-btn"
                   type="button"
                   id={`stripe-${feature.id}`}
-                  aria-expanded={index === 0 ? "true" : "false"}
+                  aria-expanded="true"
                   aria-controls={`panel-${feature.id}`}
+                  disabled
                 >
                   <span class="stripe-label">{feature.button}</span>
                 </button>
@@ -117,7 +118,6 @@ const [first] = features;
                   id={`panel-${feature.id}`}
                   role="region"
                   aria-labelledby={`stripe-${feature.id}`}
-                  inert={index !== 0}
                 >
                   <div>
                     <div class="stripe-body">

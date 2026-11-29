@@ -252,6 +252,8 @@ const faqs = [
 </LocalizedToolPage>
 
 <script>
+  import { matchesMetricNeedleSize } from "../../../lib/toolSearch";
+
   const searchInput = document.getElementById(
     "needle-search",
   ) as HTMLInputElement | null;
@@ -307,7 +309,7 @@ const faqs = [
               ? normalizeNumber(uk) === normalizedQuery
               : targetCol === "jp"
                 ? normalizeNumber(jp) === normalizedQuery
-                : normalizeNumber(mm).startsWith(normalizedQuery) ||
+                : matchesMetricNeedleSize(mm, normalizedQuery) ||
                   normalizeNumber(us) === normalizedQuery ||
                   normalizeNumber(uk) === normalizedQuery ||
                   normalizeNumber(jp) === normalizedQuery;

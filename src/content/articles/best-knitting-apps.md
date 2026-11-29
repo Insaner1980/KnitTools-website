@@ -43,14 +43,14 @@ A note on who wrote this: knittoolsapp.com is made by Finnvek, the developer of 
 
 “Not listed” means the store listing doesn't mention the feature. It may still be there, so check the app itself if it matters to you.
 
-| App             | Multiple counters | PDF patterns               | Ravelry                | Yarn stash       | Offline          | Voice control |
-| --------------- | ----------------- | -------------------------- | ---------------------- | ---------------- | ---------------- | ------------- |
-| KnitTools       | Pro               | Yes, with reading line     | Sign-in, PDF downloads | Pro              | Yes              | No            |
-| knitCompanion   | Yes               | Yes, markup in paid tier   | Link to Ravelry        | Not listed       | Yes              | Paid, on iOS  |
-| My Row Counter  | Yes               | Yes, with annotations      | Search and library     | Not listed       | Not listed       | Yes           |
-| Stash2Go II     | Yes               | Yes, with markers          | Full Ravelry app       | Yes              | Yes, syncs later | Not listed    |
-| Pocket Knitting | Yes               | Import PDF or image        | In Ravelry's directory | Yarn per project | Not listed       | Not listed    |
-| Ribblr          | Inside ePatterns  | Converts PDFs to ePatterns | Not listed             | Not listed       | Not listed       | Not listed    |
+| App             | Multiple counters | PDF patterns                                    | Ravelry                | Yarn stash       | Offline          | Voice control |
+| --------------- | ----------------- | ----------------------------------------------- | ---------------------- | ---------------- | ---------------- | ------------- |
+| KnitTools       | Pro               | Yes, with reading line                          | Sign-in, PDF downloads | Pro              | Yes              | No            |
+| knitCompanion   | Yes               | Yes, markup in paid tier                        | Link to Ravelry        | Not listed       | Yes              | Paid, on iOS  |
+| My Row Counter  | Yes               | Yes, with annotations                           | Search and library     | Not listed       | Not listed       | Yes           |
+| Stash2Go II     | Yes               | Yes, with markers                               | Full Ravelry app       | Yes              | Yes, syncs later | Not listed    |
+| Pocket Knitting | Yes               | Import PDF or image                             | In Ravelry's directory | Yarn per project | Not listed       | Not listed    |
+| Ribblr          | Inside ePatterns  | Gold/Platinum: attach PDFs or convert with Gems | Not listed             | Not listed       | Not listed       | Not listed    |
 
 ## KnitTools
 
@@ -90,7 +90,7 @@ You need a Ravelry account, and the free version shows ads. According to the lis
 
 [Ribblr](https://ribblr.com/) is a pattern platform first and a tracking app second. Its interactive ePatterns show your chosen size, track your progress and include video tutorials, and you can buy from independent designers or sell your own. The Ribbuild tool turns PDF patterns into ePatterns.
 
-The free version has ads and a daily limit on claiming free patterns; Ribblr+ memberships remove both. Ribblr's tools work best on patterns in its own format; a PDF bought elsewhere has to be converted first.
+The free version has ads and a daily limit on claiming free patterns; Ribblr+ memberships remove both. To bring in a PDF from outside Ribblr, you need Ribblr+ Gold or Platinum. Members can attach the original PDF to a pattern or spend Gems to import it as an interactive ePattern. See [Ribblr's PDF import guide](https://ribblr.com/help/general-ribblr-how-can-i-upload-pdf-patterns-and-convert-them-to-ribblr-epatterns).
 
 ## Ravelry
 

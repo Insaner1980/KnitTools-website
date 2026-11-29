@@ -94,8 +94,8 @@ Vor dem Kauf:
 Nach dem Kauf einer Garnprobe:
 
 6. Strick im angegebenen Muster, in Reihen oder Runden wie das Projekt. Beginne mit den empfohlenen Nadeln.
-7. Wasch und spanne entsprechend der Garnpflege und der vorgesehenen Behandlung des fertigen Stücks. Lass die Probe vollständig trocknen.
-8. Vergleiche Maschen und Reihen im vorgeschriebenen Zustand und beurteile das Gestrick. Ändere die Nadelstärke nur, wenn beides passt; wähle sonst ein anderes Garn.
+7. Gibt die Anleitung eine ungewaschene Maschenprobe vor, miss die Probe und notiere die Werte vor dem Waschen. Wasche und spanne die Probe entsprechend der Garnpflege und der vorgesehenen Behandlung des fertigen Stücks. Lass sie vor der Beurteilung des Gestricks vollständig trocknen.
+8. Verwende die notierten Werte, wenn die Anleitung eine ungewaschene Maschenprobe vorgibt. Miss sonst die gewaschene, trockene Probe. Vergleiche die Werte mit der Anleitung und beurteile das fertige Gestrick. Stimmt die Maschenprobe nicht, probiere eine andere Nadelstärke und stricke eine weitere Probe. Prüfe die Maße und das Gestrick erneut. Wähle ein anderes Garn, wenn eines von beidem weiterhin nicht passt.
 
 ## FAQ
 

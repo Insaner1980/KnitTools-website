@@ -212,9 +212,10 @@ const initCaption = (reel: HTMLVideoElement) => {
 
 /* ---------- Aukeavat nauhat: yksi kerrallaan auki, ja auki oleva vaihtaa puhelimen videon ---------- */
 const initStripes = (reduced: boolean) => {
-  const stripes = [...document.querySelectorAll<HTMLElement>(".stripe")];
+  const menu = document.querySelector<HTMLElement>(".stripes-menu");
   const video = document.getElementById("feature-video");
-  if (!(video instanceof HTMLVideoElement) || stripes.length === 0) return;
+  if (!menu || !(video instanceof HTMLVideoElement)) return;
+  const stripes = [...menu.querySelectorAll<HTMLElement>(".stripe")];
 
   const open = (selected: HTMLElement) => {
     stripes.forEach((stripe) => {
@@ -235,6 +236,11 @@ const initStripes = (reduced: boolean) => {
   stripes.forEach((stripe, index) => {
     const button = stripe.querySelector<HTMLButtonElement>(".stripe-btn");
     if (!button) return;
+    const isOpen = stripe.classList.contains("is-open");
+    const panel = stripe.querySelector<HTMLElement>(".stripe-panel");
+    if (panel) panel.inert = !isOpen;
+    button.setAttribute("aria-expanded", String(isOpen));
+    button.disabled = false;
     button.addEventListener("click", () => {
       if (!stripe.classList.contains("is-open")) open(stripe);
     });
@@ -255,6 +261,7 @@ const initStripes = (reduced: boolean) => {
       stripes[target].querySelector<HTMLElement>(".stripe-btn")?.focus();
     });
   });
+  menu.dataset.accordionReady = "";
 };
 
 export const initHome = () => {

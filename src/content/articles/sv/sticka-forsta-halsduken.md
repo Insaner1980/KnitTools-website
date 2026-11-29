@@ -150,7 +150,7 @@ Det finns ingen tillförlitlig genomsnittstid: längd, bredd, garn och vana påv
 Ja. Välj stickor som rekommenderas för garnet, gör en provlapp i rätstickning och beräkna maskantalet från önskad bredd. Kontrollera även garnåtgången; samma maskantal ger inte samma halsduk med en annan garntjocklek.
 
 **Vad händer om jag gör fel?**
-En kosmetisk ojämnhet kan vara kvar; säkra en tappad öppen maska innan du fortsätter. Om du tappar en maska och ser det direkt, sätt tillbaka den på vänster sticka. Om den har repat upp sig flera varv nedåt visar [guiden till tappade maskor](/sv/artiklar/fixa-tappade-maskor-utan-att-repa-upp/) hur du lyfter upp den igen med en virknål.
+En kosmetisk ojämnhet kan vara kvar; säkra en tappad öppen maska innan du fortsätter. Om maskan ännu inte har repat upp sig, sätt tillbaka en ostickad maska på vänster sticka och en nyss stickad maska på höger sticka. Om den har repat upp sig flera varv nedåt visar [guiden till tappade maskor](/sv/artiklar/fixa-tappade-maskor-utan-att-repa-upp/) hur du lyfter upp den igen med en virknål.
 
 **Garnet gick av mitt i halsduken. Vad gör jag?**
 Behandla det som ett garnbyte. Om garnänden räcker, repa tillbaka till början av varvet och skarva där. Om inte, skarva där brottet hände, lämna ungefär 15 cm garnände på båda sidor och fäst dem i avslutningen. Lita inte på en knut som konstruktion. Repa upp tillräckligt många maskor vid brottet för att få en garnände som går att fästa.

@@ -150,7 +150,7 @@ Det finnes ingen pålitelig gjennomsnittstid: bredde, lengde, garn og øvelse p�
 Ja. Velg pinner anbefalt til garnet, strikk en prøvelapp i rillestrikk og beregn maskeantallet fra ønsket bredde. Sjekk også garnmengden; samme maskeantall gir ikke samme skjerf med en annen garntykkelse.
 
 **Hva hvis jeg gjør en feil?**
-En kosmetisk ujevnhet kan bli værende; sikre en mistet åpen maske før du fortsetter. Hvis du mister en maske og ser det med en gang, sett den tilbake på venstre pinne. Hvis den har raknet flere pinner ned, viser [guiden til mistede masker](/no/artikler/redde-mistede-masker-uten-a-rekke-opp/) hvordan du løfter den opp igjen med en heklenål.
+En kosmetisk ujevnhet kan bli værende; sikre en mistet åpen maske før du fortsetter. Hvis masken ennå ikke har raknet, sett en ustrikket maske tilbake på venstre pinne og en nettopp strikket maske på høyre pinne. Hvis den har raknet flere pinner ned, viser [guiden til mistede masker](/no/artikler/redde-mistede-masker-uten-a-rekke-opp/) hvordan du løfter den opp igjen med en heklenål.
 
 **Garnet røk midt i skjerfet. Hva gjør jeg?**
 Behandle det som et garnskifte. Hvis garnenden rekker, rekk opp tilbake til begynnelsen av pinnen og sett til nytt garn der. Hvis ikke, skjøt der bruddet skjedde, la det være omtrent 15 cm garnende på begge sider og fest dem i ferdigstillingen. Ikke stol på en knute som konstruksjon. Rekk opp nok masker ved bruddet til at du får en garnende som kan festes.

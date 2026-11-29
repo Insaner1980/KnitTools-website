@@ -11,6 +11,7 @@ import {
   readSitemapUrls,
   auditRobotsText,
   routeFromHtmlPath,
+  runAudit,
 } from "./seo-audit.mjs";
 
 test("text extraction handles markup, nested delimiters and literal entities", () => {
@@ -38,6 +39,57 @@ test("routeFromHtmlPath maps dist index files to stable public routes", () => {
     "/da/artikler/",
   );
   assert.equal(routeFromHtmlPath("dist/404.html", "dist"), "/404.html");
+});
+
+test("link audits resolve relative targets from their page and keep anchor attributes separate", () => {
+  const page = extractPageData({
+    htmlPath: "dist/articles/current/index.html",
+    route: "/articles/current/",
+    siteUrl: "https://knittoolsapp.com",
+    html: `
+      <a href="../next/index.html"><span title="Next">Next article</span></a>
+      <a href="/404.html">Error page</a>
+      <a href="/index.html">Home</a>
+      <a href="../missing.html">Missing document</a>
+      <a href="../broken%zz/">Invalid URL</a>
+      <img src="photo.webp" alt="Article photo">
+      <script type="application/ld+json">{"name":"&quot;quoted&quot;"}</script>
+    `,
+  });
+  assert.equal(page.links[0].raw, "../next/index.html");
+  assert.equal(page.links[0].attrs.title, undefined);
+  assert.equal(JSON.parse(page.jsonLd[0]).name, "&quot;quoted&quot;");
+  const result = auditPages({
+    pages: [page],
+    existingRoutes: new Set(["/", "/404.html", page.route, "/articles/next/"]),
+    existingAssetPaths: new Set(["/articles/current/photo.webp"]),
+    sitemapUrls: new Set([page.url]),
+  });
+  assert.deepEqual(
+    result.issues
+      .filter(({ code }) => code === "broken-internal-link")
+      .map(({ target }) => target)
+      .sort(),
+    ["../broken%zz/", "../missing.html"],
+  );
+  assert.ok(
+    !result.issues.some(({ code }) => code === "broken-internal-asset"),
+  );
+});
+
+test("a missing or empty build fails before writing audit reports", (context) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "seo-empty-build-"));
+  context.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const jsonReport = path.join(dir, "result.json");
+  const markdownReport = path.join(dir, "result.md");
+  for (const distDir of [dir, path.join(dir, "missing")]) {
+    assert.throws(
+      () => runAudit({ distDir, jsonReport, markdownReport }),
+      /No HTML files/,
+    );
+  }
+  assert.ok(!fs.existsSync(jsonReport));
+  assert.ok(!fs.existsSync(markdownReport));
 });
 
 test("404 page offers helpful recovery links without redirecting", () => {

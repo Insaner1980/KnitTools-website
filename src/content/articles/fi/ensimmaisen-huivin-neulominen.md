@@ -149,7 +149,7 @@ Tälle työlle ei ole luotettavaa keskimääräistä valmistumisaikaa: leveys, p
 Kyllä. Valitse langalle suositellut puikot, neulo aina oikein -mallitilkku ja laske silmukkamäärä tavoiteleveyden mukaan. Tarkista myös menekki; eri vahvuinen lanka ei tee samalla silmukkamäärällä samankokoista huivia.
 
 **Mitä jos teen virheen?**
-Kosmeettisen epätasaisuuden voi jättää; ota pudonnut avoin silmukka talteen ennen jatkamista. Jos pudotat silmukan ja huomaat sen heti, nosta se takaisin vasemmalle puikolle. Jos silmukka on purkautunut useamman kerroksen alas, [pudonneen silmukan opas](/fi/artikkelit/pudonneen-silmukan-korjaaminen/) näyttää, miten se nostetaan takaisin virkkuukoukulla.
+Kosmeettisen epätasaisuuden voi jättää; ota pudonnut avoin silmukka talteen ennen jatkamista. Jos silmukka ei ole vielä purkautunut, nosta neulomaton silmukka takaisin vasemmalle puikolle ja juuri neulottu silmukka oikealle puikolle. Jos silmukka on purkautunut useamman kerroksen alas, [pudonneen silmukan opas](/fi/artikkelit/pudonneen-silmukan-korjaaminen/) näyttää, miten se nostetaan takaisin virkkuukoukulla.
 
 **Lanka katkesi kesken huivin. Mitä teen?**
 Käsittele sitä uuden langan liittämisenä. Jos lankaa riittää, pura kerroksen alkuun ja liitä uusi lanka reunassa. Jos ei riitä, liitä lanka katkeamiskohdassa, jätä molemmista päistä noin 15 cm langanpäät ja päättele ne viimeistelyssä. Älä luota solmuun huivin rakenteena. Pura katkeamiskohdasta tarpeeksi silmukoita, jotta saat liitokseen pääteltävän langanpään.

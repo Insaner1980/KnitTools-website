@@ -1,4 +1,5 @@
 ---
+import { getAbbreviationSearchTerms } from "../../lib/toolSearch";
 import LocalizedToolPage from "../LocalizedToolPage.astro";
 import { danishToolAlternates, danishToolRoutes } from "../../i18n/danishTools";
 
@@ -448,7 +449,7 @@ const faqs = [
           abbreviations.map((item) => (
             <li
               class="abbr-row"
-              data-abbr={item.abbr.toLowerCase()}
+              data-abbr={getAbbreviationSearchTerms(item.abbr)}
               data-def={item.def.toLowerCase()}
               data-search={item.search.toLowerCase()}
               data-cats={item.categories.join(" ")}
@@ -463,8 +464,12 @@ const faqs = [
         }
       </ul>
 
-      <p class="no-results" id="no-results" hidden>
-        Ingen passende forkortelser fundet.
+      <p
+        class="no-results"
+        id="no-results"
+        role="status"
+        data-empty-message="Ingen passende forkortelser fundet."
+      >
       </p>
     </div>
   </div>
@@ -686,7 +691,8 @@ const faqs = [
       if (visible) visibleCount++;
     });
 
-    noResults.hidden = visibleCount > 0;
+    noResults.textContent =
+      visibleCount > 0 ? "" : (noResults.dataset.emptyMessage ?? "");
   }
 
   searchInput?.addEventListener("input", applyFilters);

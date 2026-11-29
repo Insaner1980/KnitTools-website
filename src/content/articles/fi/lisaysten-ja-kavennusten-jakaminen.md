@@ -103,7 +103,7 @@ Jos ohje sanoo vain "lisää", valinta on sinun. Menetelmät käyttäytyvät vä
 
 Jätä ohjeessa varatut reunus- tai saumasilmukat muotoilun ulkopuolelle. Neulo ensin alkureunus, tee muotoilu käytettäville silmukoille ja neulo loppureunus. Yllä olevan symmetrisen 80 silmukan esimerkin 5 silmukan päät kuuluvat 80 silmukan jakoon; erillistä reunusta ei ole varattu.
 
-Jos kerroksella on 76 silmukkaa ja kummassakin päässä varataan 2, käytettäviä silmukoita on 76 − 4 = 72. Kahdeksalle M1-lisäykselle 72 / 8 = 9. Neulo `2 o, *M1, 9 o; tee tähdestä alkava jakso yhteensä 8 kertaa, 2 o`. Toisto kuluttaa 9 silmukkaa ja tuottaa 10. Yhteensä kuluu 2 + 8 × 9 + 2 = 76 ja syntyy 2 + 8 × 10 + 2 = 84 silmukkaa. Viimeisen M1:n jälkeen on vielä 11 alkuperäistä silmukkaa. Varatut reunasilmukat säilyvät, mutta päätyvälit eivät ole symmetriset.
+Jos kerroksella on 76 silmukkaa ja kummassakin päässä varataan 2, käytettäviä silmukoita on 76 − 4 = 72. Kahdeksalle M1-lisäykselle 72 / 8 = 9. Neulo ensin 2 reunasilmukkaa ja 4 käytettävää silmukkaa. Tee M1, toista sitten `9 o, M1` seitsemän kertaa ja neulo lopuksi 5 käytettävää silmukkaa ja 2 reunasilmukkaa. Näin käytetään 2 + 4 + 7 × 9 + 5 + 2 = 76 alkuperäistä silmukkaa ja lisätään 8 silmukkaa. Lopussa silmukoita on 84.
 
 ## Kun muotoilukohta osuu nurjaan silmukkaan
 

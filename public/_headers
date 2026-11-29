@@ -40,14 +40,23 @@
 /brand/*
   Cache-Control: public, max-age=2592000
 
-/*.webp
+/media/*.webp
   Cache-Control: public, max-age=2592000
 
-/*.ico
+/media/*.png
   Cache-Control: public, max-age=2592000
 
-/*.svg
+/favicon.*
   Cache-Control: public, max-age=2592000
 
-/*.png
+/android-chrome-*.png
+  Cache-Control: public, max-age=2592000
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=2592000
+
+/coming-soon-badge.png
+  Cache-Control: public, max-age=2592000
+
+/logo.webp
   Cache-Control: public, max-age=2592000

@@ -105,10 +105,12 @@ const dateLocale =
 const formattedUpdated = updatedDate?.toLocaleDateString(dateLocale, {
   year: "numeric",
   month: "long",
+  timeZone: "UTC",
 });
 const formattedPublished = publishDate.toLocaleDateString(dateLocale, {
   year: "numeric",
   month: "long",
+  timeZone: "UTC",
 });
 const dateLabel = formattedUpdated
   ? `${t("updated")} ${formattedUpdated}`

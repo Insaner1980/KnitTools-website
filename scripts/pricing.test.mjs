@@ -71,19 +71,22 @@ test("built landing page renders the configured phase and matching structured pr
       return "";
     return node.value ?? node.childNodes?.map(visibleText).join(" ") ?? "";
   };
+  const schema = nodes.find(
+    (node) => attribute(node, "data-pricing-schema") !== undefined,
+  );
+  const renderedAtMs = Number(attribute(schema, "data-pricing-rendered-at"));
+  assert.ok(Number.isSafeInteger(renderedAtMs) && renderedAtMs > 0);
   const phase = pricing.getLaunchPhase(
-    Date.now(),
+    renderedAtMs,
     pricing.PRICING.launchStartMs,
     pricing.PRICING.launchEndMs,
   );
+  assert.equal(attribute(schema, "data-pricing-schema"), phase);
   const pricePhase = pricing.getPricePhase(phase);
   const currentPrice = nodes.find(
     (node) => attribute(node, "data-current-price") !== undefined,
   );
   assert.equal(visibleText(currentPrice).trim(), pricing.getPrice(pricePhase));
-  const schema = nodes.find(
-    (node) => attribute(node, "data-pricing-schema") !== undefined,
-  );
   const data = JSON.parse(schema.childNodes[0].value);
   const app = data["@graph"].find(
     (item) => item["@type"] === "SoftwareApplication",
