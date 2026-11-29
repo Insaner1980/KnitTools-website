@@ -85,7 +85,7 @@ Ett utbytbart rundsticksset är värt att överväga när du vet vilka storlekar
 
 Ojämna maskor är vanliga i början. Öva på att mata fram garnet jämnt och forma maskorna på stickans jämntjocka skaft, inte bara på spetsen. Övning och val av storlek för rätt stickfasthet är ändå två olika saker: du får justera storleken redan i första projektet.
 
-Sticka provlappen i det angivna strukturmönstret med projektets garn och stickor och med samma metod, fram och tillbaka eller runt. Gör den större än mätytan, tvätta och torka enligt garnets och projektets anvisningar och räkna maskor och varv mitt på provlappen över den sträcka mönstret anger.
+Sticka provlappen i det angivna strukturmönstret med projektets garn och stickor och med samma metod, fram och tillbaka eller runt. Gör provlappen större än mätytan. Mät den i det skick mönstret anger, före eller efter tvätt. Om mönstret inte anger något, behandla provlappen som det färdiga arbetet. Räkna maskor och varv mitt på provlappen över den angivna sträckan.
 
 För många maskor på samma sträcka: prova grövre stickor. För få: prova tunnare. Sticka och mät en ny provlapp; ett storlekssteg ger ingen bestämd ändring. Bedöm också hur det stickade materialet känns och kontrollera varvantalet. Rätt maskantal ensamt garanterar inte lämplig struktur eller passform: färdiga mått och rörelsevidd spelar också roll.
 

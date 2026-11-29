@@ -1,4 +1,5 @@
 ---
+import { getAbbreviationSearchTerms } from "../../../lib/toolSearch";
 import LocalizedToolPage from "../../../components/LocalizedToolPage.astro";
 import { routes } from "../../../i18n/routes";
 
@@ -388,7 +389,7 @@ const faqs = [
   },
   {
     q: "Quelle est la différence entre ssk et skp ?",
-    a: "Les deux diminuent d’une maille et penchent à gauche vues sur l’endroit du jersey. Ssk habituel : glisse deux mailles à l’endroit une par une, puis tricote-les ensemble à l’endroit par les brins arrière. Skp : glisse une maille à l’endroit, tricote une maille endroit et passe la maille glissée par-dessus. Le rendu peut différer ; suis la méthode du modèle.",
+    a: "Le ssk et le skp diminuent d’une maille et penchent à gauche vues sur l’endroit du jersey. Ssk habituel : glisse deux mailles à l’endroit une par une, puis tricote-les ensemble à l’endroit par les brins arrière. Skp : glisse une maille à l’endroit, tricote une maille endroit et passe la maille glissée par-dessus. Le rendu peut différer ; suis la méthode du modèle.",
   },
 ];
 ---
@@ -448,7 +449,7 @@ const faqs = [
           abbreviations.map((item) => (
             <li
               class="abbr-row"
-              data-abbr={item.abbr.toLowerCase()}
+              data-abbr={getAbbreviationSearchTerms(item.abbr)}
               data-def={item.def.toLowerCase()}
               data-search={item.search.toLowerCase()}
               data-cats={item.categories.join(" ")}
@@ -463,8 +464,12 @@ const faqs = [
         }
       </ul>
 
-      <p class="no-results" id="no-results" hidden>
-        Aucune abréviation trouvée.
+      <p
+        class="no-results"
+        id="no-results"
+        role="status"
+        data-empty-message="Aucune abréviation trouvée."
+      >
       </p>
     </div>
   </div>
@@ -700,7 +705,8 @@ const faqs = [
       if (visible) visibleCount++;
     });
 
-    noResults.hidden = visibleCount > 0;
+    noResults.textContent =
+      visibleCount > 0 ? "" : (noResults.dataset.emptyMessage ?? "");
   }
 
   searchInput?.addEventListener("input", applyFilters);

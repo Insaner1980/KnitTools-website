@@ -94,8 +94,8 @@ Før du køber:
 Efter køb af prøvegarn:
 
 6. Strik prøven i det angivne maskemønster, frem og tilbage eller rundt som projektet. Begynd med de anbefalede pinde.
-7. Vask og blok, som garnet tåler og det færdige arbejde skal plejes. Lad prøven tørre helt.
-8. Sammenlign både masker og pinde eller omgange efter den krævede behandling, og vurder stoffet. Skift kun pindestørrelse, hvis både strikkefasthed og stof fungerer; vælg ellers et andet garn.
+7. Hvis opskriften angiver strikkefasthed før vask, skal du måle prøven først. Vask og blok prøven, som garnet tåler og det færdige arbejde skal plejes. Lad den tørre helt, før du vurderer stoffet.
+8. Mål strikkefastheden i masker og pinde eller omgange i den tilstand, opskriften angiver, og vurder stoffet. Hvis strikkefastheden afviger, så prøv en anden pindestørrelse og strik en ny prøve. Tjek strikkefastheden og stoffet igen. Vælg et andet garn, hvis et af dem stadig ikke passer.
 
 ## FAQ
 

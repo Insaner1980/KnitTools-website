@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { cleanBody } from "./migrate-articles.mjs";
+import { fileURLToPath } from "node:url";
+import { cleanBody, extractMetadata } from "./migrate-articles.mjs";
 
 test("body cleanup removes comments and the opening H1 while preserving Markdown", () => {
   assert.equal(
@@ -18,6 +20,36 @@ test("body cleanup removes comments reconstructed by earlier removals", () => {
   );
   assert.equal(cleaned, "Visible text\n");
   assert.equal(cleanBody(cleaned), cleaned);
+});
+
+test("metadata with an empty title cannot consume the next line", () => {
+  for (const newline of ["\n", "\r\n"]) {
+    const comment = [
+      "<!--",
+      "TITLE TAG: ",
+      " META DESCRIPTION : Description",
+      "-->",
+    ].join(newline);
+    assert.equal(extractMetadata(comment).title, null);
+    assert.equal(extractMetadata(comment).description, "Description");
+  }
+});
+
+test("the migration rejects a missing or invalid single-article selector before reading the vault", () => {
+  const script = fileURLToPath(
+    new URL("./migrate-articles.mjs", import.meta.url),
+  );
+  for (const args of [
+    ["--single"],
+    ["--single", "--dry-run"],
+    ["--single", "5"],
+  ]) {
+    const result = spawnSync(process.execPath, [script, ...args], {
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /--single requires a two-digit article number/);
+  }
 });
 
 const migrationScriptSource = readFileSync(

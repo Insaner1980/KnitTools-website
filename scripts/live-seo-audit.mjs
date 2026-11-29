@@ -9,7 +9,10 @@ import {
   extractPageData,
   normalizeInternalTarget,
   normalizeSiteUrl,
+  parseRobotsTxt,
 } from "./seo-audit.mjs";
+
+export { parseRobotsTxt };
 
 const DEFAULT_SITE_URL = "https://knittoolsapp.com";
 const DEFAULT_JSON_REPORT = "reports/live-seo-audit.json";
@@ -51,36 +54,6 @@ export function routeFromUrl(rawUrl, siteUrl = DEFAULT_SITE_URL) {
     : `${url.pathname}/`;
 }
 
-export function parseRobotsTxt(text) {
-  const sitemapUrls = [];
-  let appliesToAll = false;
-  let disallowsAll = false;
-
-  for (const rawLine of text.split(/\r?\n/)) {
-    const line = rawLine.replace(/#.*/, "").trim();
-    if (!line) continue;
-
-    const [rawKey, ...rawValueParts] = line.split(":");
-    const key = rawKey.trim().toLowerCase();
-    const value = rawValueParts.join(":").trim();
-
-    if (key === "sitemap" && value) {
-      sitemapUrls.push(value);
-    }
-    if (key === "user-agent") {
-      appliesToAll = value === "*";
-    }
-    if (appliesToAll && key === "disallow" && value === "/") {
-      disallowsAll = true;
-    }
-    if (key === "user-agent" && value !== "*") {
-      appliesToAll = false;
-    }
-  }
-
-  return { disallowsAll, sitemapUrls };
-}
-
 export function buildLiveRouteSet(pageUrls, siteUrl = DEFAULT_SITE_URL) {
   const routes = new Set(pageUrls.map((url) => routeFromUrl(url, siteUrl)));
   routes.add(CLOUDFLARE_EMAIL_PROTECTION_ROUTE);
@@ -94,6 +67,9 @@ export async function runLiveAudit({
   markdownReport = DEFAULT_MARKDOWN_REPORT,
   strict = false,
 } = {}) {
+  if (!Number.isInteger(concurrency) || concurrency < 1) {
+    throw new RangeError("Concurrency must be a positive integer.");
+  }
   const normalizedSite = normalizeSiteUrl(siteUrl);
   const issues = [];
 
@@ -294,7 +270,7 @@ async function collectLiveAssets({ concurrency, issues, pages, siteUrl }) {
       { attr: "og:image", raw: page.meta.ogImage },
       { attr: "twitter:image", raw: page.meta.twitterImage },
     ]) {
-      const target = normalizeInternalTarget(source.raw, siteUrl);
+      const target = normalizeInternalTarget(source.raw, siteUrl, page.url);
       if (!target || !path.posix.extname(target.route)) continue;
       assetUrls.set(target.absoluteUrl, {
         route: target.route,
@@ -479,39 +455,27 @@ function addAssetIssue(issues, assetUrl, status) {
 }
 
 async function fetchText(url, init = {}) {
-  const response = await fetchWithTimeout(url, init);
-  const text = response ? await response.text().catch(() => "") : "";
-  return {
-    headers: response?.headers ?? new Headers(),
-    status: response?.status ?? 0,
-    text,
-  };
+  return fetchWithTimeout(url, init, (response) => response.text());
 }
 
 async function fetchStatus(url, init = {}) {
-  const response = await fetchWithTimeout(url, init);
-  return {
-    headers: response?.headers ?? new Headers(),
-    status: response?.status ?? 0,
-  };
+  return fetchWithTimeout(url, init, (response) => response.body?.cancel());
 }
 
-async function fetchWithTimeout(url, init = {}) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+async function fetchWithTimeout(url, init, consumeBody) {
   try {
-    return await fetch(url, {
+    const response = await fetch(url, {
       ...init,
       headers: {
         "user-agent": "KnitTools live SEO audit (+https://knittoolsapp.com)",
         ...(init.headers ?? {}),
       },
-      signal: controller.signal,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
+    const text = await consumeBody(response);
+    return { headers: response.headers, status: response.status, text };
   } catch {
-    return null;
-  } finally {
-    clearTimeout(timeout);
+    return { headers: new Headers(), status: 0, text: "" };
   }
 }
 
@@ -657,7 +621,7 @@ function parseArgs(argv) {
     } else if (arg === "--site") {
       args.siteUrl = argv[++i];
     } else if (arg === "--concurrency") {
-      args.concurrency = Number.parseInt(argv[++i], 10);
+      args.concurrency = Number(argv[++i]);
     } else if (arg === "--json") {
       args.jsonReport = argv[++i];
     } else if (arg === "--markdown") {

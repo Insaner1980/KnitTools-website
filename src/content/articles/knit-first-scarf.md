@@ -140,7 +140,7 @@ There is no reliable average for this project: length, width, yarn, and practice
 Yes. Choose needles recommended for that yarn, swatch in garter stitch, and calculate the cast-on count from your desired width. Recheck the quantity too; a thicker yarn does not make the same stitch count produce the same scarf.
 
 **What if I make a mistake?**
-A cosmetic irregularity can stay; secure a dropped live stitch before continuing. If you drop a stitch and notice immediately, slip it back onto the left needle. If a stitch unravels several rows down, the [dropped stitches guide](/articles/fix-dropped-stitches/) covers laddering it back up with a crochet hook.
+A cosmetic irregularity can stay; secure a dropped live stitch before continuing. If the loop has not unravelled, return an unworked stitch to the left needle or a just-worked stitch to the right needle. If a stitch unravels several rows down, the [dropped stitches guide](/articles/fix-dropped-stitches/) covers laddering it back up with a crochet hook.
 
 **My yarn broke mid-scarf. What do I do?**
 Treat it as a yarn join. If you have enough length, tink back to the start of the row and join the new yarn there. If not, join where the break happened, leave a 6-inch tail on both ends, and weave them in during finishing. Don't rely on a knot to hold the scarf together. Undo enough stitches to leave a usable tail before joining at a break.

@@ -153,7 +153,7 @@ Oui. Choisis des aiguilles recommandées pour le fil, fais un échantillon au po
 
 **Et si je fais une erreur ?**
 
-Une irrégularité purement visuelle peut rester ; sécurise une maille ouverte tombée avant de continuer. Si une maille tombe et que tu la vois tout de suite, remets-la sur l'aiguille gauche. Si elle s'est défaite sur plusieurs rangs, le [guide des mailles tombées](/fr/articles/rattraper-maille-tombee/) explique comment la remonter avec un crochet.
+Une irrégularité purement visuelle peut rester ; sécurise une maille ouverte tombée avant de continuer. Si la maille ne s’est pas encore défaite, remets une maille non tricotée sur l’aiguille gauche et une maille tout juste tricotée sur l’aiguille droite. Si elle s'est défaite sur plusieurs rangs, le [guide des mailles tombées](/fr/articles/rattraper-maille-tombee/) explique comment la remonter avec un crochet.
 
 **Mon fil a cassé au milieu de l'écharpe. Que faire ?**
 

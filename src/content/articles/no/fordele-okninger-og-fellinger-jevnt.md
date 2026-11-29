@@ -104,7 +104,7 @@ Hvis oppskriften bare sier "øk", velger du etter stoffet.
 
 Hold angitte kant- eller sømmasker utenfor fordelingen. Strikk først startkanten, form over de tilgjengelige maskene og strikk sluttkanten. I det symmetriske eksemplet med 80 masker inngår de 5 maskene i hver ende i de 80; ingen egen kant er reservert.
 
-Med 76 masker og 2 reserverte i hver ende gjenstår 76 − 4 = 72. For 8 M1 blir 72 / 8 = 9. Strikk `2 r, *M1, 9 r; strikk fra * totalt 8 ganger, 2 r`. Rapporten bruker 9 masker og gir 10. Totalt brukes 2 + 8 × 9 + 2 = 76, og resultatet er 2 + 8 × 10 + 2 = 84 masker. Etter siste M1 gjenstår 11 opprinnelige masker. Kantmaskene holdes utenfor, men avstandene i endene er ikke symmetriske.
+Med 76 masker og 2 reserverte i hver ende gjenstår 76 − 4 = 72. For 8 M1 blir 72 / 8 = 9. Strikk først de 2 kantmaskene og 4 av de tilgjengelige maskene. Gjør én M1, gjenta deretter `9 r, M1` sju ganger til og strikk til slutt 5 av de tilgjengelige maskene og de 2 kantmaskene. Det bruker 2 + 4 + 7 × 9 + 5 + 2 = 76 opprinnelige masker. Med de 8 økningene ender du på 84 masker.
 
 ## Når formingspunktet havner på en vrang maske
 
@@ -172,5 +172,5 @@ Ja: del antallet masker som skal bort, på 2 for å finne antallet dobbelfelling
 **Kan jeg øke eller felle på samme pinne som en rapport?**
 Bare hvis formingen tar hensyn til motivet og fortsettelsen. Riktig maskeantall eller delelighet med rapportstørrelsen bevarer ikke i seg selv vrangbord, fletter eller hullmønster.
 
-**Oppskriften sier "øk jevnt" og maskeantallet går ikke opp. Gjør jeg feil?**
-Nei. Det er normalt. Resten fordeles ved at noen seksjoner blir én maske lengre enn de andre. Spre de lengre seksjonene utover pinnen i stedet for å samle dem.
+**Hva hvis maskeantallet ikke er delelig med antallet økninger?**
+Fordel de resterende maskene slik at noen seksjoner blir én maske lengre enn de andre. Spre de lengre seksjonene utover pinnen. Hvis selve maskeantallet ikke økte, har du hoppet over en økning eller gjort en annen feil.

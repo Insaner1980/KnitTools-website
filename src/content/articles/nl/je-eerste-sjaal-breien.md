@@ -150,7 +150,7 @@ Er is geen betrouwbare gemiddelde tijd: breedte, lengte, garen en oefening spele
 Ja. Kies naalden die voor het garen worden aanbevolen, brei een proeflapje in ribbelsteek en bereken het aantal steken voor de gewenste breedte. Controleer ook het garenverbruik; hetzelfde aantal steken geeft met een andere garendikte niet dezelfde sjaal.
 
 **Wat als ik een fout maak?**
-Een alleen zichtbare onregelmatigheid mag blijven; vang een gevallen open steek op voordat je verdergaat. Als je een steek laat vallen en het meteen ziet, zet hem terug op de linkernaald. Is een steek meerdere toeren naar beneden gevallen, dan laat de [gids voor gevallen steken](/nl/artikelen/gevallen-steek-ophalen-zonder-uithalen/) zien hoe je hem met een haaknaald weer omhoog haalt.
+Een alleen zichtbare onregelmatigheid mag blijven; vang een gevallen open steek op voordat je verdergaat. Als de steek nog niet is uitgelopen, zet je een ongebreide steek terug op de linkernaald en een net gebreide steek op de rechternaald. Is een steek meerdere toeren naar beneden gevallen, dan laat de [gids voor gevallen steken](/nl/artikelen/gevallen-steek-ophalen-zonder-uithalen/) zien hoe je hem met een haaknaald weer omhoog haalt.
 
 **Mijn garen brak midden in de sjaal. Wat doe ik?**
 Behandel het als nieuw garen aanhechten. Heb je genoeg lengte, haal dan terug tot het begin van de toer en hecht daar het nieuwe garen aan. Lukt dat niet, hecht dan aan waar de breuk zit, laat aan beide kanten ongeveer 15 cm draadstaart hangen en werk die in de afwerking weg. Vertrouw niet op een knoop om de sjaal bij elkaar te houden. Haal bij de breuk genoeg steken uit om een draadstaart te krijgen die je kunt wegwerken.

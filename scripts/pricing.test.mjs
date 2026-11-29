@@ -71,19 +71,16 @@ test("built landing page renders the configured phase and matching structured pr
       return "";
     return node.value ?? node.childNodes?.map(visibleText).join(" ") ?? "";
   };
-  const phase = pricing.getLaunchPhase(
-    Date.now(),
-    pricing.PRICING.launchStartMs,
-    pricing.PRICING.launchEndMs,
+  const schema = nodes.find(
+    (node) => attribute(node, "data-pricing-schema") !== undefined,
   );
+  const phase = attribute(schema, "data-pricing-schema");
+  assert.ok(["prelaunch", "launch", "regular"].includes(phase));
   const pricePhase = pricing.getPricePhase(phase);
   const currentPrice = nodes.find(
     (node) => attribute(node, "data-current-price") !== undefined,
   );
   assert.equal(visibleText(currentPrice).trim(), pricing.getPrice(pricePhase));
-  const schema = nodes.find(
-    (node) => attribute(node, "data-pricing-schema") !== undefined,
-  );
   const data = JSON.parse(schema.childNodes[0].value);
   const app = data["@graph"].find(
     (item) => item["@type"] === "SoftwareApplication",

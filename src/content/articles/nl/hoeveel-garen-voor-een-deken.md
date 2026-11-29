@@ -62,7 +62,7 @@ Dezelfde oppervlakteverhouding helpt bij het aanpassen van een patroon als het b
 
 Lees op het garenlabel hoeveel meter een bol bevat. Deel de totale benodigde meters door de meters per bol en rond naar boven af op hele bollen.
 
-Stel als rekenvoorbeeld dat je 2 000 m nodig hebt en het label 200 m per 100 g aangeeft: 2 000 ÷ 200 = **10 bollen**, samen 1 000 g. Dit laat de omrekening zien, niet het garenverbruik voor een bepaalde dekenmaat.
+Stel als rekenvoorbeeld dat je 2 000 m nodig hebt en elke bol 100 g weegt en 200 m garen bevat: 2 000 ÷ 200 = **10 bollen**, samen 1 000 g. Dit laat de omrekening zien, niet het garenverbruik voor een bepaalde dekenmaat.
 
 Plan reserve voor je project en controleer eerst of de uitgangshoeveelheid al proeflapje en afwerking omvat. Een elfde bol voegt 200 m toe, maar is niet automatisch nodig of voldoende. Uitgehaald garen dat je hergebruikt wordt niet tweemaal verbruikt; houd rekening met werkelijk verlies. Bereken en rond elke kleur apart af. De [gids voor garen inschatten](/nl/artikelen/hoeveel-garen-heb-je-nodig/) legt het wegen van gedeeltelijk gebruikte bollen uit.
 

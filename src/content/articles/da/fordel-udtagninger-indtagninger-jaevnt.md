@@ -104,7 +104,7 @@ Hvis opskriften bare siger "tag ud", vælger du efter stoffet.
 
 Hold angivne kant- eller sømmasker uden for fordelingen. Strik først kanten i begyndelsen, form over de tilgængelige masker, og strik slutkanten. I det symmetriske eksempel med 80 masker indgår de 5 masker i hver ende i de 80; ingen særskilt kant er reserveret.
 
-Med 76 masker og 2 reserverede i hver ende er der 76 − 4 = 72 til rådighed. For 8 M1 er 72 / 8 = 9. Strik `2 r, *M1, 9 r; strik fra * i alt 8 gange, 2 r`. Gentagelsen bruger 9 masker og giver 10. I alt bruges 2 + 8 × 9 + 2 = 76, og resultatet er 2 + 8 × 10 + 2 = 84 masker. Efter sidste M1 er der 11 oprindelige masker tilbage. Kantmaskerne holdes fri, men afstanden til enderne er ikke symmetrisk.
+Med 76 masker og 2 reserverede i hver ende er der 76 − 4 = 72 til rådighed. For 8 M1 er 72 / 8 = 9. Strik først de 2 kantmasker og 4 af de tilgængelige masker. Lav én M1, gentag derefter `9 r, M1` syv gange mere, og strik til sidst 5 af de tilgængelige masker og de 2 kantmasker. Det bruger 2 + 4 + 7 × 9 + 5 + 2 = 76 oprindelige masker. Med de 8 udtagninger ender du på 84 masker.
 
 ## Når formgivningspunktet lander på en vrangmaske
 

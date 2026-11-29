@@ -25,9 +25,15 @@ EMD = '—'
 def strip_duplicate_frontmatter(content: str) -> str:
     lines = content.split('\n')
     fm_idx = [i for i, l in enumerate(lines) if l.strip() == '---']
-    if len(fm_idx) >= 4 and fm_idx[2] == fm_idx[1] + 1:
+    if (
+        len(fm_idx) >= 4
+        and fm_idx[0] == 0
+        and fm_idx[1] > 1
+        and fm_idx[2] == fm_idx[1] + 1
+        and lines[1:fm_idx[1]] == lines[fm_idx[2] + 1:fm_idx[3]]
+    ):
         del lines[fm_idx[2]:fm_idx[3] + 1]
-        # remove leading blank lines that result from the deletion
+        # Remove leading blank lines that result from the deletion.
         while fm_idx[2] < len(lines) and lines[fm_idx[2]].strip() == '':
             del lines[fm_idx[2]]
     return '\n'.join(lines)

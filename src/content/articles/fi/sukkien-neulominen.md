@@ -88,7 +88,7 @@ Fingering-langasta voi syntyä ohut kenkään sopiva neule. DK-, worsted- ja bul
 
 ## Puikot sukkiin
 
-Sukat ovat pieniä putkia, joten tarvitset sukkapuikot (4 tai 5 puikon setti), pitkän pyöröpuikon magic loopiin tai kaksi lyhyttä pyöröpuikkoa. Jokaisella tavalla on kannattajansa ja vastustajansa.
+Sukat ovat pieniä putkia, joten tarvitset sukkapuikot (4 tai 5 puikon setti), pitkän pyöröpuikon magic loopiin, kaksi pyöröpuikkoa tai yhden lyhyen pyöröpuikon, jonka pituus sopii sukan ympärysmittaan. Jokaisella tavalla on kannattajansa ja vastustajansa.
 
 Sukkapuikot ovat perinteinen menetelmä. Silmukat jaetaan 3 tai 4 puikolle ja neulotaan neljännellä tai viidennellä. Puikot voivat tökkiä sohvaa ja tarttua kassiin. Osa pitää rytmistä, osa kokee sen hankalaksi.
 

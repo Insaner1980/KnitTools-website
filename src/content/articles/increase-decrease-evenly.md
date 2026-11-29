@@ -100,7 +100,7 @@ If the pattern just says "increase," the choice is yours. Each method behaves a 
 
 Keep any specified border or seam stitches outside the distribution. Work the starting border first, shape over the usable stitches, then work the ending border. The symmetric 80-stitch example above has no separately reserved border: its 5-stitch ends are part of the 80.
 
-For a row with 76 stitches and 2 reserved at each end, the usable count is 76 − 4 = 72. For 8 M1s, 72 / 8 = 9. Work `k2, *M1, k9; work from * 8 times in total, k2.` The repeat consumes 9 and produces 10. Total: 2 + 8 × 9 + 2 = 76 consumed and 2 + 8 × 10 + 2 = 84 produced. The last M1 still has 11 original stitches after it. This respects the two reserved edge stitches; it does not claim symmetric end spacing.
+For a row with 76 stitches and 2 reserved at each end, the usable count is 76 − 4 = 72. For 8 M1s, 72 / 8 = 9. Knit the 2 edge stitches and 4 working stitches, then make 1. Work `k9, M1` seven more times. Knit the last 5 working stitches and the 2 edge stitches. That uses 2 + 4 + 7 × 9 + 5 + 2 = 76 original stitches and adds 8, giving 84 stitches.
 
 ## When the shaping point lands on a purl stitch
 

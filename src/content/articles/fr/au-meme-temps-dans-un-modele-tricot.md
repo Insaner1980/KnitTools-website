@@ -27,6 +27,8 @@ Voici un exercice fictif en jersey endroit, tricoté à plat sur 40 mailles. Le 
 
 « Continuer en jersey endroit. Au rang 6, diminuer 1 maille de chaque côté. Répéter ces diminutions tous les 6 rangs encore 4 fois, soit 5 rangs de diminutions au total. »
 
+Pour faire un ssk, glisse deux mailles à l’endroit une par une, puis tricote-les ensemble à l’endroit par les brins arrière.
+
 - Rang 1 (envers de l'ouvrage) : tricoter à l'envers.
 - Rang 2 (endroit de l'ouvrage) : tricoter à l'endroit.
 - Rang 3 (envers de l'ouvrage) : tricoter à l'envers.

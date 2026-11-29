@@ -72,7 +72,11 @@ export function normalizeSiteUrl(siteUrl = DEFAULT_SITE_URL) {
   return siteUrl.replace(/\/+$/, "");
 }
 
-export function normalizeInternalTarget(rawUrl, siteUrl = DEFAULT_SITE_URL) {
+export function normalizeInternalTarget(
+  rawUrl,
+  siteUrl = DEFAULT_SITE_URL,
+  pageUrl,
+) {
   if (!rawUrl || SKIPPED_SCHEMES.test(rawUrl)) {
     return null;
   }
@@ -80,10 +84,7 @@ export function normalizeInternalTarget(rawUrl, siteUrl = DEFAULT_SITE_URL) {
   const normalizedSite = normalizeSiteUrl(siteUrl);
   let url;
   try {
-    url =
-      rawUrl.startsWith("http://") || rawUrl.startsWith("https://")
-        ? new URL(rawUrl)
-        : new URL(rawUrl, `${normalizedSite}/`);
+    url = new URL(rawUrl, pageUrl ?? `${normalizedSite}/`);
   } catch {
     return null;
   }
@@ -92,14 +93,19 @@ export function normalizeInternalTarget(rawUrl, siteUrl = DEFAULT_SITE_URL) {
     return null;
   }
 
-  const decodedPath = decodeURIComponent(url.pathname);
+  let decodedPath = url.pathname;
+  try {
+    decodedPath = decodeURIComponent(decodedPath);
+  } catch {
+    // Keep the path so the link audit can report it as a missing target.
+  }
   const route =
     decodedPath.endsWith("/") || path.posix.extname(decodedPath)
       ? decodedPath
       : `${decodedPath}/`;
 
   return {
-    absoluteUrl: `${normalizedSite}${route}`,
+    absoluteUrl: `${url.origin}${url.pathname}${url.search}`,
     hash: url.hash,
     query: url.search,
     route,
@@ -138,14 +144,14 @@ export function extractPageData({ htmlPath, route, siteUrl, html }) {
     ...html.matchAll(
       /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
     ),
-  ].map((match) => decodeEntities(match[1].trim()));
-  const anchors = [...html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map(
+  ].map((match) => match[1].trim());
+  const anchors = [...html.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi)].map(
     (match) => {
-      const attrs = parseAttributes(match[0]);
+      const attrs = parseAttributes(match[1]);
       return {
         attrs,
         raw: attrs.href ?? "",
-        text: getAccessibleLinkText(match[1], attrs),
+        text: getAccessibleLinkText(match[2], attrs),
       };
     },
   );
@@ -324,17 +330,14 @@ export function readSitemapUrls(distDir, siteUrl = DEFAULT_SITE_URL) {
   return urls;
 }
 
-export function auditRobotsText({
-  robotsText,
-  siteUrl = DEFAULT_SITE_URL,
-  route = "(robots)",
-}) {
-  const normalizedSite = normalizeSiteUrl(siteUrl);
+export function parseRobotsTxt(text) {
   const sitemapUrls = [];
-  const issues = [];
   let appliesToAll = false;
+  let hasRules = false;
+  let disallowsRoot = false;
+  let allowsRoot = false;
 
-  for (const rawLine of robotsText.split(/\r?\n/)) {
+  for (const rawLine of text.split(/\r?\n/)) {
     const line = rawLine.replace(/#.*/, "").trim();
     if (!line) continue;
 
@@ -344,21 +347,38 @@ export function auditRobotsText({
 
     if (key === "sitemap" && value) {
       sitemapUrls.push(value);
-      continue;
+    } else if (key === "user-agent") {
+      if (hasRules) appliesToAll = false;
+      appliesToAll ||= value === "*";
+      hasRules = false;
+    } else if (key === "allow" || key === "disallow") {
+      hasRules = true;
+      if (appliesToAll && value === "/") {
+        disallowsRoot ||= key === "disallow";
+        allowsRoot ||= key === "allow";
+      }
     }
-    if (key === "user-agent") {
-      appliesToAll = value === "*";
-      continue;
-    }
-    if (appliesToAll && key === "disallow" && value === "/") {
-      issues.push({
-        code: "robots-disallow-all",
-        message: "robots.txt blocks all crawlers from the whole site.",
-        route,
-        severity: "error",
-        target: value,
-      });
-    }
+  }
+
+  return { disallowsAll: disallowsRoot && !allowsRoot, sitemapUrls };
+}
+
+export function auditRobotsText({
+  robotsText,
+  siteUrl = DEFAULT_SITE_URL,
+  route = "(robots)",
+}) {
+  const normalizedSite = normalizeSiteUrl(siteUrl);
+  const { disallowsAll, sitemapUrls } = parseRobotsTxt(robotsText);
+  const issues = [];
+  if (disallowsAll) {
+    issues.push({
+      code: "robots-disallow-all",
+      message: "robots.txt blocks all crawlers from the whole site.",
+      route,
+      severity: "error",
+      target: "/",
+    });
   }
 
   if (sitemapUrls.length === 0) {
@@ -408,6 +428,11 @@ export function runAudit({
   strict = false,
 } = {}) {
   const { assets, htmlFiles, routes } = collectBuiltTargets(distDir);
+  if (htmlFiles.length === 0) {
+    throw new Error(
+      `No HTML files found in ${distDir}. Run npm run build first.`,
+    );
+  }
   const sitemapUrls = readSitemapUrls(distDir, siteUrl);
   const pages = htmlFiles.map((htmlPath) =>
     extractPageData({
@@ -690,7 +715,7 @@ function auditSocialImage({
   normalizedSite,
   page,
 }) {
-  const target = normalizeInternalTarget(imageUrl, normalizedSite);
+  const target = normalizeInternalTarget(imageUrl, normalizedSite, page.url);
   if (!target || !path.posix.extname(target.route)) return;
   if (!existingAssetPaths.has(target.route)) {
     addIssue(
@@ -744,10 +769,16 @@ function auditLinks(
       );
       continue;
     }
-    const target = normalizeInternalTarget(raw, normalizedSite);
+    const target = normalizeInternalTarget(raw, normalizedSite, page.url);
     if (!target) continue;
-    const isHtmlRoute = !path.posix.extname(target.route);
-    if (isHtmlRoute && !existingRoutes.has(target.route)) {
+    const extension = path.posix.extname(target.route);
+    const localRoute = target.route.endsWith("/index.html")
+      ? target.route.slice(0, -"index.html".length)
+      : target.route;
+    if (
+      (!extension || extension === ".html") &&
+      !existingRoutes.has(localRoute)
+    ) {
       addIssue(
         issues,
         page,
@@ -758,7 +789,7 @@ function auditLinks(
       );
     }
     if (
-      isHtmlRoute &&
+      !extension &&
       !raw.includes("#") &&
       raw.startsWith("/") &&
       !raw.endsWith("/")
@@ -775,7 +806,11 @@ function auditLinks(
   }
 
   for (const source of page.sources) {
-    const target = normalizeInternalTarget(source.raw, normalizedSite);
+    const target = normalizeInternalTarget(
+      source.raw,
+      normalizedSite,
+      page.url,
+    );
     if (!target || !path.posix.extname(target.route)) continue;
     if (!existingAssetPaths.has(target.route)) {
       addIssue(

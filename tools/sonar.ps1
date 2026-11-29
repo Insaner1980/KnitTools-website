@@ -137,6 +137,14 @@ try {
         & $cli.Source "list" "issues" "--project" $projectKey "--statuses" "OPEN,CONFIRMED" "--format" "json" *>&1 |
             Tee-Object -FilePath $issuesReport |
             Out-Null
+        $issuesExitCode = $LASTEXITCODE
+        if ($issuesExitCode -ne 0) {
+            Remove-Item -LiteralPath $issuesReport -ErrorAction SilentlyContinue
+            Write-Warning "Sonar-issueiden vienti epäonnistui (paluukoodi $issuesExitCode)."
+            if ($scanExitCode -eq 0) {
+                exit $issuesExitCode
+            }
+        }
     }
 
     exit $scanExitCode

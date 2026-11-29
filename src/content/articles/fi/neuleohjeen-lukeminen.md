@@ -154,7 +154,7 @@ Pieni tulostettu yhteenveto auttaa kummassakin. Ota puhelimella kuva tärkeistä
 Ainakin silmäile se. Sinun ei tarvitse ymmärtää jokaista kohtaa vielä, mutta läpiluku paljastaa opeteltavat tekniikat, ostettavat tarvikkeet ja rakenteelliset päätökset ennen kuin olet keskellä työtä.
 
 **Mitä "work even" tarkoittaa?**
-Jatka mallineuletta ilman muotoilua; silmukkamäärä pysyy samana. Ilmaus ei tarkoita vain parillisten kerrosten neulomista. Säilytä pitsin mallikertaan kuuluvat toisiaan tasapainottavat lisäykset ja kavennukset.
+Jatka mallineuletta ilman erillisiä muotoilulisäyksiä tai -kavennuksia. Silmukkamäärä seuraa mallikertaa. Pitsissä se voi muuttua tilapäisesti, jos langankierrot ja niitä tasapainottavat kavennukset tehdään eri kerroksilla. Ilmaus ei tarkoita vain parillisten kerrosten neulomista.
 
 **Mitä "as established" tai "as set" tarkoittaa?**
 Jatka mallineuleen kerrosjärjestystä ja pidä kuviot kohdakkain. Neulo 2 oikein, 2 nurin -joustimessa oikeat silmukat oikein ja nurjat nurin sellaisina kuin ne näkyvät. Jos ohjeessa on samalla muotoilua, noudata sitä ja säilytä jäljelle jäävä kuvio; älä aloita mallikertaa sokeasti uudelleen muuttuneesta reunasta.

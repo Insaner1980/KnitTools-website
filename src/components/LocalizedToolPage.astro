@@ -493,7 +493,7 @@ const toolsIndexPath = getToolsIndexPath(lang);
     color: var(--ink);
   }
 
-  .form-card :global(.no-results) {
+  .form-card :global(.no-results:not(:empty)) {
     font-family: var(--body-ed);
     font-style: italic;
     color: var(--terracotta);

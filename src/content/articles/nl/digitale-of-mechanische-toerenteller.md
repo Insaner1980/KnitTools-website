@@ -74,7 +74,7 @@ Controleer de functies die je nodig hebt. Lokale opslag bewijst op zichzelf niet
 [My Row Counter documenteert ondersteuning voor Apple Watch en Wear OS](https://rowcounterapp.com/features.html). Controleer je horloge, telefoon en de huidige winkeleisen, waaronder het overzetten van standen. Tikken op een horloge blijft handmatige invoer; of het minder stoort, hangt van je gewoontes af.
 
 **Zijn er toerentellers voor rondbreinaalden?**
-Ja. Een tafelteller hoeft niet op de naald te passen en de Clover 3118 kan aan een koord worden gedragen. Controleer bij een teller op de naald of het werk de bevestiging en mogelijke hinder voor steken of garen. Geen bevestiging is voor iedereen de beste.
+Ja. Een tafelteller hoeft niet op de naald te passen en de Clover 3118 kan aan een koord worden gedragen. Controleer of een teller op de naald goed vastzit en of hij je steken of garen in de weg zit. Geen bevestiging is voor iedereen de beste.
 
 **Hoe zit het met elektronische vingertellers?**
 Controleer het model in plaats van aan te nemen dat geen enkele kan terugtellen of een stand onthouden. Prym 611883 wordt beschreven met geheugen voor de laatste stand; dat is iets anders dan aparte geschiedenissen voor meerdere projecten. Je moet de knop nog steeds zelf indrukken.

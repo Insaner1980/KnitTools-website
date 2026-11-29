@@ -95,10 +95,13 @@ test("static asset headers improve browser caching without caching HTML", () => 
   for (const pattern of [
     "/images/*",
     "/brand/*",
-    "/*.webp",
-    "/*.ico",
-    "/*.svg",
-    "/*.png",
+    "/media/*.webp",
+    "/media/*.png",
+    "/favicon.*",
+    "/android-chrome-*.png",
+    "/apple-touch-icon.png",
+    "/coming-soon-badge.png",
+    "/logo.webp",
   ]) {
     assert.equal(
       rules.get(pattern)?.get("cache-control"),
@@ -142,12 +145,18 @@ test("overlapping Pages rules preserve asset freshness and revalidate HTML and c
     "/_assets/app.css",
     "/fonts/font.woff2",
     "/images/photo.webp",
-    "/brand/logo.svg",
+    "/brand/logo.webp",
+    "/media/knits/photo.webp",
+    "/media/screens/screenshot.png",
     "/favicon.ico",
+    "/favicon.svg",
+    "/android-chrome-192x192.png",
+    "/_assets/fingerprinted.webp",
   ]) {
     const value = combinedCacheControl(path);
     assert.match(value, /no-transform/);
     assert.match(value, /max-age=(31536000|2592000)/);
+    assert.equal([...value.matchAll(/\bmax-age=/g)].length, 1, path);
     assert.doesNotMatch(value, /max-age=0|must-revalidate/);
   }
 });

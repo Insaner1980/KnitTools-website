@@ -104,7 +104,7 @@ Als het patroon alleen "meerder" zegt, kies je op basis van de stof. Elke method
 
 Houd voorgeschreven kant- of naadsteken buiten de verdeling. Brei eerst de beginrand, vorm over de beschikbare steken en brei de eindrand. In het symmetrische voorbeeld met 80 steken horen de 5 steken aan elk einde bij de 80; er is geen aparte rand gereserveerd.
 
-Bij 76 steken met 2 gereserveerde steken aan elk einde blijven 76 − 4 = 72 over. Voor 8 M1 is 72 / 8 = 9. Brei `2 r, *M1, 9 r; werk vanaf * in totaal 8 keer, 2 r`. De herhaling gebruikt 9 steken en maakt er 10. Totaal: 2 + 8 × 9 + 2 = 76 gebruikt en 2 + 8 × 10 + 2 = 84 gevormd. Na de laatste M1 blijven 11 oorspronkelijke steken over. De kantsteken blijven vrij, maar de afstanden tot de uiteinden zijn niet symmetrisch.
+Bij 76 steken met 2 gereserveerde steken aan elk einde blijven 76 − 4 = 72 over. Voor 8 M1 is 72 / 8 = 9. Brei eerst de 2 kantsteken en 4 van de beschikbare steken en maak één M1. Herhaal `9 r, M1` nog zeven keer. Brei de laatste 5 beschikbare steken en de 2 kantsteken. Zo gebruik je 2 + 4 + 7 × 9 + 5 + 2 = 76 oorspronkelijke steken. Met de 8 meerderingen kom je op 84 steken.
 
 ## Wanneer het vormpunt op een averechte steek valt
 

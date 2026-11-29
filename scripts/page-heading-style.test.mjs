@@ -226,12 +226,12 @@ test(
       [
         "-NoProfile",
         "-Command",
-        `$PSNativeCommandUseErrorActionPreference = $false; function npm { & cmd.exe /c exit 7 }; & '${scriptPath}'`,
+        `$PSNativeCommandUseErrorActionPreference = $false; function npm { & cmd.exe /c exit 7 }; & '${scriptPath}'; exit $LASTEXITCODE`,
       ],
       { encoding: "utf8" },
     );
 
-    assert.notEqual(result.status, 0, result.stderr || result.stdout);
+    assert.equal(result.status, 7, result.stderr || result.stdout);
   },
 );
 

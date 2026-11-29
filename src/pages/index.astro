@@ -83,7 +83,7 @@ const jsonLd = {
   <script
     is:inline
     type="application/ld+json"
-    data-pricing-schema
+    data-pricing-schema={phase}
     data-launch-offers={JSON.stringify(getStructuredOffers("launch"))}
     data-permanent-offers={JSON.stringify(getStructuredOffers("permanent"))}
     set:html={JSON.stringify(jsonLd)}

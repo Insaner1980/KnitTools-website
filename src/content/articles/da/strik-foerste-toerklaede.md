@@ -150,7 +150,7 @@ Der er ingen pålidelig gennemsnitstid: længde, bredde, garn og øvelse påvirk
 Ja. Vælg pinde anbefalet til garnet, strik en prøve i retstrik, og beregn maskeantallet fra den ønskede bredde. Tjek også garnforbruget; samme maskeantal giver ikke samme tørklæde med en anden garntykkelse.
 
 **Hvad hvis jeg laver en fejl?**
-En kosmetisk ujævnhed kan blive; fang en tabt åben maske, før du fortsætter. Hvis du taber en maske og ser det med det samme, så sæt den tilbage på venstre pind. Hvis masken er løbet flere pinde ned, viser [guiden til tabte masker](/da/artikler/saml-tabt-maske-op/) hvordan du løfter den op igen med en hæklenål.
+En kosmetisk ujævnhed kan blive; fang en tabt åben maske, før du fortsætter. Hvis masken endnu ikke er løbet, så sæt en ustrikket maske tilbage på venstre pind og en nystrikket maske på højre pind. Hvis masken er løbet flere pinde ned, viser [guiden til tabte masker](/da/artikler/saml-tabt-maske-op/) hvordan du løfter den op igen med en hæklenål.
 
 **Garnet knækkede midt i tørklædet. Hvad gør jeg?**
 Behandl det som et garnskift. Hvis garnenden er lang nok, så trevl tilbage til begyndelsen af pinden og sæt nyt garn til der. Hvis ikke, så saml der hvor bruddet skete, lad cirka 15 cm garnende være på begge sider, og hæft dem i finishen. Stol ikke på en knude som konstruktion. Trevl nok masker op ved bruddet til at få en garnende, der kan hæftes.

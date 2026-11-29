@@ -94,8 +94,8 @@ Før kjøp:
 Etter kjøp av prøvegarn:
 
 6. Strikk prøvelapp i angitt maskemønster, frem og tilbake eller rundt som i prosjektet. Begynn med anbefalte pinner.
-7. Vask og blokk slik garnet tåler og plagget skal stelles. La prøvelappen tørke helt.
-8. Sammenlign både bredde- og høydefasthet i riktig behandlingstilstand og vurder stoffet. Bytt pinnestørrelse bare hvis både strikkefasthet og stoff fungerer; velg ellers et annet garn.
+7. Hvis oppskriften oppgir strikkefasthet før vask, mål prøvelappen før du vasker den. Vask og blokk slik garnet tåler og plagget skal stelles. La lappen tørke helt før du vurderer stoffet.
+8. Mål maske- og pinnefastheten i den tilstanden oppskriften angir, og vurder stoffet. Hvis strikkefastheten avviker, prøv en annen pinnestørrelse og strikk en ny prøvelapp. Kontroller både strikkefastheten og stoffet igjen. Velg et annet garn hvis ett av dem fortsatt ikke passer.
 
 ## FAQ
 

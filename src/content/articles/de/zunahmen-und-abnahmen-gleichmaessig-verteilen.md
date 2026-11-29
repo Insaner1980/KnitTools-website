@@ -104,7 +104,7 @@ Wenn die Anleitung nur "zunehmen" sagt, musst du entscheiden. Jede Methode verh�
 
 Lass vorgegebene Rand- oder Nahtmaschen außerhalb der Verteilung. Stricke zuerst den Anfangsrand, forme über die verfügbaren Maschen und stricke den Endrand. Im symmetrischen 80-Maschen-Beispiel gehören die je 5 Maschen an den Enden zu den 80; ein gesonderter Rand ist nicht reserviert.
 
-Bei 76 Maschen mit je 2 reservierten Randmaschen bleiben 76 − 4 = 72. Für 8 M1 ergibt 72 / 8 = 9. Stricke `2 re, *M1, 9 re; ab * insgesamt 8-mal arbeiten, 2 re`. Die Wiederholung verbraucht 9 Maschen und ergibt 10. Insgesamt werden 2 + 8 × 9 + 2 = 76 verbraucht und 2 + 8 × 10 + 2 = 84 erzeugt. Nach der letzten M1 bleiben noch 11 ursprüngliche Maschen. Die Randmaschen bleiben unberührt, aber die Endabstände sind nicht symmetrisch.
+Bei 76 Maschen mit je 2 reservierten Randmaschen bleiben 76 − 4 = 72. Für 8 M1 ergibt 72 / 8 = 9. Stricke 2 Randmaschen und 4 Maschen des Mittelteils, dann arbeite eine M1. Wiederhole `9 re, M1` noch siebenmal. Stricke die letzten 5 Maschen des Mittelteils und 2 Randmaschen. Das verbraucht 2 + 4 + 7 × 9 + 5 + 2 = 76 ursprüngliche Maschen. Mit den 8 Zunahmen ergeben sich 84 Maschen.
 
 ## Wenn der Formgebungspunkt auf eine linke Masche fällt
 

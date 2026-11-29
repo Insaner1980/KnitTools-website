@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import {
@@ -6,6 +8,7 @@ import {
   parseRobotsTxt,
   parseSitemapXml,
   routeFromUrl,
+  runLiveAudit,
 } from "./live-seo-audit.mjs";
 
 test("parseSitemapXml separates sitemap indexes from page URL sets", () => {
@@ -60,6 +63,38 @@ Sitemap: https://knittoolsapp.com/sitemap-index.xml`),
   );
 
   assert.equal(parseRobotsTxt("User-agent: *\nDisallow: /").disallowsAll, true);
+  assert.equal(
+    parseRobotsTxt("User-agent: *\nUser-agent: OtherBot\nDisallow: /")
+      .disallowsAll,
+    true,
+  );
+  assert.equal(
+    parseRobotsTxt("User-agent: *\nDisallow: /\nAllow: /").disallowsAll,
+    false,
+  );
+  assert.equal(
+    parseRobotsTxt("User-agent: *\nAllow: /\nUser-agent: OtherBot\nDisallow: /")
+      .disallowsAll,
+    false,
+  );
+});
+
+test("the live audit rejects invalid concurrency before making any requests", async (context) => {
+  const fetch = context.mock.method(globalThis, "fetch", () => {
+    throw new Error("Unexpected network request");
+  });
+  for (const concurrency of [0, -1, Infinity, NaN, 1.5, "1"]) {
+    await assert.rejects(runLiveAudit({ concurrency }), /positive integer/);
+  }
+  assert.equal(fetch.mock.callCount(), 0);
+  const script = fileURLToPath(
+    new URL("./live-seo-audit.mjs", import.meta.url),
+  );
+  const cli = spawnSync(process.execPath, [script, "--concurrency", "1.5"], {
+    encoding: "utf8",
+  });
+  assert.equal(cli.status, 1);
+  assert.match(cli.stderr, /Concurrency must be a positive integer/);
 });
 
 test("buildLiveRouteSet allows Cloudflare email-protection infrastructure URLs", () => {

@@ -18,7 +18,7 @@ const articlesHref = getArticlesIndexPath(lang);
 const languageOptions = buildLanguageOptions(alternates, lang);
 ---
 
-<header class="nav-editorial" data-nav data-menu-open="false">
+<header class="nav-editorial" data-nav>
   <a href={homeHref} class="brand-mark" aria-label={t("navHome")}
     ><img src="/images/app-icon.webp" width="128" height="128" alt="" /></a
   >
@@ -166,6 +166,7 @@ const languageOptions = buildLanguageOptions(alternates, lang);
         restoreFocus: !desktopQuery.matches && focusWasInLinks,
       });
     });
+    setMenuOpen(false);
   })();
 </script>
 
@@ -299,11 +300,13 @@ const languageOptions = buildLanguageOptions(alternates, lang);
   /* Puhelimessa välilehdellä on kuvake ja valikkonappi; linkit avautuvat sen alle */
   @media (max-width: 640px) {
     .nav-editorial {
-      flex-wrap: nowrap;
-      gap: 1rem;
       padding-right: 1rem;
     }
-    .nav-menu-toggle {
+    .nav-editorial[data-menu-open] {
+      flex-wrap: nowrap;
+      gap: 1rem;
+    }
+    .nav-editorial[data-menu-open] .nav-menu-toggle {
       display: inline-flex;
       width: 44px;
       height: 44px;
@@ -336,15 +339,18 @@ const languageOptions = buildLanguageOptions(alternates, lang);
       transform: translateY(-6px) rotate(-45deg);
     }
     .nav-links {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 0;
+    }
+    .nav-editorial[data-menu-open] .nav-links {
       position: absolute;
       top: calc(100% + 0.4rem);
       left: var(--inset);
       width: min(20rem, calc(100vw - 2 * var(--inset)));
       display: none;
-      flex-direction: column;
-      flex-wrap: nowrap;
-      align-items: stretch;
-      gap: 0;
       padding: 0.4rem 1.2rem 0.8rem;
       border-radius: 1.2rem;
       background: var(--grain), var(--paper-deep);

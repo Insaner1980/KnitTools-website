@@ -120,8 +120,9 @@ function collectArticleSystemUrls() {
   }
 
   const categoryBlock =
-    routesSource.match(/category: \{([\s\S]*?)\n[ ]{2}\},\n} as const;/)?.[1] ??
-    "";
+    routesSource.match(
+      /category: \{([\s\S]*?)\r?\n[ ]{2}\},\r?\n} as const;/,
+    )?.[1] ?? "";
   for (const match of categoryBlock.matchAll(
     /\b(?:en|fi|de|sv|no|fr|nl|da): "([^"]+)"/g,
   )) {

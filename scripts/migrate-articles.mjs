@@ -69,7 +69,13 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--dry-run") args.dryRun = true;
-    else if (a === "--single") args.single = argv[++i];
+    else if (a === "--single") {
+      const number = argv[++i];
+      if (!/^\d{2}$/.test(number ?? "")) {
+        throw new Error("--single requires a two-digit article number.");
+      }
+      args.single = number;
+    }
   }
   return args;
 }
@@ -104,7 +110,7 @@ function buildCategoryMap() {
 
 // Extract metadata fields from HTML comment blocks anywhere in the file.
 // Returns { title, description, primary, secondaries[] }.
-function extractMetadata(source) {
+export function extractMetadata(source) {
   const meta = {
     title: null,
     description: null,
@@ -118,7 +124,10 @@ function extractMetadata(source) {
   const haystack = commentBlocks.join("\n");
 
   const grab = (label) => {
-    const re = new RegExp(String.raw`^\s*${label}\s*:\s*(.+)$`, "mi");
+    const re = new RegExp(
+      String.raw`^[ \t]*${label}[ \t]*:[ \t]*([^\s].*)$`,
+      "mi",
+    );
     const m = re.exec(haystack);
     return m ? m[1].trim() : null;
   };

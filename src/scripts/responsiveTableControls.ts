@@ -1,11 +1,11 @@
 function initCardTable(table: HTMLTableElement) {
   if (table.dataset.mobileCardsInitialized === "true") return;
 
-  const headers = [...table.querySelectorAll<HTMLTableCellElement>("thead th")]
-    .map((header) => header.textContent?.trim() ?? "")
-    .filter(Boolean);
+  const headers = [
+    ...table.querySelectorAll<HTMLTableCellElement>("thead th"),
+  ].map((header) => header.textContent?.trim() ?? "");
 
-  if (headers.length === 0) return;
+  if (!headers.some(Boolean)) return;
 
   table.querySelectorAll<HTMLTableRowElement>("tbody tr").forEach((row) => {
     [...row.cells].forEach((cell, index) => {

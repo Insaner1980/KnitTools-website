@@ -1,4 +1,5 @@
 ---
+import { getAbbreviationSearchTerms } from "../../../lib/toolSearch";
 import LocalizedToolPage from "../../../components/LocalizedToolPage.astro";
 import { routes } from "../../../i18n/routes";
 
@@ -389,7 +390,7 @@ const faqs = [
   },
   {
     q: "Vad är skillnaden mellan ssk och skp?",
-    a: "Båda minskar en maska och lutar åt vänster sedda från slätstickningens rätsida. Vanlig ssk: lyft två maskor räta en i taget och sticka dem rätt tillsammans genom bakre maskbågarna. Skp: lyft en maska rät, sticka en rät och dra den lyfta maskan över. Utseendet kan skilja sig, så följ mönstrets metod.",
+    a: "Både ssk och skp minskar en maska och lutar åt vänster sedda från slätstickningens rätsida. Vanlig ssk: lyft två maskor räta en i taget och sticka dem rätt tillsammans genom bakre maskbågarna. Skp: lyft en maska rät, sticka en rät och dra den lyfta maskan över. Utseendet kan skilja sig, så följ mönstrets metod.",
   },
 ];
 ---
@@ -448,7 +449,7 @@ const faqs = [
           abbreviations.map((item) => (
             <li
               class="abbr-row"
-              data-abbr={item.abbr.toLowerCase()}
+              data-abbr={getAbbreviationSearchTerms(item.abbr)}
               data-def={item.def.toLowerCase()}
               data-search={item.search.toLowerCase()}
               data-cats={item.categories.join(" ")}
@@ -463,8 +464,12 @@ const faqs = [
         }
       </ul>
 
-      <p class="no-results" id="no-results" hidden>
-        Inga matchande förkortningar hittades.
+      <p
+        class="no-results"
+        id="no-results"
+        role="status"
+        data-empty-message="Inga matchande förkortningar hittades."
+      >
       </p>
     </div>
   </div>
@@ -688,7 +693,8 @@ const faqs = [
       if (visible) visibleCount++;
     });
 
-    noResults.hidden = visibleCount > 0;
+    noResults.textContent =
+      visibleCount > 0 ? "" : (noResults.dataset.emptyMessage ?? "");
   }
 
   searchInput?.addEventListener("input", applyFilters);

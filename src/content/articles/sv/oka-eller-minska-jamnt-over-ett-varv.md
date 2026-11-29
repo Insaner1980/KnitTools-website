@@ -104,7 +104,7 @@ Om mönstret bara säger "öka" är valet ditt. Varje metod beter sig lite olika
 
 Lämna angivna kant- eller sömmaskor utanför fördelningen. Sticka först startkanten, forma över de tillgängliga maskorna och sticka sedan slutkanten. I det symmetriska exemplet med 80 maskor ingår ändarnas 5 maskor i de 80; ingen separat kant är reserverad.
 
-Med 76 maskor och 2 reserverade i varje ände återstår 76 − 4 = 72. För 8 M1 blir 72 / 8 = 9. Sticka `2 rm, *M1, 9 rm; sticka från * totalt 8 gånger, 2 rm`. Rapporten använder 9 maskor och ger 10. Totalt används 2 + 8 × 9 + 2 = 76 och bildas 2 + 8 × 10 + 2 = 84 maskor. Efter sista M1 återstår 11 ursprungliga maskor. De reserverade kanterna hålls fria, men ändavstånden är inte symmetriska.
+Med 76 maskor och 2 reserverade i varje ände återstår 76 − 4 = 72. För 8 M1 blir 72 / 8 = 9. Sticka först de 2 kantmaskorna och 4 av de tillgängliga maskorna. Gör en M1, upprepa sedan `9 rm, M1` sju gånger till och sticka till sist 5 av de tillgängliga maskorna och de 2 kantmaskorna. Det använder 2 + 4 + 7 × 9 + 5 + 2 = 76 ursprungliga maskor. Med de 8 ökningarna blir det 84 maskor.
 
 ## När formningspunkten hamnar på en avig maska
 

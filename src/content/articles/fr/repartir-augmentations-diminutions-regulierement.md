@@ -104,7 +104,7 @@ Si le modèle dit seulement "augmenter", choisis selon le tissu.
 
 Garde les mailles de bordure ou de couture prévues hors de la répartition. Travaille d'abord le bord initial, façonne les mailles disponibles, puis travaille le bord final. Dans l'exemple symétrique de 80 mailles, les 5 mailles de chaque extrémité font partie des 80 ; aucune bordure distincte n'est réservée.
 
-Avec 76 mailles et 2 réservées à chaque bord, il reste 76 − 4 = 72. Pour 8 M1, 72 / 8 = 9. Tricote `2 m. end., *M1, 9 m. end. ; travailler depuis * 8 fois au total, 2 m. end.` La répétition consomme 9 mailles et en produit 10. Total : 2 + 8 × 9 + 2 = 76 consommées et 2 + 8 × 10 + 2 = 84 obtenues. Après la dernière M1, il reste 11 mailles d'origine. Les bords réservés sont respectés, mais les espacements aux extrémités ne sont pas symétriques.
+Avec 76 mailles et 2 réservées à chaque bord, il reste 76 − 4 = 72. Pour 8 M1, 72 / 8 = 9. Tricote d’abord les 2 mailles de bord et 4 des mailles disponibles, puis fais une M1. Répète `9 m. end., M1` sept fois de plus. Tricote les 5 dernières mailles disponibles et les 2 mailles de bord. Tu utilises ainsi 2 + 4 + 7 × 9 + 5 + 2 = 76 mailles d’origine. Avec les 8 augmentations, tu obtiens 84 mailles.
 
 ## Quand le point de façonnage tombe sur une maille envers
 
