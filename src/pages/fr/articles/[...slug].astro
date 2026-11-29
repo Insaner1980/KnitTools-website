@@ -1,9 +1,12 @@
 ---
+import "../../../styles/listing.css";
+import PillLink from "../../../components/PillLink.astro";
 import { getCollection, render } from "astro:content";
 import PageLayout from "../../../layouts/PageLayout.astro";
 import ArticleLayout from "../../../layouts/ArticleLayout.astro";
 import ArticleCard from "../../../components/ArticleCard.astro";
 import {
+  CATEGORY_COLORS,
   getCategoryDescription,
   getCategoryLabel,
   type CategorySlug,
@@ -14,6 +17,7 @@ import {
   type ArticleAlternates,
   type ArticleCategorySection,
   type ArticleEntry,
+  getArticleTranslationKey,
 } from "../../../i18n/articles";
 import { routes } from "../../../i18n/routes";
 
@@ -50,6 +54,7 @@ const categoryDescription = category
 {
   view === "article" && article && Content ? (
     <ArticleLayout
+      articleKey={getArticleTranslationKey(article)}
       title={article.data.title}
       description={article.data.description}
       category={article.data.category}
@@ -77,12 +82,19 @@ const categoryDescription = category
         category === "app-tools"
       }
     >
-      <section class="cat-header-section">
+      <section
+        class:list={[
+          "cat-header-section",
+          category && CATEGORY_COLORS[category],
+        ]}
+      >
         <div class="cat-header-inner">
           <p class="back">
-            <a href={routes.articlesIndex.fr}>← Tous les articles</a>
+            <PillLink
+              href={routes.articlesIndex.fr}
+              label="Tous les articles"
+            />
           </p>
-          <p class="eyebrow">Catégorie</p>
           <h1>{categoryLabel}.</h1>
           <p class="cat-intro">{categoryDescription}</p>
         </div>
@@ -112,7 +124,6 @@ const categoryDescription = category
     >
       <section class="articles-header">
         <div class="articles-header-inner">
-          <p class="eyebrow">Articles</p>
           <h1>Du tricot concret pour de vrais projets.</h1>
           <p class="articles-intro">
             Des articles pour les tricoteuses et tricoteurs qui veulent des
@@ -139,9 +150,11 @@ const categoryDescription = category
             <p class="empty-text">
               Les articles français sont en cours de préparation.
             </p>
-            <a href={routes.toolsIndex.fr} class="empty-link">
-              Voir les outils &rarr;
-            </a>
+            <PillLink
+              href={routes.toolsIndex.fr}
+              label="Voir les outils"
+              direction="forward"
+            />
           </div>
         </section>
       ) : (
@@ -154,12 +167,11 @@ const categoryDescription = category
                   <p class="cat-description">{section.description}</p>
                 </div>
                 {section.remainingCount > 0 && (
-                  <a
+                  <PillLink
                     href={routes.category[section.slug].fr}
-                    class="cat-all-link"
-                  >
-                    Voir {section.remainingCount} de plus &rarr;
-                  </a>
+                    label={`Voir ${section.remainingCount} de plus`}
+                    direction="forward"
+                  />
                 )}
               </header>
               <div class="articles-grid">
@@ -178,205 +190,3 @@ const categoryDescription = category
     </PageLayout>
   )
 }
-
-<style>
-  .articles-header,
-  .cat-header-section {
-    color: var(--ink);
-    padding: 80px 40px 40px;
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .cat-header-section {
-    padding-bottom: 48px;
-  }
-
-  .articles-header-inner,
-  .cat-section-inner,
-  .cat-header-inner,
-  .articles-grid {
-    max-width: 1280px;
-    margin: 0 auto;
-  }
-
-  .back {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    margin: 0 0 24px;
-  }
-
-  .back a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-
-  .back a:hover {
-    color: var(--terracotta);
-  }
-
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    margin: 0 0 20px;
-  }
-
-  h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin: 0 0 20px;
-  }
-
-  .articles-intro,
-  .cat-description,
-  .cat-intro {
-    font-family: var(--body-ed);
-    font-size: clamp(16px, 1.25vw, 18px);
-    line-height: 1.55;
-    max-width: 680px;
-    margin: 0;
-  }
-
-  .cat-intro {
-    font-size: clamp(17px, 1.5vw, 20px);
-  }
-
-  .cat-nav {
-    margin-top: 28px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 20px;
-  }
-
-  .cat-nav-link,
-  .cat-all-link {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink);
-    text-decoration: none;
-    border: 1px solid var(--ink);
-    padding: 6px 14px;
-  }
-
-  .cat-all-link {
-    color: var(--terracotta);
-    border: 0;
-    border-bottom: 1px solid var(--terracotta);
-    padding: 0 0 2px;
-    white-space: nowrap;
-  }
-
-  .cat-section {
-    padding: 56px 40px 24px;
-    border-bottom: 1px solid rgba(42, 30, 23, 0.15);
-  }
-
-  .cat-grid-section {
-    padding: 48px 40px 100px;
-  }
-
-  .cat-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    margin-bottom: 28px;
-  }
-
-  .cat-eyebrow {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(1.6rem, 2.6vw, 2.5rem);
-    line-height: 1.05;
-    margin: 0 0 8px;
-  }
-
-  .articles-grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 20px;
-  }
-
-  .empty-section {
-    padding: 56px 40px 100px;
-  }
-
-  .empty-state {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 56px 40px;
-    border: 1px solid var(--ink);
-    background: var(--paper-2);
-  }
-
-  .empty-eyebrow {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    margin: 0 0 14px;
-  }
-
-  .empty-text {
-    font-family: var(--serif);
-    font-size: clamp(1.4rem, 2.4vw, 2rem);
-    line-height: 1.15;
-    margin: 0 0 20px;
-  }
-
-  .empty-link {
-    font-family: var(--mono);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    text-decoration: none;
-    border-bottom: 1px solid var(--terracotta);
-    padding-bottom: 2px;
-  }
-
-  @media (max-width: 1024px) {
-    .articles-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 768px) {
-    .articles-header,
-    .cat-header-section,
-    .cat-section,
-    .cat-grid-section,
-    .empty-section {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
-
-    .articles-grid {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    .cat-header {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .empty-state {
-      padding: 40px 24px;
-    }
-  }
-</style>

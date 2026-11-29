@@ -1,5 +1,10 @@
 ---
+import AppCta from "../../components/AppCta.astro";
+import KnitPhoto from "../../components/KnitPhoto.astro";
+import { getToolSwatch } from "../../lib/knitwork";
+import PillLink from "../../components/PillLink.astro";
 import PageLayout from "../../layouts/PageLayout.astro";
+import "../../styles/tool-page.css";
 import LaunchPriceCopy from "../../components/LaunchPriceCopy.astro";
 import RegionalPricingNote from "../../components/RegionalPricingNote.astro";
 import WpiIdentifier from "../../components/WpiIdentifier.astro";
@@ -88,10 +93,11 @@ const faqs = [
   />
 
   <!-- 1. Tool hero -->
-  <section class="tool-hero">
+  <section class="tool-hero variant-olive">
     <div class="hero-inner">
+      <KnitPhoto image={getToolSwatch("olive")} variant="swatch" />
       <p class="eyebrow">
-        <a href="/tools/" class="eyebrow-back">← All tools</a>
+        <PillLink href="/tools/" label="All tools" />
       </p>
       <h1 data-reveal="heading" aria-label="Yarn Weight Chart">
         Yarn Weight Chart
@@ -101,7 +107,7 @@ const faqs = [
         values. Tap any category to expand.
       </p>
 
-      <div class="form-card variant-sand is-wide" data-reveal="scale">
+      <div class="form-card variant-olive is-wide" data-reveal="scale">
         <p>
           These <a
             href="https://www.craftyarncouncil.com/standards/yarn-weight-system"
@@ -156,13 +162,15 @@ const faqs = [
       </div>
 
       <!-- WPI identifier -->
-      <div class="form-card variant-sand is-wide" data-reveal="scale">
+      <div class="form-card variant-olive is-wide" data-reveal="scale">
         <WpiIdentifier />
       </div>
     </div>
   </section>
 
   <!-- 2. SEO content -->
+  <AppCta />
+
   <section class="seo-content">
     <div class="content-inner">
       <h2 data-reveal="clip">The name confusion problem</h2>
@@ -355,7 +363,7 @@ const faqs = [
   </section>
 
   <!-- 3. FAQ -->
-  <section class="tool-faq">
+  <section class="tool-faq faq-block">
     <div class="faq-inner">
       <h2 data-reveal="clip">Frequently asked questions</h2>
       <div class="faq">
@@ -377,85 +385,13 @@ const faqs = [
   </section>
 
   <p class="tool-release-note">
-    <strong>KnitTools for Android.</strong>
-    <LaunchPriceCopy />
+    <strong>KnitTools for Android.</strong>{" "}
+    <LaunchPriceCopy />{" "}
     <RegionalPricingNote />
   </p>
 </PageLayout>
 
 <style>
-  /* ---- Shared section rhythm (v11 editorial) ---- */
-  .tool-hero,
-  .seo-content,
-  .tool-faq {
-    background: var(--paper);
-    color: var(--ink);
-    padding: 80px 40px;
-  }
-
-  .tool-hero {
-    padding-top: 60px;
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .seo-content {
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .hero-inner,
-  .content-inner,
-  .faq-inner {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  .content-inner,
-  .faq-inner {
-    max-width: 720px;
-  }
-
-  /* ---- 1. Tool hero ---- */
-  .eyebrow {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    margin: 0 0 24px;
-  }
-  .eyebrow-back {
-    color: var(--ink-soft);
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-  .eyebrow-back:hover {
-    color: var(--terracotta);
-  }
-
-  .tool-hero h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    text-transform: none;
-    margin: 0 0 20px;
-    padding-bottom: 0.08em;
-  }
-
-  .hero-intro {
-    font-family: var(--body-ed);
-    font-size: clamp(17px, 1.5vw, 20px);
-    line-height: 1.55;
-    color: var(--ink);
-    max-width: 560px;
-    margin: 0 0 40px;
-  }
-
   /* ---- Category cards (re-skinned for v11 editorial) ---- */
   .cat-list {
     border-top: 1.5px solid var(--text-on-light);
@@ -489,14 +425,13 @@ const faqs = [
 
   .cat-heading {
     flex: 0 0 auto;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-family: var(--font-label);
+    font-size: 1rem;
     color: var(--text-on-light);
     display: flex;
     gap: 10px;
     align-items: baseline;
+    font-weight: 700;
   }
 
   .cat-num {
@@ -562,12 +497,11 @@ const faqs = [
   }
 
   .cat-row dt {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-family: var(--font-label);
+    font-size: 1rem;
     color: var(--text-on-light);
     margin: 0;
+    font-weight: 700;
   }
 
   .cat-row dd {
@@ -576,52 +510,6 @@ const faqs = [
     color: var(--text-on-light);
     margin: 0;
     line-height: 1.55;
-  }
-
-  /* ---- 2. SEO content ---- */
-  .seo-content h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    color: var(--ink);
-    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-    line-height: 1.2;
-    padding-bottom: 0.08em;
-    letter-spacing: -0.02em;
-    margin-top: 56px;
-    margin-bottom: 16px;
-    text-transform: none;
-  }
-  .seo-content h2:first-child {
-    margin-top: 0;
-  }
-
-  .seo-content h3 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-style: italic;
-    color: var(--ink);
-    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    margin: 32px 0 10px;
-    text-transform: none;
-  }
-
-  .seo-content p {
-    font-family: var(--body-ed);
-    color: var(--ink);
-    font-size: 17px;
-    line-height: 1.65;
-    margin-bottom: 0;
-  }
-
-  .seo-content p + p {
-    margin-top: 1rem;
-  }
-
-  .seo-content p strong {
-    font-weight: 600;
-    color: var(--terracotta);
   }
 
   .bullet-list {
@@ -641,106 +529,8 @@ const faqs = [
     font-weight: 600;
     color: var(--terracotta);
   }
-
-  .seo-content a {
-    color: var(--terracotta);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    transition: opacity 0.15s ease;
-  }
-
-  .seo-content a:hover {
-    opacity: 0.75;
-  }
-
-  /* ---- 3. FAQ ---- */
-  .tool-faq h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    color: var(--ink);
-    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-    line-height: 1.2;
-    padding-bottom: 0.08em;
-    letter-spacing: -0.02em;
-    margin-bottom: 32px;
-    text-transform: none;
-  }
-
-  .faq {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .faq details {
-    border-top: 1px solid rgba(244, 234, 217, 0.2);
-  }
-  .faq details:last-child {
-    border-bottom: 1px solid rgba(244, 234, 217, 0.2);
-  }
-
-  .faq summary {
-    padding: 18px 0;
-    cursor: pointer;
-    color: var(--ink);
-    font-family: var(--body-ed);
-    font-weight: 500;
-    font-size: 17px;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: color 200ms ease;
-  }
-  .faq summary::-webkit-details-marker {
-    display: none;
-  }
-  .faq summary:hover {
-    color: var(--terracotta);
-  }
-
-  .faq summary .faq-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-    margin-left: 1rem;
-    font-family: var(--mono);
-    font-size: 22px;
-    font-weight: 300;
-    color: var(--terracotta);
-    line-height: 1;
-    transition:
-      transform 300ms ease,
-      color 200ms ease;
-  }
-  .faq summary:hover .faq-icon {
-    color: var(--ink);
-  }
-  .faq details[open] summary .faq-icon {
-    transform: rotate(45deg);
-  }
-
-  .faq details p {
-    max-width: 440px;
-    padding-bottom: 18px;
-    font-family: var(--body-ed);
-    font-size: 16px;
-    color: var(--ink-soft);
-    line-height: 1.65;
-  }
   /* ---- Mobile ---- */
   @media (max-width: 768px) {
-    .tool-hero,
-    .seo-content,
-    .tool-faq {
-      padding: 60px 20px;
-    }
-    .tool-hero {
-      padding-top: 48px;
-    }
-
     .cat-summary {
       flex-wrap: wrap;
       gap: 6px 12px;
@@ -770,7 +560,6 @@ const faqs = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .eyebrow-back,
     .faq summary,
     .faq summary .faq-icon,
     .cat-summary,

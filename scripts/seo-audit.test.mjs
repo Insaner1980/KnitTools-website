@@ -52,12 +52,16 @@ test("404 page offers helpful recovery links without redirecting", () => {
   assert.doesNotMatch(source, /Astro\.redirect|http-equiv="refresh"/i);
 });
 
-test("footer logo uses an optimized WebP asset", () => {
+test("footer seal and nav icon use optimized WebP assets", () => {
   const footer = fs.readFileSync("src/components/Footer.astro", "utf8");
+  const navbar = fs.readFileSync("src/components/Navbar.astro", "utf8");
   const logo = fs.statSync("public/logo.webp");
+  const icon = fs.statSync("public/images/app-icon.webp");
 
-  assert.match(footer, /src="\/logo\.webp"/);
+  assert.match(footer, /url\("\/logo\.webp"\)/);
   assert.ok(logo.size < 80_000, `footer logo is ${logo.size} bytes`);
+  assert.match(navbar, /src="\/images\/app-icon\.webp"/);
+  assert.ok(icon.size < 20_000, `nav icon is ${icon.size} bytes`);
 });
 
 test("base layout exposes a standard Apple touch icon", () => {

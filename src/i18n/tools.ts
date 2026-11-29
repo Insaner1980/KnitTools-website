@@ -85,6 +85,7 @@ export function getToolsIndexPath(lang: Lang): string {
 
 export function getToolLinks(lang: Lang) {
   return TOOL_ORDER.map((tool) => ({
+    key: tool,
     label: TOOL_LABELS[lang][tool],
     href: pathFor(routes.tool[tool], lang),
   }));

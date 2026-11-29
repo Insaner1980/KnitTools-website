@@ -13,3 +13,7 @@ export const SOCIAL_PROFILE_URLS = [
   "https://www.youtube.com/@Finnvekapps",
   "https://x.com/finnvek",
 ] as const;
+
+// Sovelluksen Play-kauppasivu (applicationId KnitTools-projektin app/build.gradle.kts:stä)
+export const GOOGLE_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=com.finnvek.knittools";

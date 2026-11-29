@@ -25,11 +25,16 @@ npm run preview  # Preview buildattu versio
 
 | Fontti | Rooli | Muuttuja |
 |--------|-------|----------|
-| Lalezar | Display-otsikot, editorial H1/H2 | `--font-display`, `--serif` |
-| General Sans 400/500/600 | Body, nav, labels, napit, metadata | `--font-body`, `--body-ed`, `--mono` |
-| Teko 400/500 subset | KnitTools-wordmark/logo | `--font-logo` |
+| Lalezar | Display-otsikot, editorial H1/H2, KNITTOOLS-sanamerkki | `--font-display`, `--serif` |
+| General Sans 400/500/600 | Body, labels, metadata | `--font-body`, `--body-ed`, `--mono` |
+| Barlow Semi Condensed 700 | Yläpalkki, napit, pillerit, pienotsikot | `--font-label` |
 
-`BaseLayout` preloadittaa Lalezar, General Sans 400/500 ja Teko 500 -fontit.
+`BaseLayout` preloadittaa Lalezar- ja General Sans 400/600 -fontit. Teko-logofontti on poistettu: yläpalkin brändimerkki on sovelluskuvake `/images/app-icon.webp`.
+
+### 70-luvun käsityölehden paletti (etusivu, yläpalkki, alatunniste)
+
+- `global.css` määrittää `--rust` (= `--accent`), `--rust-deep`, `--ochre`, `--olive`, `--teal`, `--rose`, `--peach`, `--night`, `--on-dark`, `--on-dark-muted`, `--paper-deep`, `--card`, `--rule`, `--muted`, `--grain` (paperin rakeisuus), `--gutter`, `--inset`, `--radius-lg`, `--content-max`.
+- Etusivun omat mitat (fonttikoot, osiovälit, varjot, easing) ovat `src/styles/home.css`:n `body.home`-säännössä.
 
 ### Typography
 
@@ -40,9 +45,8 @@ npm run preview  # Preview buildattu versio
 
 ### Buttons
 
-- Primary (`.btn-primary`): suorakulmio (border-radius: 0), General Sans, uppercase, vahva tracking.
-- ClosingCTA käyttää tummaa solid-nappia ja hoverissa terracotta-taustaa.
-- Calculate/Estimate-napit ovat sivukohtaisesti scoped-tyyleissä.
+- Pääpainike (etusivun `.primary`, laskurien `.calc-btn`/`.estimate-btn`, 404-sivun `.primary-link`): ruoste tausta, vaalea teksti, Barlow Semi Condensed 700, pyöristys 0.5rem, ei isoja kirjaimia.
+- Navigointilinkit ovat `PillLink.astro`-pillereitä; laskurien − ja + ovat sovelluksen nappikuvia (`/images/buttons/`).
 
 ### Removed visual systems
 
@@ -54,6 +58,7 @@ npm run preview  # Preview buildattu versio
 | Polku | Sivu |
 |-------|------|
 | `/` | Landing page |
+| `/screens/` | Sovelluksen 13 näkymää kuvakaappauksina (`src/pages/screens.astro`) |
 | `/tools/` | Tools listing page (bento grid) |
 | `/tools/cast-on-calculator` | Cast On Calculator |
 | `/tools/yarn-estimator` | Yarn Estimator |
@@ -66,50 +71,78 @@ npm run preview  # Preview buildattu versio
 
 ## Tools Listing Page (`/tools/`)
 
-Bento grid -layout. Ylärivi: Cast On Calculator + Yarn Estimator (50/50). Alarivi 1: Yarn Weight Chart + Needle Size Chart. Alarivi 2: Knitting Size Charts + Knitting Abbreviations. CSS-luokat: `card-top-left`, `card-top-right`, `card-bl1`, `card-br1`, `card-bl2`, `card-br2`.
-
-Kortit: stripe-paletin väritaustat (terracotta, rust, teal, sand, brown), terävät kulmat (border-radius: 0), Lalezar-otsikot ja General Sans -kuvaukset. Ei watermarkia, ei kategorialabeleita.
-
-Tablet (≤1024px): 2-sarakkeinen. Mobiililla (≤768px): yksisarakkeinen. JSON-LD CollectionPage schema (6 työkalua). SEO-metatiedot.
-
-`ToolsIndexPage.astro` renderöi tools-listaussivut kaikille 8 kielelle. Englannin index käyttää `reveal`-varianttia, lokalisoidut indexit säilyttävät oman mobiilikorkeutensa.
+`ToolsIndexPage.astro` renderöi listauksen kaikille 8 kielelle. Kortit ovat etusivun ohjekortteja (`pattern-card.css`, kuvat `src/lib/toolCards.ts`) kahdessa sarakkeessa, mobiilissa yhdessä. Aihetunniste on painettu kortin värinauhaan. Kortin paikkaluokka (`card-top-left`, `card-top-right`, `card-bl1`, `card-br1`, `card-bl2`, `card-br2`) kertoo työkalun ja `variant-*` sen värin. JSON-LD CollectionPage (6 työkalua).
 
 ## Landing Page -rakenne (nykyinen)
 
-Hero (editorial two-column, Teko KnitTools wordmark, signup card) → Marquee → NineTools (5 free + 3 Pro -korttia) → FreeToolsCallout → TrustSection → PullQuote → PricingCards → ClosingCTA → Footer
+70-luvun käsityölehden henkinen etusivu, komponentit `src/components/home/`:
 
-Landing käyttää nykyistä paper/ink-editorial-palettia. Oikean reunan stripe-nauhaa ei renderöidä nykyisessä koodissa.
+HomeHero (ruosteinen kansikehys, neulottu KNITTOOLS-sanamerkki, turkoosi ikkuna, puhelin + herovideo, tietolaatikko, hintatähti) → HomeFeatures (oliivialue, aukeavat värinauhat vaihtavat puhelimen videon, muistilaput) → lausuma (index.astro) → HomePricing (leikattavat kupongit, joiden takaa kurkistaa Freessä yksi tonttu ja Prossa tonttulauma) → HomeTrust (hoito-ohjelappu) → HomeTools (irrotettava liite, ohjekortit) → HomeFaq (turkoosi alue, sovelluksen nappi) → HomeClosing → Footer
 
-**Huom (poistetut/ei nykyisessä komponenttipuussa):** FeatureKnit, FeatureOrganize, FeatureCalculate, FeatureScanSave, FeatureLearn, FreeToolsMention, PhoneInset, ToolClosingCTA, StitchSeam, PhoneMockup, StripeRibbon ja ToolCard eivät ole nykyisiä `src/components/`-komponentteja. `Marquee` on käytössä etusivulla.
+- Tyylit: `src/styles/home.css` (ladataan vain etusivulla, `bodyClass="home"`). Perussäännöt ovat muotoa `.home :where(...)`, jotta ne ohittavat global.css:n elementtisäännöt mutta häviävät luokkasäännöille.
+- Skripti: `src/scripts/home.ts` (intro, videot, tietolaatikko, nauhat, parallaksi). Intron alkuluokka `intro` lisätään inline-skriptillä ennen heroa.
+- Media: `public/media/home/` (videot, kuvat, kortit, muistilaput). Sovellusnäkymät: `public/media/screens/`.
+- Hinnat tulevat edelleen `RegionalPrice`-, `LaunchPriceCopy`- ja `RegionalPricingNote`-komponenteista; FAQ:n saatavuusvastaus käyttää `data-release-availability`-attribuuttia.
+- **Google Play -merkit** (`GooglePlayBadge.astro`) ja latauskehotus (`AppCta.astro`) näkyvät aina: sivut julkaistaan vasta samaan aikaan kuin sovellus. Merkki on etusivun herossa ja lopussa, alatunnisteessa kaikilla sivuilla sekä `AppCta`-korttina työkalusivuilla laskimen jälkeen ja artikkelien lopussa. Merkkikuvat `public/images/badges/google-play-badge-<kieli>.png` ovat Googlen virallisia eikä niitä saa muokata; lähdepaketti `Google Play Badges/` on gitignoressa. Play-osoite on `GOOGLE_PLAY_URL` (brand.ts), tekstit `ui.ts`:n avaimissa `getItOnGooglePlay`, `appCtaTitle` ja `appCtaText`.
+
+**Poistettu:** Hero, Marquee, YarnPath, NineTools, FreeToolsCallout, TrustSection, PullQuote, PricingCards ja vanha HomeFaq sekä niiden GSAP-animaatiot (marquee, lankapolku, PullQuote/SplitText).
+
+## Yläpalkki ja alatunniste
+
+- `Navbar.astro`: paperinen välilehti vasemmassa yläkulmassa, EI kiinteä (bodyssa ei ole enää 80px yläpaddingia). Englanniksi linkit The app (`/#inside`), Pricing (`/#pricing`), Free tools ja Articles; lokalisoiduilla sivuilla työkalut, artikkelit ja kielivalitsin. Puhelimessa valikko avautuu välilehden alle.
+- `Footer.astro`: tumma pyöreäkulmainen alue, nimi + kuvausrivi + "Made in Finland", sarakkeet työkalut / artikkelikategoriat / sovellus, alarivi © Finnvek ja Back to top. Logoleima on CSS-maskina vesileimana (`/logo.webp`). Yläreunalla istuu neulottu tonttu (`KNITWORK["gnome-striped"]`) omassa nollakorkeassa `.footer-perch`-rivissään, koska alatunniste leikkaa sisältönsä (`overflow: clip`). Tonttu on koottu vartalosta ja kahdesta jalasta (`gnome-body`, `gnome-leg-left/right`), ja sen nimi ja vihje (`role="img"`, `aria-label`, `title`) ovat ui.ts:n `knittedGnome` ja ohjetiedot, kun ne ovat tiedossa. Kun alatunniste tulee näkyviin, tonttu hyppää paikalleen ja heiluttaa jalkojaan noin yhdeksän sekunnin välein; hiiren alla tai napautettaessa se hypähtää ja potkii vilkkaasti. Tekstit `ui.ts`:n avaimista `footerTagline`, `madeInFinland` ja `backToTop`.
 
 ## Tool-sivujen rakenne
 
-Hero (Lalezar H1, intro, back-link → tools index) → laskuri/taulukko-osio → SEO-sisältö → FAQ (`<details>/<summary>`) → Waitlist CTA (`data-waitlist-signup`) → Footer. Lokalisoidut tools-sivut käyttävät `LocalizedToolPage.astro`-pohjaa; englanninkieliset tool-sivut ovat edelleen omia `.astro`-sivujaan.
+Hero (Lalezar H1, intro, paluulinkki → tools index) → työkalukortti (laskuri/taulukko) → latauskehotus (`AppCta`) → SEO-sisältö → FAQ (`<details>/<summary>`) → julkaisuhinnan kuponki (vain englanniksi) → Footer. Lokalisoidut tools-sivut käyttävät `LocalizedToolPage.astro`-pohjaa; englanninkieliset tool-sivut ovat edelleen omia `.astro`-sivujaan.
 
-`src/scripts/waitlistSignup.ts` omistaa waitlist-submit-logiikan. Footerin työkalulinkit tulevat `src/i18n/tools.ts`-helperistä ja artikkelikategoriat `src/i18n/articles.ts`-helperistä.
+- **Yhteinen runko:** `src/styles/tool-page.css` (otsikko-osio, paluulinkki, lukupalsta, turkoosi FAQ sovelluksen napilla, hintakuponki sekä laskurien yhteiset kentät, − ja + ‑napit `/images/buttons/`, yksikköpilleri, laskentapainike ja Lalezar-tulos). Sen tuovat kuusi englanninkielistä työkalusivua ja `LocalizedToolPage`. Älä kopioi näitä sääntöjä sivujen omiin `<style>`-lohkoihin: scoped-säännöt ohittaisivat yhteisen tyylin.
+- **Otsikko-osio** on työkalun värinen iso värialue (`.tool-hero.variant-*`), ja **työkalukortti** (`.form-card`, global.css) on sen päällä kuponkina: leikkausviiva `--cut-line` ja sakset `--scissors`. Taulukoiden otsikkorivi on työkalun värinen ja rivit vuorottelevat (`--row-bg`-muuttuja tool-page.css:ssä; sivujen taulukkosäännöt lukevat sen).
+- **Värit** (`.variant-*` global.css:ssä, samat kuin etusivun ohjekorteissa): `rust` (silmukkalaskuri), `ochre` (langanmenekki), `olive` (lankavahvuudet), `teal` (puikkokoot), `rose` (kokotaulukot), `brown` (lyhenteet). `--tool` perusväri, `--tool-ink` korostus paperilla, `--tool-block`/`--tool-block-ink` värialue ja sen teksti. Älä palauta korttien värinauhaa: se näytti geneeriseltä.
+- Sivujen omissa tyyleissä ovat vain työkalukohtaiset osat (taulukot, haku, välilehdet). Välilehdet ja suodattimet ovat pillereitä, otsikot Barlow-fontilla ilman isoja kirjaimia. LocalizedToolPagen `wide`-prop (oletus tosi) tekee taulukkokortista leveän; laskurisivut antavat `wide={false}`.
+- **Navigointilinkit** ovat kaikilla sivuilla `PillLink.astro` (paperinen pilleri ja litteä nuolinappi; `direction="back"` paluulinkeille, `"forward"` esim. "Näytä lisää" ‑linkeille). Nuolen kuvio on global.css:n `--arrow-left`.
+
+## Listaussivut (työkalut, artikkelit, kategoriat)
+
+- `src/styles/listing.css`: otsikko-osio (yläotsake tarrana), kategorianavigaatio pillereinä, osiot ja artikkelikortit kategorian värisinä pyöreäkulmaisina kortteina, joiden sisäreunalla on ommel (katkoviiva) ja alarivillä päivämäärä ja nuolinappi. Kategoriasivun otsikko-osio on kategorian värinen värialue. Kategorioiden värit `src/lib/categories.ts` → `.variant-*`. Listaussivuilla ei ole yläotsakkeita ("Articles", "Kategoria"); otsikko riittää.
+- **Artikkelisivu** (`ArticleLayout.astro`, kaikki kielet): otsikko-osio on kategorian värinen värialue; ylimpänä kaksi pilleriä (kaikki artikkelit ja tämän artikkelin kategoria), sitten otsikko ja tekijä- ja päiväysrivi. Leipäteksti alkaa paperilla värialueen jälkeen.
+- **Artikkelien FAQ** muunnetaan buildin aikana turkoosiksi avautuvaksi FAQ:ksi (`src/lib/articleFaqPlugin.mjs`, Sätteri-markdownin hast-liitännäinen, kytketty `astro.config.mjs`:n `markdown.processor`-asetukseen). Tunnistaa otsikot "FAQ"/"Common questions" ja kysymykset lihavoituina (`**Kysymys?**` samassa tai omassa kappaleessa, tai pisteeseen päättyvä toteamus rivinvaihdolla). Markdown pysyy ennallaan. Tyyli `src/styles/faq-block.css` on yhteinen työkalusivujen FAQ:n kanssa.
+- **Artikkelien taulukot** muunnetaan buildin aikana ommelluiksi korteiksi (`src/lib/articleTablePlugin.mjs`, Sätteri-markdownin hast-liitännäinen FAQ-liitännäisen rinnalla): `.article-table-card` > `.article-table-scroll` > taulukko. Otsikkorivi on artikkelin kategorian värinen (`.article-body` saa kategorian `variant-*`-luokan), rivit vuorottelevat, ja ensimmäinen sarake pysyy paikallaan vieritettäessä. Solu, joka alkaa sanalla Yes, No, Pro, Paid tai Not listed, saa sanasta tilapillerin (`.status-pill.is-yes/-paid/-no/-unknown`), ja sanan jälkeinen tarkennus siirtyy pillerin alle (`.status-note`); käännöksiä varten sanat lisätään `STATUS_WORDS`-listaan. ArticleLayoutin skripti antaa vierittyvälle osalle nimen ja kohdistuksen.
+- **Ommeltu värikortti** (`.stitched-card` listing.css:ssä, nuolinappi `.card-arrow`) on yhteinen artikkelikorteille ja 404-sivun linkkikorteille.
+- **About** (`about.astro`): oliivinen otsikko-osio, jossa on tekijän kuva sellaisenaan (`/images/about/emma.webp`, ei kehystä) bannerin alareunaa vasten (leveällä näytöllä tekstin oikealla, puhelimessa sen alla), tarina lukupalstana ja "KnitTools started as a gift" ‑kappale nimilappuna (`.gift-note`).
+- **404** (`404.astro`): iso Lalezar-"404", jonka nollana on lankakerä (`role="img"`, `aria-label="404"`), etusivun painike ja kolme ommeltua värikorttia.
+- **Työkalulistaus** (`ToolsIndexPage.astro`, kaikki kielet) käyttää etusivun ohjekortteja: tyyli `src/styles/pattern-card.css`, kuvat ja viivojen paikat `src/lib/toolCards.ts`. Kortin paikkaluokka (`card-top-left` …) kertoo työkalun.
+
+Footerin työkalulinkit tulevat `src/i18n/tools.ts`-helperistä ja artikkelikategoriat `src/i18n/articles.ts`-helperistä.
+
+## Neulekuvat (mallitilkut ja valmiit työt)
+
+Sivuston oikeat neuleet ovat Emman vaimon töitä. Neulojan nimeä ei näytetä missään, eikä töille ole erillistä galleriaa: kuvat ovat vain sivujen omissa kohdissa. Kun ohjeen nimi ja suunnittelija ovat tiedossa, ne näytetään kuvan alla.
+
+- **Rekisteri** `src/lib/knitwork.ts`: `SWATCHES` (neulepintojen lähikuvat) ja `KNITWORK` (valmiit työt läpinäkyvällä taustalla). Artikkelikortin tilkku valitaan käännösavaimen mukaan (`getArticleSwatch`). Artikkelin otsikko-osion kuva (`getArticleHeaderImage`) on valmis työ, jos aiheeseen sopii sellainen (`ARTICLE_PIECES`, esimerkiksi pipot pipoartikkelissa), muuten mallitilkku. Työkalusivujen tilkku valitaan värin mukaan (`getToolSwatch`, `ToolVariant`). Ohjetiedot lisätään kuvan `pattern`-kenttään (`name`, `designer`, `url`).
+- **Komponentti** `src/components/KnitPhoto.astro`: `variant="swatch"` on nuppineulalla kiinnitetty mallitilkku ja `"piece"` valmis työ. Molemmat kelluvat otsikko-osion oikeassa reunassa, ja laskuri tai taulukko alkaa niiden alta (`.tool-hero .form-card { clear: both }`). Ohjetekstit tulevat ui.ts:n avaimista `knitPattern` ja `knitDesignedBy`. `variant="tape"` on artikkelikortin yläreunan yli teipattu tilkku; `.articles-grid`:n riviväli ja yläpadding jättävät sille tilaa.
+- `ArticleLayout` saa `articleKey`-propin (englanninkielinen slug) kaikilta 8 kielen artikkelisivuilta.
+- **Etusivun värinauhat** (`.stripe` home.css:ssä): koko nauha on sileää neulepintaa (`textures/stockinette.webp`, soft-light, toistuu saumatta). Otsikko on ommellulla nimilapulla (`.stripe-label`) ja avatun nauhan teksti tasaisella ommellulla laatalla (`.stripe-body`), molemmat nauhan värisiä. Puhelinikkunan (`.feature-stage`) taustana on pehmeästi sumennettu turkoosi neule (`/media/home/stage-teal-knit.webp`, sävy hillitty lähelle `--teal`-väriä). Etusivun "From the workbasket" ‑osion kuva on `KNITWORK.basket`.
+- **Media** `public/media/knits/`: `swatches/` (360px neliöt), `items/`, `props/` (ChatGPT:llä tehdyt nuppineula ja teippi) ja `textures/`. Lähdekuvat ovat kansiossa `Downloads/KnitTools-nettisivut-kuvitus`. Neuleita ei piirretä tekoälyllä uudelleen.
 
 ## Animaatiot
 
-Yksi moottori: **GSAP 3.15 + ScrollTrigger + SplitText**. Älä lisää toista animaatiokirjastoa (anime.js tms.) — rinnakkaiset moottorit kirjoittaisivat samoihin `transform`/`opacity`-arvoihin. GSAP:n kaikki pluginit ovat ilmaisia (3.13+, Webflow 2025).
+Yksi moottori: **GSAP 3.15 + ScrollTrigger**. Poikkeus: etusivun `home.ts` käyttää selaimen omia CSS-animaatioita ja Web Animations API:a (sanamerkin neulonta), ei GSAP:ia. Älä lisää toista animaatiokirjastoa (anime.js tms.) — rinnakkaiset moottorit kirjoittaisivat samoihin `transform`/`opacity`-arvoihin. GSAP:n kaikki pluginit ovat ilmaisia (3.13+, Webflow 2025).
 
 | Tiedosto | Vastuu |
 |----------|--------|
-| `src/scripts/motion.ts` | `prefersReducedMotion()` — koko sivuston ainoa reduced-motion-tarkistus. `countUp()` — laskurien tulosnumeron animaatio. |
-| `src/scripts/revealAnimations.ts` | Kaikki GSAP-koreografia: scroll-revealit, YarnPath-scrub, PullQuote, marquee, `<details>`-akkordionit. Ladataan vain kun `enableRevealAnimations` on päällä. |
+| `src/scripts/motion.ts` | `prefersReducedMotion()` — koko sivuston ainoa reduced-motion-tarkistus. `countUp()` — laskurien tulosnumeron animaatio. `playWhenVisible()` — lisää luokan `is-waiting` ja näkyviin tultaessa `is-arrived`, joilla CSS käynnistää tonttujen saapumisen. |
+| `src/scripts/revealAnimations.ts` | GSAP-koreografia: scroll-revealit ja `<details>`-akkordionit. Ladataan vain kun `enableRevealAnimations` on päällä (ei etusivulla). |
 
-- **PullQuote**: `SplitText.create(..., { type: "words", mask: "words" })` pilkkoo sanat ajonaikaisesti. Älä palauta palvelinpuolen sanapilkontaa. Lainaus on CSS:llä `opacity: 0` kunnes JS lisää `is-split` — muuten pilkkomaton teksti välähtäisi.
-- **Marquee**: CSS-animaatio on perustaso joka toimii ilman JS:ää. GSAP ottaa nauhan haltuun lisäämällä `is-scroll-driven` (sammuttaa CSS-animaation) ja ohjaa suuntaa + vauhtia scrollin mukaan. Nopeus palautuu perustasolle `gsap.ticker`-vaimennuksella, koska ScrollTrigger ei kutsu `onUpdate`ia kun scroll pysähtyy.
 - Jokainen animaatio tarvitsee reduced-motion-polun, ja sisällön on oltava näkyvissä ilman JS:ää.
-- **Poikkeus: etusivun koristeanimaatiot pyörivät reduced motion -tilassakin.** Tuotteen omistajan päätös 13.8.2026 — niiden halutaan käyttäytyvän identtisesti kaikilla laitteilla. Älä "korjaa" näitä takaisin:
-  - **Marquee** — opt-out kahdessa paikassa jotka on pidettävä synkassa: `global.css`:n reduced-motion-lohkon `.marquee-track`-poikkeus (kumoaa universaalin `animation-duration: 0.01ms !important` -resetin) ja `initMarquee`, jossa ei ole `prefersReducedMotion()`-paluuta.
-  - **YarnPath** — `initYarnPaths`, jossa ei ole `prefersReducedMotion()`-paluuta. Puhtaasti GSAP-vetoinen, joten `global.css`:n resetti ei koske sitä.
-  - Muut animaatiot (scroll-revealit, PullQuote, `<details>`) noudattavat reduced motionia normaalisti.
-- Nauhan kierrosaika on `--marquee-duration` (`global.css`). Sama arvo on peilattuna `revealAnimations.ts`:n `MARQUEE_DURATION`-vakiossa — muuta molemmat yhdessä.
+- Etusivun intro ja videoiden automaattitoisto ohitetaan reduced motion -tilassa.
+- Alatunnisteen tonttu (`Footer.astro`) ja hinnoittelukuponkien tontut (`home.css`, `.coupon-gnome`) käyttävät CSS-animaatioita, jotka `playWhenVisible()` käynnistää. Reduced motion -tilassa ja ilman skriptiä tontut ovat paikallaan. Tonttujen nimi ja vihje tulevat `describeKnit()`-apurista (knitwork.ts), jossa ovat mukana ohjetiedot.
 
 ## Gotchas
 
 - JS-luodut DOM-elementit eivät saa Astron scoped data-attribuutteja → `:global()` CSS:ssä
 - Globaali `a { color: var(--accent) }` voi yliajaa komponenttilinkkien värejä
 - `global.css` sisältää vielä legacy stripe/safe-padding-tokenit, mutta nykyinen layout ei renderöi stripe-nauhaa.
+- `/screens/` on uusi URL, joten `seo:gate --strict` raportoi sen URL-lisäyksenä, kunnes se on tuotannossa.
 - Hinnat tulevat `src/config/pricing.ts`-tiedostosta alueittain (EU €9.99 launch / €14.99 permanent). `TrustSection` ei kovakoodaa hintaa vaan käyttää `RegionalPrice`- ja `RegionalPricingNote`-komponentteja — muuta hinta vain configiin.
-- Astro 7:n markdown-prosessori tekee parittomasta `"`-merkistä **avaavan** lainausmerkin (`“`). Artikkeleissa tuumamitat pitää siis kirjoittaa eksplisiittisellä sulkevalla merkillä: `40”`, ei `40"`. Skriptit `<script>`-tageissa joissa on attribuutti tarvitsevat `is:inline`, muuten `astro check` antaa astro(4000)-vihjeen.
+- Markdown-käsittelijä on Sätteri (`@astrojs/markdown-satteri`, `satteri()` astro.config.mjs:ssä). `markdown.rehypePlugins` ei toimi sen kanssa; käytä `satteri({ hastPlugins })`. Astro 7:n markdown-prosessori tekee parittomasta `"`-merkistä **avaavan** lainausmerkin (`“`). Artikkeleissa tuumamitat pitää siis kirjoittaa eksplisiittisellä sulkevalla merkillä: `40”`, ei `40"`. Skriptit `<script>`-tageissa joissa on attribuutti tarvitsevat `is:inline`, muuten `astro check` antaa astro(4000)-vihjeen.

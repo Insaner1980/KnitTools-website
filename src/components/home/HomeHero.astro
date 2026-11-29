@@ -1,0 +1,70 @@
+---
+import GooglePlayBadge from "../GooglePlayBadge.astro";
+import RegionalPrice from "../RegionalPrice.astro";
+import HomeDevice from "./HomeDevice.astro";
+import HomeWordmark from "./HomeWordmark.astro";
+import { getPricePhase, type LaunchPhase } from "../../config/pricing";
+
+interface Props {
+  phase: LaunchPhase;
+}
+
+const { phase } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="cover">
+    <div class="burst" aria-hidden="true">
+      <span
+        ><i>only</i><b><RegionalPrice phase={getPricePhase(phase)} current /></b
+        ><i>pay once</i></span
+      >
+    </div>
+    <HomeWordmark id="wordmark" knit />
+
+    <div class="cover-window">
+      <div class="copy">
+        <h1 id="hero-title" style="--n:0">
+          The knitting and crochet app that keeps your place.
+        </h1>
+        <GooglePlayBadge class="hero-badge" style="--n:1" />
+      </div>
+
+      <div class="scene">
+        <img
+          class="cutout shawl"
+          src="/media/home/shawl.webp"
+          width="800"
+          height="1062"
+          alt=""
+        />
+        <HomeDevice
+          videoId="reel"
+          src="/media/home/hero-reel-light.mp4"
+          poster="/media/home/hero-reel-light.webp"
+          preload="auto"
+          aspect="720 / 1416"
+          label="Short demo of KnitTools: projects, row counter, pattern reading line, yarn estimator and insights."
+        />
+      </div>
+
+      <div class="caption">
+        <div class="caption-top">
+          <span class="section-label">In the app</span>
+          <button
+            class="play-toggle"
+            type="button"
+            data-video="reel"
+            aria-label="Pause demo"
+            ><svg viewBox="0 0 16 16"
+              ><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"></path></svg
+            ></button
+          >
+        </div>
+        <h2 id="cap-title">Projects</h2>
+        <p id="cap-text">Every project keeps its row, pattern and yarn.</p>
+        <div class="segments" id="segments"></div>
+      </div>
+    </div>
+  </div>
+</section>

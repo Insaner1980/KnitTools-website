@@ -1,6 +1,9 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import inlineScriptCsp from "./scripts/inline-script-csp.mjs";
+import { satteri } from "@astrojs/markdown-satteri";
+import { articleFaqPlugin } from "./src/lib/articleFaqPlugin.mjs";
+import { articleTablePlugin } from "./src/lib/articleTablePlugin.mjs";
 
 export default defineConfig({
   site: "https://knittoolsapp.com",
@@ -30,9 +33,13 @@ export default defineConfig({
     inlineStylesheets: "always",
   },
   markdown: {
-    shikiConfig: {
-      theme: "github-light",
-    },
+    // Astron oletuskäsittelijä Sätteri; artikkelien FAQ-osio avautuviksi
+    // kysymyksiksi (src/lib/articleFaqPlugin.mjs) ja taulukot korteiksi
+    // tilapillereineen (src/lib/articleTablePlugin.mjs)
+    processor: satteri({ hastPlugins: [articleFaqPlugin, articleTablePlugin] }),
+    // Artikkeleissa on vain text-koodilohkoja, joten korostusta ei tarvita.
+    // Shikin inline-tyylit eivät myöskään sovi CSP:n kanssa.
+    syntaxHighlight: false,
   },
   integrations: [sitemap(), inlineScriptCsp()],
 });

@@ -1,0 +1,17 @@
+---
+// KNITTOOLS-sanamerkki, joka venytetään säiliön levyiseksi (home.ts asettaa --fit).
+// Herossa sanamerkki neulotaan kerros kerrokselta: knit-kerros täytetään skriptillä.
+interface Props {
+  id: string;
+  knit?: boolean;
+}
+
+const { id, knit = false } = Astro.props;
+---
+
+<div class="wordmark" id={id} role="img" aria-label="KnitTools">
+  {knit && <div class="layer knit" data-knit-rows aria-hidden="true" />}
+  <div class="layer solid" aria-hidden="true">
+    <span class="fit">KNITTOOLS</span>
+  </div>
+</div>

@@ -1,12 +1,22 @@
 ---
+import AppCta from "../components/AppCta.astro";
+import KnitPhoto from "../components/KnitPhoto.astro";
+import PillLink from "../components/PillLink.astro";
+import { getArticleHeaderImage } from "../lib/knitwork";
 import PageLayout from "./PageLayout.astro";
+import "../styles/faq-block.css";
 import {
   SITE_URL,
   FINNVEK_URL,
   ORGANIZATION_ID,
   SOCIAL_PROFILE_URLS,
 } from "../config/brand";
-import { getCategoryLabel, type CategorySlug } from "../lib/categories";
+import {
+  CATEGORY_COLORS,
+  getCategoryLabel,
+  type CategorySlug,
+} from "../lib/categories";
+import { routes } from "../i18n/routes";
 import { getArticlesIndexPath } from "../i18n/articles";
 import { useTranslations } from "../i18n/ui";
 import { getHtmlLang, type Lang } from "../i18n/config";
@@ -22,6 +32,8 @@ interface Props {
   lang?: Lang;
   canonicalPath?: string;
   alternates?: Partial<Record<Lang, string>>;
+  /** Englanninkielinen slug, josta artikkelin mallitilkku valitaan */
+  articleKey: string;
 }
 
 const {
@@ -35,7 +47,9 @@ const {
   lang = "en",
   canonicalPath,
   alternates,
+  articleKey,
 } = Astro.props;
+const headerImage = getArticleHeaderImage(articleKey, category);
 const t = useTranslations(lang);
 const categoryLabel = getCategoryLabel(category, lang);
 const articleCanonicalPath = canonicalPath ?? `/articles/${Astro.params.slug}/`;
@@ -125,46 +139,60 @@ const articlesPath = getArticlesIndexPath(lang);
   />
 
   <article class="article">
-    <header class="article-header">
+    <header class:list={["article-header", CATEGORY_COLORS[category]]}>
       <div class="article-header-inner">
-        <p class="eyebrow">
-          <a href={articlesPath} class="eyebrow-back">← {t("allArticles")}</a>
-        </p>
-        <p class="article-category">{categoryLabel}</p>
-        <h1>{title}</h1>
-        <p class="article-meta">
-          <span>{t("byline")}</span>
-          <span>{dateLabel}</span>
-        </p>
+        <KnitPhoto
+          image={headerImage.image}
+          variant={headerImage.kind}
+          lang={lang}
+        />
+        <div class="article-header-text">
+          <div class="article-nav">
+            <PillLink href={articlesPath} label={t("allArticles")} />
+            <PillLink
+              href={routes.category[category][lang]}
+              label={categoryLabel}
+              direction="forward"
+            />
+          </div>
+          <h1>{title}</h1>
+          <p class="article-meta">
+            <span>{t("byline")}</span>
+            <span>{dateLabel}</span>
+          </p>
+        </div>
       </div>
     </header>
 
-    <div class="article-body">
+    <div class:list={["article-body", CATEGORY_COLORS[category]]}>
       <div class="prose">
         <slot />
       </div>
     </div>
   </article>
+  <AppCta lang={lang} />
 </PageLayout>
 
 <script>
-  document.querySelectorAll(".article-body .prose > table").forEach((table) => {
-    let heading = table.previousElementSibling;
-    while (heading && !/^H[2-6]$/.test(heading.tagName)) {
-      heading = heading.previousElementSibling;
-    }
-    const region = document.createElement("div");
-    region.className = "article-table-scroll";
-    region.setAttribute("role", "region");
-    region.setAttribute(
-      "aria-label",
-      heading?.textContent?.trim() ||
-        document.querySelector("h1")!.textContent!,
-    );
-    region.tabIndex = 0;
-    table.before(region);
-    region.append(table);
-  });
+  // Taulukkokortit tehdään buildissa (articleTablePlugin.mjs); tässä kortti
+  // saa edeltävän otsikon mukaisen nimen ja näppäimistökohdistuksen, jotta
+  // leveää taulukkoa voi vierittää nuolinäppäimillä
+  document
+    .querySelectorAll<HTMLElement>(".article-body .article-table-scroll")
+    .forEach((region) => {
+      let heading = (region.closest(".article-table-card") ?? region)
+        .previousElementSibling;
+      while (heading && !/^H[2-6]$/.test(heading.tagName)) {
+        heading = heading.previousElementSibling;
+      }
+      region.setAttribute("role", "region");
+      region.setAttribute(
+        "aria-label",
+        heading?.textContent?.trim() ||
+          document.querySelector("h1")!.textContent!,
+      );
+      region.tabIndex = 0;
+    });
 </script>
 
 <style>
@@ -172,74 +200,88 @@ const articlesPath = getArticlesIndexPath(lang);
     color: var(--ink);
   }
 
+  /* Otsikko-osio on kategorian värinen värialue kuten kategoria- ja
+     työkalusivuilla; leipäteksti alkaa sen jälkeen paperilla */
   .article-header {
-    padding: 80px 40px 32px;
+    margin: 0.4rem var(--inset) 0;
+    padding: clamp(2rem, 5vw, 3.5rem) var(--gutter) clamp(2.4rem, 5vw, 3.6rem);
+    border-radius: var(--radius-lg);
+    background: var(--grain), var(--tool-block);
+    color: var(--tool-block-ink);
   }
 
   .article-header-inner {
-    max-width: 720px;
+    max-width: 47.5rem;
     margin: 0 auto;
+    /* Puhelimessa neulekuva kelluu tekstin oikealla puolella, ja otsikko-osio
+       venyy sen mittaiseksi */
+    display: flow-root;
   }
 
-  .eyebrow {
+  /* Leveämmällä näytöllä teksti ja neulekuva ovat rinnakkain, ja kuva on
+     pystysuunnassa tekstin keskellä */
+  @media (min-width: 641px) {
+    .article-header-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .article-header-text {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .article-header-inner > :global(.knit-figure) {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+    }
+  }
+
+  /* Leipätekstin alapalsta riittää väliksi ennen latauskehotusta */
+  .article + :global(.app-cta) {
+    margin-top: 0;
+  }
+
+  /* Polku: kaikki artikkelit ja tämän artikkelin kategoria */
+  .article-nav {
     display: flex;
-    align-items: baseline;
-    gap: 12px;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    margin: 0 0 24px;
-  }
-  .eyebrow-back {
-    color: var(--ink-soft);
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-  .eyebrow-back:hover {
-    color: var(--terracotta);
-  }
-  .eyebrow-sep {
-    opacity: 0.5;
-  }
-  .eyebrow-cat {
-    color: var(--ink-soft);
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0 0 clamp(1.6rem, 3vw, 2.2rem);
   }
 
   .article-header h1 {
     overflow-wrap: anywhere;
-    font-family: var(--serif);
+    hyphens: auto;
+    font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+    font-size: clamp(2.4rem, 4.8vw, 3.9rem);
     line-height: 1.05;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    margin: 0 0 24px;
+    letter-spacing: normal;
+    text-wrap: balance;
+    color: inherit;
+    margin: 0 0 1.4rem;
   }
 
   .article-meta {
-    font-family: var(--font-body);
-    font-size: 14px;
-    color: var(--ink-soft);
-    margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-  .meta-sep {
-    opacity: 0.5;
+    gap: 0.3rem 1.4rem;
+    margin: 0;
+    font: 700 1rem/1.3 var(--font-label);
+    color: inherit;
   }
 
   .article-body {
-    padding: 32px 40px 96px;
-    border-top: 1px solid var(--ink);
+    padding: clamp(1rem, 3vw, 2rem) var(--gutter) clamp(4rem, 8vw, 6rem);
   }
 
   .prose {
-    max-width: 720px;
-    margin: 48px auto 0;
+    max-width: 47.5rem;
+    margin: clamp(1.6rem, 4vw, 2.6rem) auto 0;
     font-family: var(--body-ed);
     font-size: clamp(17px, 1.4vw, 18px);
     line-height: 1.7;
@@ -348,45 +390,132 @@ const articlesPath = getArticlesIndexPath(lang);
     line-height: 1.6;
   }
 
+  /* Taulukko ommellulla kortilla kuten työkalusivuilla: kategorian värinen
+     otsikkorivi, hennosti vuorottelevat rivit ja ensimmäinen sarake
+     paikallaan, kun leveää taulukkoa vieritetään. Kortin tekee
+     articleTablePlugin.mjs. */
+  .prose :global(.article-table-card) {
+    margin: 2em 0;
+    padding: 1.1rem 1.1rem 0.9rem;
+    border-radius: 1.2rem;
+    background: var(--grain), var(--card);
+    outline: 2px dashed var(--cut-line);
+    outline-offset: -0.55rem;
+    box-shadow: 0 0.7rem 1.5rem rgb(70 48 16 / 0.12);
+  }
+
   .prose :global(.article-table-scroll) {
     overflow-x: auto;
-    margin: 1.8em 0;
+    border-radius: 0.7rem;
   }
 
   .prose :global(.article-table-scroll:focus-visible) {
-    outline: 2px solid var(--terracotta);
-    outline-offset: 3px;
+    outline: 3px solid var(--tool-ink);
+    outline-offset: 2px;
+  }
+
+  .prose :global(table) {
+    --row-bg: var(--card);
+    width: 100%;
+    margin: 1.8em 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--ts-table-cell-size);
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
   }
 
   .prose :global(.article-table-scroll > table) {
     margin: 0;
   }
 
-  .prose :global(table) {
-    width: 100%;
-    margin: 1.8em 0;
-    border-collapse: collapse;
-    font-size: var(--ts-table-cell-size);
-    line-height: 1.45;
-  }
-
   .prose :global(th),
   .prose :global(td) {
-    padding: 0.55em 1.1em 0.55em 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    padding: 0.6em 0.9em;
+    background: var(--row-bg);
     text-align: left;
     vertical-align: top;
   }
 
-  .prose :global(th) {
-    font-size: var(--ts-table-header-size);
-    font-weight: 600;
-    color: var(--ink);
+  /* Solujen väliin jäävä alipikselin rako näkyisi pystyviivana; solun tausta
+     jatkuu pikselin seuraavan solun alle */
+  .prose :global(th:not(:last-child)),
+  .prose :global(td:not(:last-child)) {
+    box-shadow: 1px 0 0 var(--row-bg);
   }
 
-  .prose :global(th:last-child),
-  .prose :global(td:last-child) {
-    padding-right: 0;
+  .prose :global(th) {
+    --row-bg: var(--tool-block);
+    font: 700 var(--ts-table-header-size) / 1.3 var(--font-label);
+    color: var(--tool-block-ink);
+  }
+
+  .prose :global(thead th:first-child) {
+    border-radius: 0.7rem 0 0 0.7rem;
+  }
+
+  .prose :global(thead th:last-child) {
+    border-radius: 0 0.7rem 0.7rem 0;
+  }
+
+  .prose :global(tbody tr:nth-child(even)) {
+    --row-bg: color-mix(in srgb, var(--tool) 10%, var(--card));
+  }
+
+  .prose :global(tbody td:first-child) {
+    font-weight: 600;
+  }
+
+  /* Ensimmäinen sarake (esim. sovelluksen nimi) pysyy näkyvissä vieritettäessä */
+  .prose :global(.article-table-scroll th:first-child),
+  .prose :global(.article-table-scroll td:first-child) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    box-shadow:
+      -2px 0 0 var(--row-bg),
+      1px 0 0 var(--row-bg);
+  }
+
+  /* Tilapillerit (articleTablePlugin.mjs): teksti on aina mukana, väri vain
+     helpottaa silmäilyä */
+  .prose :global(.status-pill) {
+    display: inline-block;
+    vertical-align: top;
+    padding: 0.05em 0.6em 0.1em;
+    border-radius: 99px;
+    font: 700 0.85em / 1.45 var(--font-label);
+    white-space: nowrap;
+  }
+
+  /* Tarkennus pillerin alla omalla rivillään, hillitympänä */
+  .prose :global(.status-note) {
+    display: block;
+    margin-top: 0.3em;
+    font-size: 0.88em;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  .prose :global(.status-pill.is-yes) {
+    background: color-mix(in srgb, var(--olive) 20%, var(--card));
+    color: var(--olive);
+  }
+
+  .prose :global(.status-pill.is-paid) {
+    background: color-mix(in srgb, var(--ochre) 35%, var(--card));
+    color: color-mix(in srgb, var(--ochre) 40%, var(--ink));
+  }
+
+  .prose :global(.status-pill.is-no) {
+    background: color-mix(in srgb, var(--rust) 14%, var(--card));
+    color: var(--rust-deep);
+  }
+
+  .prose :global(.status-pill.is-unknown) {
+    background: transparent;
+    color: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--rule);
   }
 
   .prose :global(hr) {
@@ -402,15 +531,29 @@ const articlesPath = getArticlesIndexPath(lang);
     margin: 2em 0;
   }
 
-  @media (max-width: 768px) {
-    .article-header {
-      padding: 60px 20px 28px;
-    }
-    .article-body {
-      padding: 28px 20px 72px;
-    }
-    .prose {
-      margin-top: 32px;
-    }
+  /* FAQ turkoosina värialueena (faq-block.css, articleFaqPlugin.mjs);
+     proosan omat otsikko-, kappale- ja linkkisäännöt kumotaan sen sisällä */
+  .prose :global(.article-faq) {
+    margin: 3.5rem 0 0;
+    padding: clamp(2rem, 4vw, 3rem) clamp(1.4rem, 4vw, 2.6rem);
+  }
+
+  .prose :global(.article-faq h2) {
+    margin: 0 0 1.6rem;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: inherit;
+  }
+
+  .prose :global(.article-faq p) {
+    margin: 0;
+  }
+
+  .prose :global(.article-faq > p) {
+    margin-top: 1.4rem;
+  }
+
+  .prose :global(.article-faq a),
+  .prose :global(.article-faq strong) {
+    color: inherit;
   }
 </style>

@@ -1,108 +1,128 @@
 ---
-title: "Choosing a knitting app: features to look for"
-browserTitle: "Choosing a knitting app: features to look for"
-description: "Choose a knitting app for your workflow: compare counters, calculators, PDF tools, offline access, pricing, backups, and device support."
+title: "Best knitting apps in 2026: which one fits how you knit"
+browserTitle: "Best knitting apps 2026: KnitTools, knitCompanion and more"
+description: "Six knitting apps and Ravelry compared: counters, PDF patterns, Ravelry, yarn stash, offline use and pricing. Find the one that fits your projects and your phone."
 category: "app-tools"
 categoryOrder: 1
 publishDate: "2026-05-01"
-updatedDate: 2026-10-18
+updatedDate: 2026-11-28
 tags:
   - "best knitting apps"
-  - "choosing a knitting app"
+  - "knitting app comparison"
   - "knitting counter app"
-  - "knitting calculator app"
   - "best knitting apps android"
+  - "ravelry app"
 ---
 
-A knitting app can keep counts, calculations, and project notes together. The useful features depend on how you knit: a simple counter may be enough for a scarf, while a garment with several shaping instructions may benefit from extra counters and notes.
+There's no single best knitting app. A counter you can tap with your elbow is all you need for a plain sweater body, and it gets frustrating fast on a lace chart. Below are six apps and Ravelry, each described by what it does well, so you can match one to your projects and the phone in your bag.
 
-This is a feature-selection guide, not a tested ranking of named apps. Start with the tasks you want help with, then check the app's documentation and the version offered for your device.
+A note on who wrote this: knittoolsapp.com is made by Finnvek, the developer of KnitTools, and KnitTools is one of the apps here. Every app is described from its own store listing and website, and where another app does something better, the comparison says so. Details were checked on November 28, 2026. Apps change often, so look at the listing again before you pay.
 
-## The features that matter most
+## Quick picks
 
-### Row counter
+- **You knit on Android and want counter, patterns and calculators in one place:** [KnitTools](#knittools).
+- **You work from complex charts:** [knitCompanion](#knitcompanion) has the deepest pattern-tracking tools.
+- **You want to count hands-free, by voice or from a watch:** [My Row Counter](#my-row-counter).
+- **Your projects and stash already live on Ravelry:** [Stash2Go II](#stash2go-ii).
+- **You want a light project notebook with counters:** [Pocket Knitting](#pocket-knitting).
+- **You like buying patterns in an interactive format:** [Ribblr](#ribblr).
 
-A basic counter increases when you tap it. Decide whether you are recording completed rows, rounds, or repeats, and use that convention consistently. A tap counter does not detect your knitting automatically.
+## The apps at a glance
 
-For [“at the same time” instructions](/articles/at-the-same-time-knitting/), separate counters can help with shaping at different intervals. A written schedule tied to one row count can also work; the pattern does not require a fixed number of counters.
+| App             | Platforms                             | Pricing model                                                             | Best for                                      |
+| --------------- | ------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------- |
+| KnitTools       | Android                               | Free version; Pro is a one-time purchase with a 14-day trial              | An all-in-one Android workspace               |
+| knitCompanion   | iOS, Android, Kindle Fire, macOS      | Free Basics; Setup+Essentials is a yearly subscription with a 7-day trial | Charts and complex patterns                   |
+| My Row Counter  | Android, iPhone, Wear OS, Apple Watch | Free with in-app purchases                                                | Voice control and watch counting              |
+| Stash2Go II     | Android, iPhone, iPad                 | Free with ads; subscription or one-time purchase removes ads              | Ravelry users                                 |
+| Pocket Knitting | Android, iPhone                       | Free with in-app purchases                                                | Small projects with several labelled counters |
+| Ribblr          | Android, iPhone, iPad, web            | Free with ads; Ribblr+ membership                                         | Interactive patterns and a pattern shop       |
+| Ravelry         | Website                               | Free                                                                      | Pattern and yarn database, community          |
 
-Look for project association so you can switch projects without resetting another count. Notes about the current pattern section and any changes can help after a break. Session history is useful if you want a record of when you worked, but it cannot establish your place in the pattern unless your entries are accurate.
+## Features compared
 
-Check button size, undo, text size, and screen-reader operation on your device. If voice control matters, check supported commands, languages, and connection requirements. A feature list alone does not establish accessibility or reliable operation.
+“Not listed” means the store listing doesn't mention the feature. It may still be there, so check the app itself if it matters to you.
 
-### Calculators
+| App             | Multiple counters | PDF patterns               | Ravelry                | Yarn stash       | Offline          | Voice control |
+| --------------- | ----------------- | -------------------------- | ---------------------- | ---------------- | ---------------- | ------------- |
+| KnitTools       | Pro               | Yes, with reading line     | Sign-in, PDF downloads | Pro              | Yes              | No            |
+| knitCompanion   | Yes               | Yes, markup in paid tier   | Link to Ravelry        | Not listed       | Yes              | Paid, on iOS  |
+| My Row Counter  | Yes               | Yes, with annotations      | Search and library     | Not listed       | Not listed       | Yes           |
+| Stash2Go II     | Yes               | Yes, with markers          | Full Ravelry app       | Yes              | Yes, syncs later | Not listed    |
+| Pocket Knitting | Yes               | Import PDF or image        | In Ravelry's directory | Yarn per project | Not listed       | Not listed    |
+| Ribblr          | Inside ePatterns  | Converts PDFs to ePatterns | Not listed             | Not listed       | Not listed       | Not listed    |
 
-**Cast-on calculator.** Check which gauge and width units it accepts and how it rounds. If you need an 8-stitch repeat or a multiple of 12 plus 3, check for explicit support or adjust the result yourself, including edge stitches.
+## KnitTools
 
-**Yarn estimator.** Check the inputs: preset sizes and yarn categories are different from your own measurements or swatch consumption. The output is an estimate, not a guarantee that you will have enough yarn. Check whether the allowance for swatching and finishing is included.
+[KnitTools](/) is an Android app for knitting and crochet projects. Everything is stored on your phone, so projects, counters and saved patterns keep working in a cabin with no signal.
 
-**Increase/decrease calculator.** Check whether it asks for the number of changes or the final stitch count, and whether its spacing fits your edges and stitch pattern.
+The free version has the row and round counter with undo and history, a PDF pattern viewer with a reading line, Ravelry sign-in for saving pattern PDFs, four calculators (gauge, cast-on, increases and decreases, yarn), a reference library of needles, sizes, symbols and abbreviations, one active project, and twelve interface languages.
 
-**Gauge calculator.** A comparison can show a mismatch with the pattern. It cannot guarantee the right needle size or fabric; check those with a new swatch.
+Pro adds unlimited projects, project notes, extra counters for repeats, shaping and row sections, in-app row reminders, progress photos linked to your count, project stats and streaks, a home-screen counter widget, a yarn library, turning photos of paper patterns into a PDF, and pasting a written instruction into a calculator. It's a one-time purchase with a 14-day free trial that needs no card. See [current pricing](/#pricing).
 
-You do not need every calculator in one app. Choose the ones that answer questions you actually encounter.
+The limits are real, too. KnitTools is Android only, and there's no cloud sync between devices: you make a backup file yourself and choose where to keep it. No voice control, no watch app. The instruction paste understands common English phrasings, not every way a pattern can be written.
 
-### Yarn management
+## knitCompanion
 
-If you want a digital stash, look for fiber content, yarn weight, color, dye lot, length, quantities, and care notes. Try searching or filtering for a yarn you own. Duplicate cards and photos may reduce typing, but check which details still need manual entry. An inventory is useful only if you keep its quantities up to date.
+[knitCompanion](https://www.knitcompanion.com/) from Create2Thrive has been around for years and is still the specialist for following patterns, especially charts. The free Basics let you create unlimited projects, track your row and your place along it, use counters and a timer, add PDFs and link to Ravelry and Dropbox.
 
-### Offline access
+The paid Setup+Essentials tier is where it earns its reputation: magic markers to count and highlight stitches, chart recognition, joining a chart and written rows under one marker, scribbling on patterns, and reminders for [“at the same time” instructions](/articles/at-the-same-time-knitting/). The iOS listing also mentions hands-free voice commands. knitCompanion's site describes Setup+Essentials as a yearly subscription with a 7-day free trial for new subscribers.
 
-Check exactly which actions work without a connection: opening a saved project, changing its count, using calculators, or reading an already downloaded pattern. A saved web link is not an offline PDF. Check initial-download and sign-in requirements separately from everyday offline use.
+Worth knowing before you start: the best tools ask for some setup on each pattern, and the paid tier renews every year.
 
-## Features to choose for your workflow
+## My Row Counter
 
-Pattern reading can be a priority if you want the instructions beside your counter. Distinguish PDF import, viewing, annotations, and export; importing a file does not imply that the app interprets its instructions. Check whether annotations remain in an exported copy.
+[My Row Counter](https://play.google.com/store/apps/details?id=com.row_counter) from Annapurnapp Technologies puts the counter first, and over a million Android downloads suggest a lot of knitters like it that way. You can import patterns from a web page or PDF, set up several counters, highlight your current line, annotate PDFs and add reminders for specific rows.
 
-Community tools can help if you want to share projects or discuss a pattern. Videos and animations are worth evaluating for clear hand positions, replay controls, and explanations you can follow. Timers, reminders, and streaks are optional: choose them if they help you, and check whether you can turn them off.
+Its best trick is voice control. You say the word, the count goes up, and your hands stay on the needles. Counters also work from a Wear OS watch or an Apple Watch. Extra features are in-app purchases, and the listing doesn't describe a yarn stash.
 
-## Phone vs tablet
+## Stash2Go II
 
-Try the size of pattern text or charts you normally use. A larger screen may reduce zooming; a phone may be easier to carry. If you use both, check whether the same app and purchase work on both devices and whether project changes actually synchronize. Installing an app twice does not establish synchronization.
+[Stash2Go II](https://play.google.com/store/apps/details?id=com.luxx.Stash2GoII) is an unofficial Ravelry app for Android and Apple devices. If your projects, stash and pattern library already live on Ravelry, this is the app that brings them to your phone: pattern search, projects, stash with yarn usage, forums, a PDF viewer with markers and several linked row counters. It's designed to work offline and sync your changes later.
 
-## Pricing models
+You need a Ravelry account, and the free version shows ads. According to the listing, every feature is in the free version; paying only removes the ads.
 
-**One-time purchase:** check what the payment unlocks and whether it covers other platforms or future major versions. A single payment is not a promise of indefinite updates.
+## Pocket Knitting
 
-**Subscription:** compare the billing period, included features, renewal terms, and access after cancellation. Compare an annual plan with 12 monthly payments only when they provide the same features.
+[Pocket Knitting](https://play.google.com/store/apps/details?id=com.rfsp.pocketknitting) is a project notebook and not much more, which is its appeal. Each project can have several labelled row counters, an imported PDF or image of the pattern, reference photos and the yarn you chose. The app remembers where you last looked in the pattern. Check what the in-app purchases unlock before relying on a feature.
 
-**Free download or trial:** neither necessarily means continued free use. Check trial expiry, automatic renewal, project limits, and which tools remain free.
+## Ribblr
 
-**Free with ads or paid extras:** check where ads appear and what a purchase removes or unlocks. Judge the free tier against your needs; a useful standalone counter need not include calculators.
+[Ribblr](https://ribblr.com/) is a pattern platform first and a tracking app second. Its interactive ePatterns show your chosen size, track your progress and include video tutorials, and you can buy from independent designers or sell your own. The Ribbuild tool turns PDF patterns into ePatterns.
 
-Use the price shown for your region, currency, and platform. This guide does not quote third-party prices.
+The free version has ads and a daily limit on claiming free patterns; Ribblr+ memberships remove both. Ribblr's tools work best on patterns in its own format; a PDF bought elsewhere has to be converted first.
 
-## Privacy and data
+## Ravelry
 
-Check why permissions are requested and whether they relate to a feature you want, such as selecting a PDF or adding a photo. Read the privacy information and account requirements rather than assuming knitting data is unimportant or that offline use means no data collection.
+[Ravelry](https://www.ravelry.com/) isn't an app. It's the website many knitters already use for patterns, yarn details, project notes and community, and Ravelry states that it has [no official app](https://www.ravelry.com/about/apps). Instead it keeps a directory of apps by other developers that work with it, several of them above.
 
-Saving, backup, export, and synchronization solve different problems. Saving keeps the working copy; backup should let you restore it; export provides a file whose contents and compatibility you need to check; synchronization transfers changes between devices. A device backup does not establish cross-device sync. Check whether PDFs, photos, and notes are included, and what happens to data after deleting an account or ending a subscription.
+## What to check before you choose
 
-## Platform fit
+**Counting.** How many counters can one project have, and can they repeat or link to each other? Check the button size, undo, and whether the count stays with the project when you switch.
 
-Verify the exact product name, developer, supported devices, operating-system version, and interface languages. A translated article or store description does not prove that the app interface supports that language. Then assess the controls and reading experience on the device you knit with.
+**Patterns.** Importing a PDF isn't the same as marking it up. Look for a line marker, highlighting and notes, and whether your marks stay with the pattern.
 
-## What KnitTools includes
+**Offline use and backups.** Open a project in flight mode before a trip. Find out whether the app syncs, makes backups or neither, and where your PDFs and photos end up.
 
-This guide is published by Finnvek, the maker of KnitTools.
+**Pricing.** A one-time purchase, a yearly subscription and ad removal are very different deals. Check what stays free, what a trial turns into, and the price in your own store and currency.
 
-[KnitTools](/) is being built as an Android toolkit for project tracking, row counting, calculation, and reference lookup. Its implementation includes multiple project counters, project notes, saved patterns, calculators, and reference material. These are app features; the browser calculators linked below are separate tools.
+**Your devices.** Several of these apps run on only one platform. If you move between a phone and a tablet, make sure the app and your purchase work on both.
 
-See the [KnitTools website](/) for app availability.
+Privacy matters too. Read the permissions and the data safety section of the store listing, and note whether an account is required.
 
 ## FAQ
 
-**Do I need a knitting app at all?**
-No. If tick marks on a pattern and a notebook work for you, keep using them. Consider an app when you have a specific task it could make easier.
+**Is there an official Ravelry app?**
+No. Ravelry says it has no official app and lists apps by other developers that connect to it. Stash2Go II is one of them and runs on both Android and iPhone.
 
-**Can I use multiple knitting apps together?**
-Yes. You can use one tool for counting and another for calculations or patterns. Check how you will keep your place and move any data you need between them.
+**Do I have to pay for a knitting app?**
+Not necessarily. Every app here has a free version. What you pay for later differs: more projects, more tools, no ads or a membership.
 
-**Are there free knitting calculators online?**
-Yes. This site's [Cast On Calculator](/tools/cast-on-calculator/) and [Yarn Estimator](/tools/yarn-estimator/) run in the browser without an account or installation. They do not manage saved projects. The cast-on result is rounded to an even number, so check pattern multiples separately. Reference quantities from named patterns; not a personalized consumption estimate.
+**Can I use more than one app?**
+Yes. Plenty of knitters keep stash and project notes on Ravelry and use a separate counter while knitting. Counts don't move between apps, so keep your pattern PDFs somewhere you can reach them.
 
-**What about Ravelry?**
-[Ravelry](https://www.ravelry.com/about) is a website from Ravelry, LLC with a project notebook, stash records, pattern and yarn databases, and community features. It can complement a counter. Ravelry states that it has [no official mobile app](https://www.ravelry.com/about/apps); connected apps are separate products from other developers. These sources were checked on October 18, 2026.
+**Are there free knitting calculators without an app?**
+Yes. The [Cast On Calculator](/tools/cast-on-calculator/) and [Yarn Estimator](/tools/yarn-estimator/) on this site run in your browser with no account or install. They don't save projects.
 
-**What about smartwatch counters?**
-Check compatibility with your watch and phone, how counts are entered, and whether they transfer to your project. Tapping a watch is still manual input. Voice control or automatic detection requires separate evidence for the particular product; neither follows from the word “counter”.
+**Which app is best for crochet?**
+KnitTools, My Row Counter, Stash2Go II and Ribblr all cover crochet as well as knitting.

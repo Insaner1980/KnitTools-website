@@ -1,5 +1,9 @@
 ---
+import AppCta from "./AppCta.astro";
+import KnitPhoto from "./KnitPhoto.astro";
+import PillLink from "./PillLink.astro";
 import PageLayout from "../layouts/PageLayout.astro";
+import "../styles/tool-page.css";
 import ResponsiveTableControls from "./ResponsiveTableControls.astro";
 import SizeChartControls from "./SizeChartControls.astro";
 import ToolStructuredData from "./ToolStructuredData.astro";
@@ -7,6 +11,7 @@ import type { Lang } from "../i18n/config";
 import { type LocalizedPath } from "../i18n/routes";
 import { getToolsIndexPath } from "../i18n/tools";
 import { useTranslations } from "../i18n/ui";
+import { getToolSwatch, type ToolVariant } from "../lib/knitwork";
 
 interface Faq {
   q: string;
@@ -23,7 +28,9 @@ interface Props {
   schemaName: string;
   schemaDescription: string;
   faqs: Faq[];
-  variant?: "terracotta" | "rust" | "teal" | "sand" | "brown";
+  variant?: ToolVariant;
+  /** Taulukkosivujen kortti on lukupalstaa leveämpi; laskurit pysyvät kapeina. */
+  wide?: boolean;
   enableSizeChartControls?: boolean;
   enableResponsiveTableControls?: boolean;
 }
@@ -38,7 +45,8 @@ const {
   schemaName,
   schemaDescription,
   faqs,
-  variant = "terracotta",
+  variant = "rust",
+  wide = true,
   enableSizeChartControls = false,
   enableResponsiveTableControls = false,
 } = Astro.props;
@@ -64,21 +72,24 @@ const toolsIndexPath = getToolsIndexPath(lang);
     priceCurrency="EUR"
   />
 
-  <section class="tool-hero">
+  <section class:list={["tool-hero", `variant-${variant}`]}>
     <div class="hero-inner">
+      <KnitPhoto image={getToolSwatch(variant)} variant="swatch" lang={lang} />
       <p class="eyebrow">
-        <a href={toolsIndexPath} class="eyebrow-back">← {t("allTools")}</a>
+        <PillLink href={toolsIndexPath} label={t("allTools")} />
       </p>
       <h1 data-reveal="heading">{title}</h1>
       <p class="hero-intro" data-reveal>{intro}</p>
       <div
-        class:list={["form-card", `variant-${variant}`, "is-wide"]}
+        class:list={["form-card", `variant-${variant}`, { "is-wide": wide }]}
         data-reveal="scale"
       >
         <slot name="tool" />
       </div>
     </div>
   </section>
+
+  <AppCta lang={lang} />
 
   <section class="seo-content">
     <div class="content-inner">
@@ -88,7 +99,7 @@ const toolsIndexPath = getToolsIndexPath(lang);
     </div>
   </section>
 
-  <section class="tool-faq">
+  <section class="tool-faq faq-block">
     <div class="faq-inner">
       <h2 data-reveal="clip">{t("frequentlyAskedQuestions")}</h2>
       <div class="faq">
@@ -111,66 +122,6 @@ const toolsIndexPath = getToolsIndexPath(lang);
 </PageLayout>
 
 <style>
-  .tool-hero {
-    color: var(--ink);
-    padding: 60px 40px 80px;
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .hero-inner {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  .content-inner,
-  .faq-inner {
-    max-width: 960px;
-    margin: 0 auto;
-  }
-
-  .eyebrow {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    margin: 0 0 24px;
-  }
-
-  .eyebrow-back {
-    color: var(--ink-soft);
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-
-  .eyebrow-back:hover {
-    color: var(--terracotta);
-  }
-
-  h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    text-transform: none;
-    overflow-wrap: anywhere;
-    margin: 0 0 20px;
-    padding-bottom: 0.08em;
-  }
-
-  .hero-intro {
-    font-family: var(--body-ed);
-    font-size: clamp(17px, 1.5vw, 20px);
-    line-height: 1.55;
-    max-width: 640px;
-    margin: 0 0 32px;
-  }
-
   .form-card {
     overflow: hidden;
   }
@@ -199,10 +150,10 @@ const toolsIndexPath = getToolsIndexPath(lang);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23F4EAD960' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: 14px center;
-    border: 1.5px solid var(--ink);
+    border: 2px solid var(--rule);
     color: var(--ink);
     outline: none;
-    border-radius: 0;
+    border-radius: 0.9rem;
     transition: outline 0.15s ease;
   }
 
@@ -218,27 +169,25 @@ const toolsIndexPath = getToolsIndexPath(lang);
   .form-card :global(.category-filters) {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 0.3rem;
     margin: 20px 0 8px;
   }
 
   .form-card :global(.cat-btn) {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    padding: 10px 2px;
+    font-family: var(--font-label);
+    font-size: 1rem;
+    padding: 0.45rem 1rem;
     background: transparent;
     color: var(--ink-soft);
     border: 0;
-    border-bottom: 1.5px solid transparent;
-    border-radius: 0;
+    border-radius: 99px;
     cursor: pointer;
     transition:
       color 200ms ease,
-      border-color 200ms ease;
+      background-color 200ms ease;
     white-space: nowrap;
     line-height: 1;
+    font-weight: 700;
   }
 
   .form-card :global(.cat-btn:hover),
@@ -247,7 +196,8 @@ const toolsIndexPath = getToolsIndexPath(lang);
   }
 
   .form-card :global(.cat-btn.is-active) {
-    border-bottom-color: var(--terracotta);
+    background: var(--tool-ink);
+    color: var(--on-dark);
   }
 
   .form-card :global(.cat-btn:focus-visible) {
@@ -279,27 +229,25 @@ const toolsIndexPath = getToolsIndexPath(lang);
 
   .form-card :global(.tabs) {
     display: flex;
-    gap: 24px;
+    gap: 0.3rem;
     width: max-content;
   }
 
   .form-card :global(.tab-btn),
   .form-card :global(.unit-btn) {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    padding: 10px 2px;
+    font-family: var(--font-label);
+    font-size: 1rem;
+    padding: 0.45rem 1rem;
     background: transparent;
     color: var(--ink-soft);
     border: 0;
-    border-bottom: 1.5px solid transparent;
-    border-radius: 0;
+    border-radius: 99px;
     cursor: pointer;
     transition:
       color 0.15s ease,
-      border-color 0.15s ease;
+      background-color 0.15s ease;
     white-space: nowrap;
+    font-weight: 700;
   }
 
   .form-card :global(.tab-btn:hover),
@@ -311,7 +259,8 @@ const toolsIndexPath = getToolsIndexPath(lang);
 
   .form-card :global(.tab-btn.is-active),
   .form-card :global(.unit-btn.is-active) {
-    border-bottom-color: var(--terracotta);
+    background: var(--tool-ink);
+    color: var(--on-dark);
   }
 
   .form-card :global(.tab-btn:focus-visible),
@@ -322,7 +271,7 @@ const toolsIndexPath = getToolsIndexPath(lang);
 
   .form-card :global(.unit-toggle) {
     display: inline-flex;
-    gap: 20px;
+    gap: 0.3rem;
     flex-shrink: 0;
   }
 
@@ -356,17 +305,14 @@ const toolsIndexPath = getToolsIndexPath(lang);
   }
 
   .form-card :global(thead th) {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--terracotta);
+    font-family: var(--font-label);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--th-ink);
     padding: 16px 12px;
     text-align: left;
     white-space: nowrap;
-    border-bottom: 1.5px solid var(--ink);
-    background: transparent;
+    background: var(--row-bg);
   }
 
   .form-card :global(tbody td),
@@ -376,15 +322,9 @@ const toolsIndexPath = getToolsIndexPath(lang);
     font-weight: 400;
     color: var(--ink);
     padding: 14px 12px;
-    border-bottom: 1px solid rgba(244, 234, 217, 0.15);
     text-align: left;
     vertical-align: top;
-    background: transparent;
-  }
-
-  .form-card :global(tbody tr:hover td),
-  .form-card :global(tbody tr:hover th) {
-    background-color: rgba(160, 80, 56, 0.08);
+    background: var(--row-bg, transparent);
   }
 
   .form-card :global(.needle-table thead th:first-child),
@@ -393,7 +333,7 @@ const toolsIndexPath = getToolsIndexPath(lang);
     position: sticky;
     left: 0;
     z-index: 1;
-    background: var(--paper);
+    background: var(--row-bg, var(--paper));
   }
 
   .form-card :global(.needle-table .col-mm),
@@ -446,11 +386,10 @@ const toolsIndexPath = getToolsIndexPath(lang);
     display: flex;
     gap: 10px;
     align-items: baseline;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-family: var(--font-label);
+    font-size: 1rem;
     color: var(--terracotta);
+    font-weight: 700;
   }
 
   .form-card :global(.cat-name) {
@@ -504,12 +443,11 @@ const toolsIndexPath = getToolsIndexPath(lang);
   }
 
   .form-card :global(.cat-row dt) {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-family: var(--font-label);
+    font-size: 1rem;
     color: var(--terracotta);
     margin: 0;
+    font-weight: 700;
   }
 
   .form-card :global(.cat-row dd) {
@@ -564,119 +502,7 @@ const toolsIndexPath = getToolsIndexPath(lang);
     margin: 0;
   }
 
-  .seo-content,
-  .tool-faq {
-    padding: 56px 40px;
-    border-bottom: 1px solid rgba(42, 30, 23, 0.14);
-  }
-
-  .content-inner {
-    font-family: var(--body-ed);
-    font-size: clamp(17px, 1.3vw, 18px);
-    line-height: 1.68;
-  }
-
-  .content-inner :global(h2),
-  .faq-inner h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(1.7rem, 3vw, 2.4rem);
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-    margin: 0 0 18px;
-    color: var(--ink);
-  }
-
-  .content-inner :global(h2) {
-    margin-top: 2.2em;
-  }
-
-  .content-inner :global(h2:first-child) {
-    margin-top: 0;
-  }
-
-  .content-inner :global(h3) {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 1.35rem;
-    margin: 1.7em 0 0.45em;
-  }
-
-  .content-inner :global(p),
-  .content-inner :global(ul) {
-    margin: 0 0 1.2em;
-  }
-
-  .content-inner :global(a) {
-    color: var(--terracotta);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .content-inner :global(table) {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0 32px;
-    font-size: 15px;
-  }
-
-  .content-inner :global(th),
-  .content-inner :global(td) {
-    border: 1px solid rgba(42, 30, 23, 0.25);
-    padding: 10px 12px;
-    text-align: left;
-    vertical-align: top;
-  }
-
-  .content-inner :global(th) {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    background: var(--paper);
-  }
-
-  .faq {
-    border-top: 1px solid var(--ink);
-  }
-
-  .faq details {
-    border-bottom: 1px solid rgba(42, 30, 23, 0.22);
-    padding: 18px 0;
-  }
-
-  .faq summary {
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    font-family: var(--body-ed);
-    font-size: 18px;
-    color: var(--ink);
-  }
-
-  .faq summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .faq p {
-    font-family: var(--body-ed);
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    max-width: 720px;
-    margin: 14px 0 0;
-  }
-
   @media (max-width: 768px) {
-    .tool-hero,
-    .seo-content,
-    .tool-faq {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
-
     .form-card :global(.cat-summary) {
       align-items: flex-start;
       flex-wrap: wrap;

@@ -1,0 +1,45 @@
+---
+// Virallinen "Get it on Google Play" -merkki sivun kielellä (Googlen merkkiohjeet:
+// kuvaa ei muuteta, korkeus vähintään 28 px, ympärillä tyhjää neljäsosa korkeudesta).
+// Koon voi asettaa vanhemmassa muuttujalla --badge-h.
+import type { HTMLAttributes } from "astro/types";
+import type { Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+import { GOOGLE_PLAY_URL } from "../config/brand";
+
+interface Props extends HTMLAttributes<"a"> {
+  lang?: Lang;
+}
+
+const { lang = "en", class: className, ...rest } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<a {...rest} class:list={["play-badge", className]} href={GOOGLE_PLAY_URL}>
+  <img
+    src={`/images/badges/google-play-badge-${lang}.png`}
+    width="478"
+    height="142"
+    alt={t("getItOnGooglePlay")}
+    loading="lazy"
+    decoding="async"
+  />
+</a>
+
+<style>
+  .play-badge {
+    display: inline-block;
+    border-radius: 0.6rem;
+  }
+
+  .play-badge img {
+    display: block;
+    width: auto;
+    height: var(--badge-h, 3.25rem);
+  }
+
+  .play-badge:focus-visible {
+    outline: 3px solid var(--rust);
+    outline-offset: 3px;
+  }
+</style>

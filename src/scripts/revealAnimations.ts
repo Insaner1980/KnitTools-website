@@ -1,14 +1,12 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 import { prefersReducedMotion } from "./motion";
 
 const REVEALED_CLASS = "is-revealed";
-const SPLIT_CLASS = "is-split";
 const CONTENT_REVEAL_SELECTOR = "[data-reveal-content]";
 const CONTENT_FADE_SELECTOR = "h3, p, ul, ol, table";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger);
 
 const hasRevealAttribute = (element: HTMLElement) =>
   Object.prototype.hasOwnProperty.call(element.dataset, "reveal");
@@ -160,165 +158,6 @@ const initScrollReveal = () => {
   ScrollTrigger.refresh();
 };
 
-const initYarnPaths = () => {
-  const paths = gsap.utils.toArray<SVGPathElement>("[data-yarn-path]");
-  if (paths.length === 0) return;
-
-  // Tietoinen poikkeus, kuten marqueessa: lankapolku piirtyy myos
-  // reduced motion -tilassa. Tuotteen omistajan paatos (2026-08-13),
-  // jotta etusivun koristeanimaatiot nayttavat samalta kaikilla
-  // laitteilla. Ilman JS:aa koko lanka on edelleen nakyvissa.
-
-  paths.forEach((path) => {
-    const length = path.getTotalLength();
-    gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
-    gsap.to(path, {
-      strokeDashoffset: 0,
-      ease: "none",
-      scrollTrigger: {
-        trigger: path.closest(".yarn-path") ?? path,
-        start: "top 92%",
-        end: "bottom 50%",
-        scrub: 0.6,
-      },
-    });
-  });
-};
-
-const initPullQuotes = () => {
-  const reduceMotion = prefersReducedMotion();
-
-  gsap.utils.toArray<HTMLElement>("[data-pull-quote]").forEach((quoteEl) => {
-    const textEl = quoteEl.querySelector<HTMLElement>("[data-pq-text]");
-    const marks = gsap.utils.toArray<HTMLElement>("[data-pq-mark]", quoteEl);
-    const rules = gsap.utils.toArray<HTMLElement>("[data-pq-rule]", quoteEl);
-    if (!textEl) return;
-
-    const finish = () => quoteEl.classList.add(REVEALED_CLASS);
-
-    if (reduceMotion) {
-      gsap.set(marks, { opacity: 1, scale: 1 });
-      gsap.set(rules, { scaleX: 1 });
-      quoteEl.classList.add(SPLIT_CLASS);
-      finish();
-      return;
-    }
-
-    // SplitText korvaa aiemman palvelimella tehdyn sanapilkonnan.
-    // mask: "words" kaaraa jokaisen sanan leikkaavaan wrapperiin, joten
-    // sanat nousevat esiin rivin takaa sen sijaan etta liukuisivat
-    // nakyvina paikalleen.
-    const split = SplitText.create(textEl, {
-      type: "words",
-      mask: "words",
-      wordsClass: "pq-word",
-      aria: "none",
-    });
-
-    gsap.set(split.words, { yPercent: 100 });
-    // Lainaus paljastetaan vasta kun sanat ovat maskin takana.
-    quoteEl.classList.add(SPLIT_CLASS);
-
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: quoteEl,
-        start: "top 78%",
-        once: true,
-      },
-      onComplete: finish,
-    });
-
-    timeline.to(rules, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 0);
-    if (marks[0]) {
-      timeline.to(
-        marks[0],
-        { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" },
-        0.05,
-      );
-    }
-    timeline.to(
-      split.words,
-      {
-        yPercent: 0,
-        duration: 0.5,
-        ease: "power3.out",
-        stagger: 0.04,
-      },
-      0.12,
-    );
-    if (marks[1]) {
-      timeline.to(
-        marks[1],
-        { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" },
-        ">-0.2",
-      );
-    }
-  });
-};
-
-// Nauhan perusvauhti sekunteina yhta sisaltokopiota kohden. Peilaa
-// global.css:n --marquee-duration-tokenia, jotta JS:n haltuunotto ei
-// nayta nopeuden hyppaykselta.
-const MARQUEE_DURATION = 60;
-// Yla- ja alaraja scrollin tuomalle vauhdinlisalle.
-const MARQUEE_MAX_BOOST = 4;
-const MARQUEE_VELOCITY_DIVISOR = 600;
-// Kuinka nopeasti nauha valuu takaisin perusvauhtiin (per frame).
-const MARQUEE_DECAY = 0.04;
-
-const initMarquee = () => {
-  const track = document.querySelector<HTMLElement>("[data-marquee-track]");
-  if (!track) return;
-
-  // Tietoinen poikkeus: toisin kuin muut animaatiot talla sivulla, nauha
-  // liikkuu myos reduced motion -tilassa. Tuotteen omistajan paatos
-  // (2026-08-13) — nauhan halutaan kayttaytyvan identtisesti kaikilla
-  // laitteilla. Vastaava opt-out on global.css:n reduced-motion-lohkossa.
-
-  // Sammuttaa CSS-animaation, jotta vain GSAP kirjoittaa transformiin.
-  track.classList.add("is-scroll-driven");
-
-  const loop = gsap.to(track, {
-    xPercent: -50,
-    ease: "none",
-    duration: MARQUEE_DURATION,
-    repeat: -1,
-  });
-
-  let direction = 1;
-  let timeScale = 1;
-
-  ScrollTrigger.create({
-    start: 0,
-    end: "max",
-    onUpdate: (self) => {
-      // Nauha kulkee scrollin suuntaan ja kiihtyy sen vauhdin mukaan.
-      direction = self.direction === -1 ? -1 : 1;
-      timeScale =
-        direction *
-        gsap.utils.clamp(
-          1,
-          MARQUEE_MAX_BOOST,
-          Math.abs(self.getVelocity()) / MARQUEE_VELOCITY_DIVISOR,
-        );
-    },
-  });
-
-  // ScrollTrigger lakkaa kutsumasta onUpdatea kun scroll pysahtyy, joten
-  // vauhti valutetaan takaisin perustasolle omassa tickerissa.
-  gsap.ticker.add(() => {
-    timeScale += (direction - timeScale) * MARQUEE_DECAY;
-    loop.timeScale(timeScale);
-  });
-
-  const marquee = track.closest<HTMLElement>("[data-marquee]");
-  // Hover-pysaytys siirtyy CSS:lta tanne, koska GSAP omistaa nyt liikkeen.
-  if (marquee && window.matchMedia("(hover: hover)").matches) {
-    marquee.addEventListener("mouseenter", () => loop.pause());
-    marquee.addEventListener("mouseleave", () => loop.resume());
-  }
-};
-
 const resetAnimatedBody = (body: HTMLElement) => {
   gsap.set(body, { clearProps: "height,opacity,overflow" });
 };
@@ -390,9 +229,6 @@ const initAnimatedDetails = () => {
 
 export const initRevealAnimations = () => {
   initScrollReveal();
-  initYarnPaths();
-  initPullQuotes();
-  initMarquee();
   initAnimatedDetails();
   ScrollTrigger.refresh();
 };

@@ -31,3 +31,28 @@ export const countUp = (
   };
   requestAnimationFrame(step);
 };
+
+/**
+ * Käynnistää elementin saapumisanimaation, kun `observed` tulee näkyviin.
+ * Elementti saa ensin luokan `is-waiting` (piilossa) ja näkyviin tultaessa
+ * `is-arrived`; CSS määrittää liikkeen. Reduced motion -tilassa ja ilman
+ * IntersectionObserveria luokkia ei lisätä, joten elementti on paikallaan.
+ */
+export const playWhenVisible = (
+  element: HTMLElement,
+  observed: Element = element,
+  rootMargin = "0px 0px -10% 0px",
+) => {
+  if (prefersReducedMotion() || !("IntersectionObserver" in window)) return;
+
+  element.classList.add("is-waiting");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      element.classList.replace("is-waiting", "is-arrived");
+      observer.disconnect();
+    },
+    { rootMargin },
+  );
+  observer.observe(observed);
+};

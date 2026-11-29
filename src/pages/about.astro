@@ -1,5 +1,6 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
+import PillLink from "../components/PillLink.astro";
 import {
   CONTACT_MAILTO,
   FINNVEK_URL,
@@ -91,13 +92,24 @@ const aboutJsonLd = {
     set:html={JSON.stringify(aboutJsonLd)}
   />
 
-  <section class="about-header" aria-labelledby="about-heading">
+  <section class="about-header variant-olive" aria-labelledby="about-heading">
     <div class="about-header-inner">
-      <h1 id="about-heading">About KnitTools</h1>
-      <p class="about-intro">
-        Hi, I’m Emma Hotakainen, an independent developer from Turku, Finland. I
-        build apps under the name Finnvek. I can’t knit.
-      </p>
+      <div class="about-header-text">
+        <h1 id="about-heading">About KnitTools</h1>
+        <p class="about-intro">
+          Hi, I’m Emma Hotakainen, an independent developer from Turku, Finland.
+          I build apps under the name Finnvek. I can’t knit.
+        </p>
+      </div>
+      <figure class="about-portrait">
+        <img
+          src="/images/about/emma.webp"
+          width="685"
+          height="900"
+          alt="Emma Hotakainen"
+          decoding="async"
+        />
+      </figure>
     </div>
   </section>
 
@@ -110,7 +122,7 @@ const aboutJsonLd = {
           doesn’t lose her place and has never wanted a knitting app. So
           naturally, I decided to build her one.
         </p>
-        <p>
+        <p class="gift-note">
           KnitTools started as a gift. I wanted to make her something, and the
           thing I know how to make is software. What began as a knitting app
           grew to include crochet too. Today, it brings counters, project notes,
@@ -122,8 +134,12 @@ const aboutJsonLd = {
           enough with it to finally release it. I keep finding little details I
           want to get right.
         </p>
-        <p>
-          <a href="https://finnvek.com">More about me and my other apps</a>
+        <p class="about-more">
+          <PillLink
+            href="https://finnvek.com"
+            label="More about me and my other apps"
+            direction="forward"
+          />
         </p>
       </div>
     </div>
@@ -131,62 +147,130 @@ const aboutJsonLd = {
 </PageLayout>
 
 <style>
+  /* Otsikko-osio oliivisena värialueena kuten muiden sivujen otsikot */
   .about-header {
-    color: var(--ink);
-    padding: 60px 40px 40px;
-    border-bottom: 1px solid var(--ink);
+    --header-pad-bottom: clamp(2.6rem, 6vw, 4.5rem);
+    margin: 0.4rem var(--inset) 0;
+    padding: clamp(2.4rem, 6vw, 4.5rem) var(--gutter) var(--header-pad-bottom);
+    border-radius: var(--radius-lg);
+    background: var(--grain), var(--tool-block);
+    color: var(--tool-block-ink);
   }
 
   .about-header-inner,
   .about-body-inner {
-    max-width: 1280px;
+    max-width: 47.5rem;
     margin: 0 auto;
   }
 
+  /* Tekijän kuva sellaisenaan bannerin alareunaa vasten, jolloin kuvan
+     alareunan rajaus osuu bannerin reunaan. Leveällä näytöllä kuva on
+     tekstin oikealla puolella, puhelimessa sen alla. */
+  .about-header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .about-portrait {
+    align-self: end;
+    width: clamp(12rem, 24vw, 17rem);
+    margin: 0 0 calc(var(--header-pad-bottom) * -1);
+  }
+
+  .about-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   h1 {
-    font-family: var(--serif);
+    margin: 0 0 1.2rem;
+    font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    text-transform: none;
-    max-width: 760px;
-    margin: 0 0 20px;
-    padding-bottom: 0.08em;
+    font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+    line-height: 1.02;
+    letter-spacing: normal;
+    color: inherit;
   }
 
   .about-intro {
-    font-family: var(--body-ed);
-    font-weight: 400;
-    font-size: clamp(17px, 1.5vw, 20px);
-    color: var(--ink);
-    max-width: 620px;
-    line-height: 1.55;
+    max-width: 36rem;
     margin: 0;
+    font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+    line-height: 1.55;
+    color: inherit;
   }
 
   .about-body {
-    padding: 56px 40px 100px;
+    padding: clamp(2.6rem, 6vw, 4rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+    color: var(--ink);
   }
 
-  .about-copy {
-    max-width: 720px;
-    display: grid;
-    gap: 20px;
-    font-family: var(--body-ed);
-    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  .about-copy p {
+    margin: 0 0 1.3em;
+    font-size: clamp(1.06rem, 1.3vw, 1.15rem);
     line-height: 1.7;
-    color: var(--ink-soft);
   }
 
-  @media (max-width: 767px) {
-    .about-header {
-      padding: 40px 20px 32px;
+  /* Tarinan ydin lahjakortin nimilappuna: rei'itys, ommel ja pieni kallistus */
+  .about-copy .gift-note {
+    position: relative;
+    margin: 2.2rem 0 2.4rem;
+    padding: 2rem 2.2rem 2rem 4.4rem;
+    border-radius: 1.2rem;
+    background: var(--grain), var(--card);
+    outline: 2px dashed var(--cut-line);
+    outline-offset: -0.7rem;
+    box-shadow:
+      0 0.8rem 1.6rem rgb(70 48 16 / 0.14),
+      0 0.15rem 0.4rem rgb(70 48 16 / 0.1);
+    rotate: -0.8deg;
+    font-size: clamp(1.15rem, 1.5vw, 1.3rem);
+    line-height: 1.6;
+  }
+
+  /* Nimilapun reikä, jonka läpi naru pujotettaisiin */
+  .about-copy .gift-note::before {
+    content: "";
+    position: absolute;
+    left: 1.6rem;
+    top: 50%;
+    width: 1.1rem;
+    aspect-ratio: 1;
+    margin-top: -0.55rem;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow:
+      inset 0 1px 3px rgb(70 48 16 / 0.35),
+      0 0 0 3px var(--paper-deep);
+  }
+
+  .about-more {
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 640px) {
+    .about-header-inner {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 1.6rem;
     }
 
-    .about-body {
-      padding: 40px 20px 72px;
+    .about-portrait {
+      justify-self: end;
+      width: 11rem;
+    }
+
+    .about-copy .gift-note {
+      padding: 3.4rem 1.6rem 1.7rem;
+      rotate: 0deg;
+    }
+
+    .about-copy .gift-note::before {
+      left: 50%;
+      top: 1.4rem;
+      margin: 0 0 0 -0.55rem;
     }
   }
 </style>

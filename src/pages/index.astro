@@ -1,14 +1,13 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
-import Hero from "../components/Hero.astro";
-import Marquee from "../components/Marquee.astro";
-import PullQuote from "../components/PullQuote.astro";
-import NineTools from "../components/NineTools.astro";
-import FreeToolsCallout from "../components/FreeToolsCallout.astro";
-import TrustSection from "../components/TrustSection.astro";
-import PricingCards from "../components/PricingCards.astro";
-import HomeFaq from "../components/HomeFaq.astro";
-import YarnPath from "../components/YarnPath.astro";
+import HomeHero from "../components/home/HomeHero.astro";
+import HomeFeatures from "../components/home/HomeFeatures.astro";
+import HomePricing from "../components/home/HomePricing.astro";
+import HomeTrust from "../components/home/HomeTrust.astro";
+import HomeTools from "../components/home/HomeTools.astro";
+import HomeFaq from "../components/home/HomeFaq.astro";
+import HomeClosing from "../components/home/HomeClosing.astro";
+import "../styles/home.css";
 import {
   PRICING,
   getLaunchPhase,
@@ -79,8 +78,7 @@ const jsonLd = {
   browserTitle="KnitTools: Knitting and Crochet Projects on Android"
   description="KnitTools is an Android app for knitting and crochet projects with row and round counters, patterns, yarn, notes, photos, stats, Ravelry and a 14-day trial."
   canonicalPath="/"
-  enableRevealAnimations
-  preloadDisplayFont={false}
+  bodyClass="home"
 >
   <script
     is:inline
@@ -90,17 +88,33 @@ const jsonLd = {
     data-permanent-offers={JSON.stringify(getStructuredOffers("permanent"))}
     set:html={JSON.stringify(jsonLd)}
   />
+  <!-- Intro piilottaa heron osat ennen ensimmäistä piirtoa; home.ts ajaa sen.
+       Tarkistus on pakko tehdä inline-skriptissä ennen heroa, joten se ei voi
+       käyttää motion.ts:n prefersReducedMotion()-apua. -->
+  <script is:inline data-csp-hash>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      document.documentElement.classList.add("intro");
+  </script>
 
-  <Hero phase={phase} />
-  <Marquee />
-  <YarnPath />
-  <NineTools phase={phase} />
-  <FreeToolsCallout />
-  <TrustSection phase={phase} />
-  <YarnPath flip />
-  <PullQuote
-    quote="Everything your project needs, together in one app. One price, no subscription."
-  />
-  <PricingCards phase={phase} />
+  <HomeHero phase={phase} />
+  <HomeFeatures />
+  <section class="statement" aria-label="KnitTools in one sentence">
+    <div class="wrap">
+      <blockquote>
+        Everything your project needs, together in one app. <em
+          >One price, no subscription.</em
+        >
+      </blockquote>
+    </div>
+  </section>
+  <HomePricing phase={phase} />
+  <HomeTrust />
+  <HomeTools />
   <HomeFaq phase={phase} />
+  <HomeClosing phase={phase} />
 </PageLayout>
+
+<script>
+  import { initHome } from "../scripts/home";
+  initHome();
+</script>

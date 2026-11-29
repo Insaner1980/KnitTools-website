@@ -64,18 +64,24 @@ const sizeChartFiles = [
 
 describe("design token hygiene", () => {
   it("keeps JS-created calculator error elements globally styleable", () => {
+    // Laskurien yhteiset tyylit ovat globaalissa tool-page.css:ssä, joten
+    // JS:n luomat .form-error- ja .tool-result-elementit saavat tyylinsä.
+    const toolPageCss = read("src/styles/tool-page.css");
+    assert.match(
+      read("src/scripts/castOnCalculator.ts"),
+      /className = "form-error"/,
+    );
+    assert.match(
+      read("src/components/YarnEstimator.astro"),
+      /className = "form-error"/,
+    );
+    assert.match(toolPageCss, /\n\.form-error \{/);
+    assert.match(toolPageCss, /\n\.tool-result \{/);
     for (const path of [
       "src/components/CastOnCalculator.astro",
       "src/components/YarnEstimator.astro",
     ]) {
-      const source = read(path);
-      const behaviorSource =
-        path === "src/components/CastOnCalculator.astro"
-          ? read("src/scripts/castOnCalculator.ts")
-          : source;
-      assert.match(behaviorSource, /className = "form-error"/);
-      assert.match(source, /:global\(\.form-error\)/, path);
-      assert.doesNotMatch(source, /\n\s*\.form-error\s*\{/, path);
+      assert.doesNotMatch(read(path), /\n\s*\.form-error\s*\{/, path);
     }
   });
 
@@ -151,12 +157,13 @@ describe("design token hygiene", () => {
   it("keeps duplicated editorial palette hexes out of reviewed components", () => {
     const componentPaths = [
       "src/components/ArticleCard.astro",
-      "src/components/FreeToolsCallout.astro",
-      "src/components/Marquee.astro",
-      "src/components/NineTools.astro",
-      "src/components/PricingCards.astro",
+      "src/components/Footer.astro",
+      "src/components/Navbar.astro",
       "src/components/ToolsIndexPage.astro",
-      "src/components/TrustSection.astro",
+      ...readdirSync(new URL("../src/components/home/", import.meta.url)).map(
+        (file) => `src/components/home/${file}`,
+      ),
+      "src/styles/home.css",
     ];
 
     for (const path of componentPaths) {
@@ -168,41 +175,47 @@ describe("design token hygiene", () => {
   });
 
   it("keeps card foreground and background pairs contrast-safe", () => {
-    for (const path of [
-      "src/components/ArticleCard.astro",
-      "src/components/ToolsIndexPage.astro",
-    ]) {
-      const source = read(path);
+    // Artikkelikortit ovat kategorian värisiä: tausta ja teksti tulevat
+    // samasta AA-tarkistetusta parista (--tool-block / --tool-block-ink).
+    // Työkalulistaus käyttää etusivun ohjekortteja.
+    const listingCss = read("src/styles/listing.css");
+    const articleCard = read("src/components/ArticleCard.astro");
+    const toolsIndex = read("src/components/ToolsIndexPage.astro");
+    const card = cssBlock(listingCss, ".stitched-card");
 
-      assert.match(
-        source,
-        /--card-bg:\s*var\(--stripe-terracotta\);[\s\S]*--card-fg:\s*var\(--paper\);/,
-        path,
-      );
-      assert.match(
-        source,
-        /--card-bg:\s*var\(--stripe-rust-accessible\);[\s\S]*--card-fg:\s*var\(--paper\);/,
-        path,
-      );
-      assert.match(
-        source,
-        /--card-bg:\s*var\(--stripe-teal-accessible\);[\s\S]*--card-fg:\s*var\(--paper\);/,
-        path,
-      );
-      assert.doesNotMatch(source, /\.card-desc\s*\{[\s\S]*opacity:/, path);
-      assert.doesNotMatch(source, /\.card-meta\s*\{[\s\S]*opacity:/, path);
+    assert.match(card, /background: var\(--grain\), var\(--tool-block\);/);
+    assert.match(card, /color: var\(--tool-block-ink\);/);
+    assert.match(
+      cssBlock(listingCss, ".stitched-card .card-desc"),
+      /color: inherit;/,
+    );
+    assert.match(
+      toolsIndex,
+      /class:list=\{\["pattern-card", tool\.className\]\}/,
+    );
+    for (const source of [articleCard, listingCss]) {
+      assert.doesNotMatch(source, /\.card-desc\s*\{[^}]*opacity:/);
+      assert.doesNotMatch(source, /\.card-meta\s*\{[^}]*opacity:/);
     }
   });
 
-  it("keeps sand form cards using dark text on the light wheat background", () => {
+  it("keeps tool cards light with an AA-safe accent per tool colour", () => {
     const globalCss = read("src/styles/global.css");
-    const sandVariantBlock = cssBlock(globalCss, ".form-card.variant-sand");
+    const card = cssBlock(globalCss, ".form-card");
 
-    assert.match(sandVariantBlock, /--paper:\s*var\(--wheat\);/);
-    assert.match(sandVariantBlock, /--ink:\s*var\(--text-on-light\);/);
-    assert.match(sandVariantBlock, /--ink-soft:\s*var\(--text-on-light\);/);
-    assert.match(sandVariantBlock, /--terracotta:\s*var\(--text-on-light\);/);
-    assert.doesNotMatch(sandVariantBlock, /--ink:\s*#f4ead9/i);
+    assert.match(card, /--paper:\s*var\(--card\);/);
+    assert.match(card, /--ink:\s*var\(--text-on-light\);/);
+    assert.match(card, /--terracotta:\s*var\(--tool-ink\);/);
+    assert.match(card, /outline: 3px dashed var\(--cut-line\);/);
+    for (const variant of ["rust", "ochre", "olive", "teal", "rose", "brown"]) {
+      const block = cssBlock(globalCss, `.variant-${variant}`);
+      assert.match(block, /--tool:/, variant);
+      assert.match(block, /--tool-ink:/, variant);
+      assert.match(block, /--tool-block:/, variant);
+      assert.match(block, /--tool-block-ink:/, variant);
+    }
+    assert.ok(!globalCss.includes("variant-sand"));
+    assert.ok(!globalCss.includes("variant-terracotta"));
   });
 
   it("keeps yarn weight chart category rows dark on sand cards", () => {
@@ -407,27 +420,28 @@ describe("performance hygiene", () => {
   it("keeps critical font preloads aligned with visible weights", () => {
     const baseLayout = read("src/layouts/BaseLayout.astro");
     const indexPage = read("src/pages/index.astro");
-    const logoPreload = 'href="/fonts/teko-500-subset.woff2"';
-    const displayPreload = 'href="/fonts/lalezar-latin.woff2"';
 
     assert.match(baseLayout, /href="\/fonts\/general-sans-600\.woff2"/);
+    assert.match(baseLayout, /href="\/fonts\/lalezar-latin\.woff2"/);
     assert.doesNotMatch(
       baseLayout,
       /rel="preload"\s+href="\/fonts\/general-sans-500\.woff2"/,
     );
-    assert.ok(
-      baseLayout.indexOf(logoPreload) < baseLayout.indexOf(displayPreload),
-      "hero logo font preload should be discoverable before the larger display font",
-    );
+    // Teko-logofontti poistui, kun yläpalkki vaihtui sovelluskuvakkeeseen.
+    assert.doesNotMatch(baseLayout, /teko/i);
     assert.match(baseLayout, /preloadDisplayFont = true/);
-    assert.match(indexPage, /preloadDisplayFont=\{false\}/);
+    // Etusivun sanamerkki on Lalezaria, joten display-fontti esiladataan.
+    assert.doesNotMatch(indexPage, /preloadDisplayFont=\{false\}/);
   });
 
-  it("loads the footer seal lazily", () => {
+  it("draws the footer seal as a CSS watermark instead of an image", () => {
     const footer = read("src/components/Footer.astro");
 
-    assert.match(footer, /src="\/logo\.webp"[\s\S]*loading="lazy"/);
-    assert.match(footer, /src="\/logo\.webp"[\s\S]*decoding="async"/);
+    assert.match(footer, /mask: url\("\/logo\.webp"\)/);
+    // Leima ei saa olla kuva; alatunnisteen kuvat ovat yläreunan tontun osia
+    assert.doesNotMatch(footer, /<img\b[^>]*logo\.webp/);
+    const images = footer.match(/<img\b[^>]*>/g) ?? [];
+    assert.ok(images.every((tag) => /class="gnome-/.test(tag)));
   });
 
   it("keeps localized page back links aligned with English tool-page styling", () => {
@@ -443,21 +457,22 @@ describe("performance hygiene", () => {
       "localized tool pages must not keep unused tool/category eyebrow CSS",
     );
 
-    for (const [path, source] of [
-      ["src/components/LocalizedToolPage.astro", localizedToolPage],
-      ["src/layouts/ArticleLayout.astro", articleLayout],
-    ]) {
-      const eyebrow = cssBlock(source, ".eyebrow");
-      const eyebrowBack = cssBlock(source, ".eyebrow-back");
-      const hover = cssBlock(source, ".eyebrow-back:hover");
-
-      assert.match(eyebrow, /font-family:\s*var\(--mono\);/, path);
-      assert.match(eyebrow, /font-size:\s*12px;/, path);
-      assert.match(eyebrow, /letter-spacing:\s*0\.24em;/, path);
-      assert.doesNotMatch(eyebrow, /font-weight:\s*600;/, path);
-      assert.match(eyebrowBack, /color:\s*var\(--ink-soft\);/, path);
-      assert.match(hover, /color:\s*var\(--terracotta\);/, path);
-    }
+    // Paluulinkki on yhteinen PillLink-komponentti kaikilla kielillä
+    const pillLink = read("src/components/PillLink.astro");
+    assert.match(
+      localizedToolPage,
+      /import PillLink from "\.\/PillLink\.astro";/,
+    );
+    assert.match(
+      articleLayout,
+      /import PillLink from "\.\.\/components\/PillLink\.astro";/,
+    );
+    assert.doesNotMatch(localizedToolPage, /\n\s*\.eyebrow(-back)?\s*\{/);
+    assert.doesNotMatch(articleLayout, /\n\s*\.eyebrow-back\s*\{/);
+    assert.match(
+      cssBlock(pillLink, ".pill-link"),
+      /font: 700 1\.05rem\/1\.2 var\(--font-label\);/,
+    );
   });
 
   it("keeps Cloudflare Web Analytics out of the document head", () => {
@@ -477,7 +492,8 @@ describe("performance hygiene", () => {
     const localizedToolPage = read("src/components/LocalizedToolPage.astro");
     const revealHelper = read("src/scripts/revealAnimations.ts");
 
-    assert.match(home, /enableRevealAnimations/);
+    // Etusivulla on oma kevyt home.ts eikä GSAP-reveal-animaatioita.
+    assert.doesNotMatch(home, /enableRevealAnimations/);
     assert.match(localizedToolPage, /enableRevealAnimations/);
     assert.match(localizedToolPage, /data-reveal-content/);
     assert.doesNotMatch(

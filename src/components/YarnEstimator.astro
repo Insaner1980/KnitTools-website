@@ -804,11 +804,6 @@ const references = yarnReferences.map((item) => {
 </script>
 
 <style>
-  :global(.form-card.variant-rust:has(.yarn-estimator)) {
-    --paper: var(--stripe-rust-accessible);
-    --paper-2: var(--walnut);
-  }
-
   :global(.yarn-estimator .tool-result a) {
     color: inherit;
     text-decoration: underline;
@@ -821,19 +816,6 @@ const references = yarnReferences.map((item) => {
     line-height: 1.5;
     overflow-wrap: anywhere;
   }
-  .yarn-estimator fieldset {
-    border: 0;
-    margin: 0;
-    padding: 0;
-    min-width: 0;
-  }
-
-  .form-group {
-    margin-top: 16px;
-  }
-  .form-group:first-child {
-    margin-top: 0;
-  }
 
   .selected-label {
     margin: 8px 0 0;
@@ -844,45 +826,22 @@ const references = yarnReferences.map((item) => {
     overflow-wrap: anywhere;
   }
 
-  .yarn-estimator label {
-    display: block;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    margin-bottom: 10px;
-  }
-
   .yarn-estimator select {
     width: 100%;
-    background: transparent;
-    border: 1.5px solid var(--ink);
-    border-radius: 0;
-    height: 52px;
-    padding: 0 18px;
-    padding-right: 44px;
-    font-size: 16px;
+    height: 3.2rem;
+    padding: 0 2.8rem 0 1rem;
+    border: 2px solid var(--rule);
+    border-radius: 0.9rem;
+    background: var(--paper-2)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239a3f00' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+      no-repeat right 1rem center;
     color: var(--ink);
-    font-family: var(--body-ed);
-    box-sizing: border-box;
-    transition:
-      background-color 300ms ease,
-      box-shadow 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 300ms ease;
+    font: 500 1.05rem/1.2 var(--font-body);
     appearance: none;
     cursor: pointer;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A05038' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 16px center;
-  }
-
-  .yarn-estimator select:focus {
-    outline: none;
-    background-color: var(--paper-2);
-    border-color: var(--terracotta);
-    box-shadow: 0 4px 16px rgba(160, 80, 56, 0.15);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
   .yarn-estimator select {
@@ -917,81 +876,8 @@ const references = yarnReferences.map((item) => {
   }
 
   /* Estimate button — landing hero style (matches cast-on calc-btn) */
-  .estimate-btn {
-    display: inline-block;
-    margin-top: 28px;
-    padding: 14px 26px;
-    background: var(--ink);
-    color: var(--paper);
-    border: 1.5px solid var(--ink);
-    border-radius: 0;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition:
-      background 0.15s ease,
-      border-color 0.15s ease,
-      color 0.15s ease !important;
-  }
-
-  .estimate-btn:hover {
-    background: var(--terracotta);
-    border-color: var(--terracotta);
-    color: var(--paper);
-  }
 
   /* Result Area — grid-expanding like cast-on calculator */
-  .result-area {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 500ms cubic-bezier(0.16, 1, 0.3, 1);
-    margin-top: 16px;
-  }
-
-  .result-area.is-open {
-    grid-template-rows: 1fr;
-  }
-
-  .result-wrapper {
-    overflow: hidden;
-  }
-
-  :global(.tool-result) {
-    background: none;
-    border: none;
-    padding: 16px 0;
-    text-align: left;
-    opacity: 0;
-    transform: translateY(12px);
-    transition:
-      opacity 400ms ease 200ms,
-      transform 400ms cubic-bezier(0.16, 1, 0.3, 1) 200ms;
-  }
-
-  .result-area.is-open :global(.tool-result) {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  :global(.result-number) {
-    display: block;
-    font-family: var(--mono);
-    font-size: clamp(3rem, 6vw, 4.5rem);
-    color: var(--terracotta);
-    line-height: 1;
-    letter-spacing: 0.02em;
-  }
-
-  :global(.result-label) {
-    display: block;
-    font-family: var(--body-ed);
-    font-size: 1rem;
-    color: var(--ink);
-    opacity: 1;
-    margin-top: 4px;
-  }
 
   :global(.yarn-estimator .result-number.is-range) {
     font-size: clamp(1.75rem, 5vw, 3rem);
@@ -1003,24 +889,5 @@ const references = yarnReferences.map((item) => {
     color: var(--ink-soft);
     margin-top: 12px;
     font-style: italic;
-  }
-
-  :global(.form-error) {
-    color: var(--terracotta);
-    font-size: 0.85rem;
-    display: block;
-    padding-top: 12px;
-  }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
   }
 </style>

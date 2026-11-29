@@ -1,8 +1,11 @@
 ---
+import "../../../../styles/listing.css";
+import PillLink from "../../../../components/PillLink.astro";
 import { getCollection } from "astro:content";
 import PageLayout from "../../../../layouts/PageLayout.astro";
 import ArticleCard from "../../../../components/ArticleCard.astro";
 import {
+  CATEGORY_COLORS,
   CATEGORY_ORDER,
   getCategoryDescription,
   getCategoryLabel,
@@ -56,10 +59,13 @@ const sortedArticles = [...articles].sort(byCategoryOrder);
     category === "techniques" ||
     category === "app-tools"}
 >
-  <section class="cat-header-section">
+  <section
+    class:list={["cat-header-section", category && CATEGORY_COLORS[category]]}
+  >
     <div class="cat-header-inner">
-      <p class="back"><a href={routes.articlesIndex.sv}>← Alla artiklar</a></p>
-      <p class="eyebrow">Kategori</p>
+      <p class="back">
+        <PillLink href={routes.articlesIndex.sv} label="Alla artiklar" />
+      </p>
       <h1>{label}.</h1>
       <p class="cat-intro">{description}</p>
     </div>
@@ -80,91 +86,3 @@ const sortedArticles = [...articles].sort(byCategoryOrder);
     </div>
   </section>
 </PageLayout>
-
-<style>
-  .cat-header-section {
-    color: var(--ink);
-    padding: 80px 40px 48px;
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .cat-header-inner,
-  .articles-grid {
-    max-width: 1280px;
-    margin: 0 auto;
-  }
-
-  .back {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    margin: 0 0 24px;
-  }
-
-  .back a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-
-  .back a:hover {
-    color: var(--terracotta);
-  }
-
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    margin: 0 0 20px;
-  }
-
-  h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin: 0 0 20px;
-  }
-
-  .cat-intro {
-    font-family: var(--body-ed);
-    font-size: clamp(17px, 1.5vw, 20px);
-    line-height: 1.55;
-    max-width: 680px;
-    margin: 0;
-  }
-
-  .cat-grid-section {
-    padding: 48px 40px 100px;
-  }
-
-  .articles-grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 20px;
-  }
-
-  @media (max-width: 1024px) {
-    .articles-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 768px) {
-    .cat-header-section,
-    .cat-grid-section {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
-
-    .articles-grid {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-  }
-</style>

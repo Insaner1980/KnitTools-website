@@ -1,0 +1,83 @@
+---
+import {
+  getToolLinks,
+  getToolsIndexPath,
+  type ToolKey,
+} from "../../i18n/tools";
+import { KNITWORK } from "../../lib/knitwork";
+import { TOOL_CARDS } from "../../lib/toolCards";
+import "../../styles/pattern-card.css";
+import PillLink from "../PillLink.astro";
+
+// Osion nimen mukainen käsityökori
+const basket = KNITWORK.basket;
+
+// Ohjekorttien kuvaukset etusivulla; kuvat ja viivojen paikat ovat toolCards.ts:ssä
+const descriptions: Record<ToolKey, string> = {
+  castOnCalculator: "Stitches to cast on from your gauge",
+  yarnEstimator: "How many skeins to buy",
+  yarnWeightChart: "Weights, WPI and needle ranges",
+  needleSizeChart: "Metric, US and UK sizes",
+  knittingSizeCharts: "Body measurements by size",
+  knittingAbbreviations: "Common terms explained",
+};
+
+// Korttien järjestys: laskurit ensin, sitten taulukot
+const order: ToolKey[] = [
+  "castOnCalculator",
+  "yarnEstimator",
+  "yarnWeightChart",
+  "needleSizeChart",
+  "knittingSizeCharts",
+  "knittingAbbreviations",
+];
+const links = new Map(getToolLinks("en").map((tool) => [tool.key, tool]));
+const tools = order.map((key) => ({
+  ...links.get(key)!,
+  ...TOOL_CARDS[key],
+  text: descriptions[key],
+}));
+---
+
+<section class="wrap web-tools" id="tools" aria-labelledby="tools-title">
+  <div class="supplement">
+    <p class="ribbon">Free pull-out</p>
+    <div class="supplement-top">
+      <div class="supplement-intro">
+        <h2 id="tools-title">From the <span class="ital">workbasket.</span></h2>
+        <p class="sub-note">
+          Six knitting tools you can use right in your browser.
+        </p>
+        <p class="tools-more">
+          <PillLink
+            href={getToolsIndexPath("en")}
+            label="Browse all tools"
+            direction="forward"
+          />
+        </p>
+      </div>
+      <img
+        class="workbasket"
+        src={basket.src}
+        width={basket.width}
+        height={basket.height}
+        alt=""
+        loading="lazy"
+      />
+    </div>
+    <nav class="pattern-cards" aria-label="Free browser tools">
+      {
+        tools.map((tool) => (
+          <a
+            class="pattern-card"
+            style={`--card: url('${tool.image}'); --line: ${tool.line}`}
+            href={tool.href}
+          >
+            <span class="pc-title">{tool.label}</span>
+            <span class="pc-text">{tool.text}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</section>

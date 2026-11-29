@@ -1,0 +1,1660 @@
+/* Etusivu: 70-luvun käsityölehden henkinen ilme.
+   Ladataan vain etusivulla (index.astro). Yhteiset värit ja fontit ovat
+   global.css:ssä; tässä ovat vain etusivun omat mitat ja osiot.
+   Perussäännöt käyttävät :where()-muotoa, jotta luokkasäännöt voittavat ne
+   ja ne silti ohittavat global.css:n elementtisäännöt. */
+
+body.home {
+  --fs-h2: clamp(2.2rem, 4.2vw, 4rem);
+  --fs-h3: clamp(1.45rem, 2vw, 1.9rem);
+  --fs-lead: clamp(1.1rem, 1.35vw, 1.25rem);
+  --space-section: clamp(4.5rem, 9vw, 8rem);
+  --radius-sm: 0.5rem;
+  --radius-md: 1.1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.35, 0.5, 1);
+  --cutout-shadow: drop-shadow(0 0.9rem 1.1rem rgb(70 48 16 / 0.26))
+    drop-shadow(0 0.15rem 0.25rem rgb(70 48 16 / 0.22));
+  --soft-shadow:
+    0 1rem 2.2rem rgb(70 48 16 / 0.16), 0 0.15rem 0.4rem rgb(70 48 16 / 0.1);
+  /* Intron viive: sanamerkki neulotaan ensin, muut osat tulevat sen jälkeen */
+  --after: 1.05s;
+  --mark: var(--rust);
+  color: var(--ink);
+  background: var(--grain), var(--paper);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+.home :where(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.home :where(h2) {
+  font-size: var(--fs-h2);
+  text-wrap: balance;
+}
+.home :where(h3) {
+  font-size: var(--fs-h3);
+}
+.home :where(em) {
+  font-style: normal;
+  color: var(--rust);
+}
+.home :where(img, video) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.home :where(a, button) {
+  font: inherit;
+  color: inherit;
+}
+.home :where(:focus-visible) {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section-label {
+  font: 700 0.85rem/1 var(--font-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sub-note {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+}
+/* Nauhaotsake: pyöreä värinauha osion yläpuolella */
+.ribbon {
+  display: inline-block;
+  padding: 0.35rem 0.9rem 0.3rem;
+  border-radius: 99px;
+  background: var(--ochre);
+  color: var(--ink);
+  font: 700 0.85rem/1.2 var(--font-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.lead {
+  font-size: var(--fs-lead);
+  color: var(--muted);
+  max-width: 36rem;
+}
+.pill {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.26rem 0.7rem;
+  border-radius: 99px;
+  font: 700 var(--fs-small)/1.35 var(--font-label);
+  background: var(--paper-deep);
+}
+.pro-pill {
+  background: var(--ochre);
+  color: var(--ink);
+  font-size: 0.8rem;
+  padding: 0.18rem 0.6rem;
+}
+.primary {
+  display: block;
+  width: fit-content;
+  padding: 0.9rem 1.7rem;
+  border-radius: var(--radius-sm);
+  color: var(--on-dark);
+  background: var(--rust);
+  font: 700 1.2rem/1.35 var(--font-label);
+  transition: background-color 0.2s;
+}
+.primary:hover {
+  background: var(--accent-hover);
+}
+
+/* Värialue: iso, tasainen, pyöreäkulmainen painopinta */
+.block {
+  margin-inline: var(--inset);
+  border-radius: var(--radius-lg);
+  background: var(--grain), var(--block-bg);
+  color: var(--block-ink);
+}
+.block-olive {
+  --block-bg: var(--olive);
+  --block-ink: var(--on-dark);
+}
+.block-ochre {
+  --block-bg: var(--ochre);
+  --block-ink: var(--ink);
+}
+.block-teal {
+  --block-bg: var(--teal);
+  --block-ink: var(--on-dark);
+}
+.block-olive .lead,
+.block-olive .section-label {
+  color: var(--on-dark-muted);
+}
+.block-ochre .section-label {
+  color: #4a3f20;
+}
+
+/* =========================================================
+   Neulottu sanamerkki
+   ========================================================= */
+.wordmark {
+  position: relative;
+  display: grid;
+  width: 94%;
+  margin-inline: auto;
+  overflow-x: clip;
+  font: 400 var(--type)/1 var(--font-display);
+  color: var(--mark);
+  letter-spacing: -0.04em;
+}
+.wordmark .layer {
+  grid-area: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+.wordmark .fit {
+  flex: none;
+  display: block;
+  white-space: nowrap;
+  transform: translateY(0.06em) scaleX(var(--fit, 0.96));
+}
+/* Intron aikana näkyvät vain kerroksittain paljastuvat kopiot, lopuksi yhtenäinen teksti */
+.intro:not(.knit-done) .hero .wordmark .solid {
+  opacity: 0;
+}
+
+/* =========================================================
+   Puhelin: mitat suhteessa leveyteen --w
+   ========================================================= */
+.device {
+  width: var(--w);
+  padding: calc(var(--w) * 0.032);
+  border-radius: calc(var(--w) * 0.15);
+  background: #121209;
+  box-shadow:
+    0 0 0 1px rgb(246 239 220 / 0.1) inset,
+    0 1.4rem 2.4rem rgb(50 34 10 / 0.32),
+    0 0.3rem 0.6rem rgb(50 34 10 / 0.22);
+  --app-status: #d3cdb5;
+  --app-nav: #ddd8c3;
+  --app-ink: #2e2a1e;
+  --app-pill: rgb(46 42 30 / 0.55);
+}
+.screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--w) * 0.12);
+  /* Toistuva video saa oman grafiikkatasonsa, jolloin Chromium-selaimet
+     eivät aina rajaa pyöristettyjä kulmia pelkällä overflow'lla: ruudun
+     alareuna valui kehyksen yli. clip-path rajaa myös tasot. */
+  clip-path: inset(0 round calc(var(--w) * 0.12));
+  background: var(--app-nav);
+}
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: calc(var(--w) * 0.085);
+  padding: 0 calc(var(--w) * 0.075);
+  background: var(--app-status);
+  color: var(--app-ink);
+  font: 600 calc(var(--w) * 0.04)/1 var(--font-body);
+}
+.status::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--w) * 0.022);
+  width: calc(var(--w) * 0.045);
+  aspect-ratio: 1;
+  margin-left: calc(var(--w) * -0.0225);
+  border-radius: 50%;
+  background: #050503;
+}
+.status svg {
+  height: calc(var(--w) * 0.035);
+  width: auto;
+  fill: currentColor;
+}
+.status .icons {
+  display: flex;
+  gap: calc(var(--w) * 0.014);
+  align-items: center;
+}
+.screen video {
+  width: 100%;
+  aspect-ratio: 600 / 1180;
+  object-fit: cover;
+  background: #e8e4d0;
+}
+.gesture {
+  height: calc(var(--w) * 0.055);
+  display: grid;
+  place-items: center;
+  background: var(--app-nav);
+}
+.gesture::after {
+  content: "";
+  width: 34%;
+  height: calc(var(--w) * 0.011);
+  border-radius: 9px;
+  background: var(--app-pill);
+}
+.play-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.play-toggle:hover {
+  background: var(--paper-deep);
+}
+.play-toggle svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: currentColor;
+}
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero {
+  --phone: min(24rem, 25vw, calc((100svh - 8rem) * 0.46));
+  --type: min(21vw, 30svh);
+  position: relative;
+  padding: 0.9rem 0 clamp(3rem, 6vw, 5rem);
+  overflow-x: clip;
+}
+/* Lehden kansi: paksu yksivärinen kehys, nimi yläreunan nauhalla, kuva ikkunassa */
+.cover {
+  --frame: clamp(0.6rem, 1.5vw, 1.3rem);
+  --mark: #f4e0ad;
+  --window: var(--teal);
+  position: relative;
+  margin-inline: var(--inset);
+  padding: 0.2rem var(--frame) var(--frame);
+  border-radius: 1.1rem;
+  background: var(--grain), var(--rust);
+  box-shadow: 0 1rem 2.4rem rgb(70 48 16 / 0.18);
+}
+/* Sanamerkki on ikkunan yläreunan päällä: kerros ikkunan yllä, puhelin taas sanamerkin yllä */
+.hero .wordmark {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: min(15.5vw, 22svh);
+}
+/* Ikkuna: Woolworthin kannen iso kaarikulma oikeassa yläkulmassa */
+/* Leveällä näytöllä kolme saraketta: teksti, tietolaatikko ja puhelin */
+.cover-window {
+  --overlap: clamp(1.4rem, 3.2vw, 3.2rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(17rem, 1fr) auto;
+  align-items: center;
+  grid-template-areas: "copy caption scene";
+  column-gap: clamp(1.5rem, 3vw, 4rem);
+  margin-top: calc(var(--overlap) * -1);
+  padding: calc(var(--overlap) + clamp(1.8rem, 3.5vw, 3rem))
+    clamp(1.5rem, 3vw, 3rem) 0 clamp(1.5rem, 4vw, 4.5rem);
+  border-radius: 0.7rem calc(var(--phone) * 1.1) 0.7rem 0.7rem;
+  background: var(--grain), var(--window);
+  color: var(--on-dark);
+}
+.copy {
+  grid-area: copy;
+  position: relative;
+  z-index: 3;
+}
+.copy h1 {
+  font-size: clamp(2.5rem, 4.2vw, 4.4rem);
+  line-height: 1.02;
+  max-width: 12ch;
+  text-wrap: balance;
+}
+/* Play-merkki otsikon alla */
+.hero-badge {
+  --badge-h: clamp(3.4rem, 4.6vw, 4rem);
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+}
+.price-note {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+/* Näyttämö nousee ikkunan yläreunan yli, joten puhelin peittää osan KNITTOOLS-sanasta */
+/* Puhelin on näyttämön vasemmassa reunassa ja huivi levittäytyy sen taakse oikealle kehyksen yli */
+.scene {
+  grid-area: scene;
+  position: relative;
+  width: calc(var(--phone) * 1.5);
+  height: calc(var(--phone) * 2.3);
+  margin-top: calc(var(--phone) * -0.62);
+}
+.scene > * {
+  position: absolute;
+}
+.scene .device {
+  --w: var(--phone);
+  left: 0;
+  bottom: calc(var(--phone) * 0.08);
+  z-index: 5;
+}
+.shawl {
+  width: calc(var(--phone) * 1.4);
+  right: calc(var(--phone) * -0.3);
+  bottom: calc(var(--phone) * -0.16);
+  z-index: 1;
+  rotate: -6deg;
+}
+/* Hintatähti kannen oikeassa yläkulmassa kuin vanhan lehden hintamerkki */
+.burst {
+  --b: clamp(6rem, 10vw, 10.5rem);
+  position: absolute;
+  top: calc(var(--b) * -0.18);
+  right: calc(var(--b) * -0.14);
+  z-index: 7;
+  width: var(--b);
+  aspect-ratio: 1;
+  rotate: 12deg;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: var(--grain), var(--ochre);
+  color: var(--ink);
+  filter: drop-shadow(0 0.4rem 0.6rem rgb(60 30 0 / 0.3));
+  clip-path: polygon(
+    50% 0%,
+    57.3% 8.6%,
+    67.1% 3%,
+    71% 13.6%,
+    82.1% 11.7%,
+    82.2% 23%,
+    93.3% 25%,
+    89.5% 35.6%,
+    99.2% 41.3%,
+    92% 50%,
+    99.2% 58.7%,
+    89.5% 64.4%,
+    93.3% 75%,
+    82.2% 77%,
+    82.1% 88.3%,
+    71% 86.4%,
+    67.1% 97%,
+    57.3% 91.4%,
+    50% 100%,
+    42.7% 91.4%,
+    32.9% 97%,
+    29% 86.4%,
+    17.9% 88.3%,
+    17.8% 77%,
+    6.7% 75%,
+    10.5% 64.4%,
+    0.8% 58.7%,
+    8% 50%,
+    0.8% 41.3%,
+    10.5% 35.6%,
+    6.7% 25%,
+    17.8% 23%,
+    17.9% 11.7%,
+    29% 13.6%,
+    32.9% 3%,
+    42.7% 8.6%
+  );
+}
+.burst span {
+  display: grid;
+  line-height: 1;
+}
+.burst i {
+  font: 700 calc(var(--b) * 0.12)/1 var(--font-label);
+  font-style: normal;
+}
+.burst b {
+  font: 400 calc(var(--b) * 0.26)/0.95 var(--font-display);
+}
+.cutout {
+  filter: var(--cutout-shadow);
+  translate: 0 calc(var(--sy, 0) * var(--depth, 0) * 1px);
+}
+.shawl {
+  --depth: 0.04;
+}
+
+/* Tietolaatikko tekstin ja puhelimen välissä, pystysuunnassa keskellä */
+.caption {
+  grid-area: caption;
+  justify-self: center;
+  position: relative;
+  z-index: 4;
+  color: var(--ink);
+  width: min(100%, 21rem);
+  padding: 0.95rem 1.05rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--card);
+  box-shadow:
+    var(--soft-shadow),
+    0 0 0 1px var(--rule);
+}
+.caption-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.caption-top .play-toggle {
+  margin: -0.55rem -0.55rem -0.55rem 0;
+}
+.caption h2 {
+  margin: 0.45rem 0 0.2rem;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+.caption p {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--muted);
+  min-height: 2.7em;
+}
+.segments {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+}
+.segments button {
+  position: relative;
+  height: 1.6rem;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.segments button::before,
+.segments button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0.28rem;
+  margin-top: -0.14rem;
+  border-radius: 9px;
+}
+.segments button::before {
+  background: var(--paper-deep);
+}
+.segments button::after {
+  background: var(--rust);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+
+.intro-run .hero .shawl {
+  animation: from-right 1s var(--ease-out) calc(var(--after) + 0.1s) both;
+}
+.intro-run .hero .device {
+  animation: lift 0.9s var(--ease-out) calc(var(--after) + 0.15s) both;
+}
+.intro-run .hero .caption {
+  animation: fade-up 0.7s var(--ease-out) calc(var(--after) + 0.5s) both;
+}
+.intro-run .hero .burst {
+  animation: stamp 0.55s var(--ease-spring) calc(var(--after) + 0.75s) both;
+}
+@keyframes stamp {
+  from {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+.intro-run .copy > * {
+  animation: fade-up 0.7s var(--ease-out) both;
+  animation-delay: calc(var(--after) + var(--n, 0) * 70ms);
+}
+.intro:not(.intro-run) .scene > *,
+.intro:not(.intro-run) .copy > *,
+.intro:not(.intro-run) .hero .caption,
+.intro:not(.intro-run) .hero .burst {
+  opacity: 0;
+}
+@keyframes lift {
+  from {
+    transform: translateY(3rem);
+    opacity: 0;
+  }
+}
+@keyframes from-left {
+  from {
+    transform: translate(-3rem, 1rem) rotate(-10deg);
+    opacity: 0;
+  }
+}
+@keyframes from-right {
+  from {
+    transform: translate(3rem, 1rem) rotate(4deg);
+    opacity: 0;
+  }
+}
+@keyframes fade-up {
+  from {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   Sovellus: oliivinen värialue, puhelimessa ominaisuuden video
+   ========================================================= */
+.features {
+  padding-block: clamp(3rem, 6vw, 5rem) var(--space-section);
+  overflow: clip;
+}
+.feature-layout {
+  --fgap: clamp(2rem, 5vw, 6rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "intro photo";
+  column-gap: var(--fgap);
+}
+/* Otsikko alkaa samalta korkeudelta kuin kuvaikkunan yläreuna */
+.feature-intro {
+  grid-area: intro;
+  align-self: start;
+  padding-top: clamp(1rem, 2.5vw, 2.5rem);
+}
+.feature-intro h2 {
+  max-width: 13ch;
+}
+.feature-intro .ital {
+  color: var(--peach);
+}
+.feature-intro .lead {
+  margin-top: 1.1rem;
+}
+
+/* Aukeavat nauhat: 70-luvun värinauhat tulevat alueen vasemmasta reunasta.
+   Valittu nauha aukeaa, kertoo ominaisuudesta ja jatkuu kiinni puhelimen kehykseen. */
+/* --bleed: matka sisältöalueen reunasta oliivialueen reunaan; ylimenevä osa leikkautuu alueen reunaan */
+.stripes-menu {
+  --bleed: calc(var(--gutter) + max(0px, (100vw - var(--content-max)) / 2));
+  display: grid;
+  gap: 0.4rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0 calc(var(--bleed) * -1);
+}
+.stripe {
+  --band: var(--rust);
+  --band-ink: var(--on-dark);
+  --band-h: clamp(3rem, 4.4vw, 3.7rem);
+  /* Säiliö on sarake + vuoto, joten 82 % sarakkeesta = 82 % säiliöstä + 18 % vuodosta */
+  width: calc(82% + 0.18 * var(--bleed));
+  border-radius: 0 calc(var(--band-h) / 2) calc(var(--band-h) / 2) 0;
+  /* Koko nauha on oikeaa sileää neuletta pehmeänä valona ja varjona.
+     Pinta toistuu saumatta; sen korkeus vastaa 3460 kuvariviä, ja
+     620 kuvariviä on yhden nauhan korkuinen. */
+  background:
+    var(--grain),
+    url("/media/knits/textures/stockinette.webp") left top / auto
+      calc(var(--band-h) * 5.58) repeat,
+    var(--band);
+  background-blend-mode: normal, soft-light, normal;
+  color: var(--band-ink);
+  transition:
+    width 0.45s var(--ease-out),
+    border-radius 0.45s var(--ease-out);
+}
+.stripe:nth-child(1) {
+  --band: var(--rust);
+}
+.stripe:nth-child(2) {
+  --band: var(--ochre);
+  --band-ink: var(--ink);
+}
+.stripe:nth-child(3) {
+  --band: #efe2c2;
+  --band-ink: var(--ink);
+}
+.stripe:nth-child(4) {
+  --band: var(--teal);
+}
+.stripe:nth-child(5) {
+  --band: var(--rose);
+}
+/* Avattu nauha jatkuu hieman kehyksen alle, jottei väliin jää rakoa */
+.stripe.is-open {
+  width: calc(100% + var(--fgap) + 0.5rem);
+  border-radius: 0;
+}
+.stripe-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--band-h);
+  padding: 0.55rem 1.4rem 0.45rem var(--bleed);
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: 400 clamp(1.3rem, 1.9vw, 1.75rem)/1 var(--font-display);
+  text-align: left;
+  cursor: pointer;
+}
+/* Otsikko on neuleen päälle ommellulla nimilapulla, samanlaisella kuin
+   avatun nauhan tekstilaatta. Negatiivinen marginaali pitää tekstin
+   linjassa laatan tekstin kanssa. */
+.stripe-label {
+  --label-pad: 1.05rem;
+  /* Kapealla näytöllä lappu pysyy irti ruudun reunasta */
+  margin-left: calc(
+    max(0.5rem, var(--bleed) - var(--label-pad)) - var(--bleed)
+  );
+  padding: 0.6rem var(--label-pad) 0.48rem;
+  border-radius: 0.8rem;
+  background: var(--grain), var(--band);
+  outline: 2px dashed color-mix(in srgb, var(--band-ink) 40%, transparent);
+  outline-offset: -0.32rem;
+}
+.stripe:not(.is-open) .stripe-btn:hover {
+  background: rgb(246 239 220 / 0.1);
+}
+.stripe-btn:focus-visible {
+  outline: 3px solid var(--on-dark);
+  outline-offset: 2px;
+}
+/* Avautuminen: rivin korkeus kasvaa 0fr -> 1fr pehmeästi */
+.stripe-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-out);
+}
+.stripe.is-open .stripe-panel {
+  grid-template-rows: 1fr;
+}
+.stripe-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+/* Teksti on neuleen päälle ommellulla tasaisella paikalla, jotta se on
+   helppo lukea. Paikan sisäreuna osuu nauhan otsikon kohdalle. */
+.stripe-body {
+  --patch-pad: 1.3rem;
+  width: fit-content;
+  margin: 0.15rem calc(var(--fgap) + 1.5rem) 1.5rem
+    max(0.5rem, calc(var(--bleed) - var(--patch-pad)));
+  padding: 1.1rem var(--patch-pad) 1.3rem;
+  border-radius: 1rem;
+  background: var(--grain), var(--band);
+  outline: 2px dashed color-mix(in srgb, var(--band-ink) 40%, transparent);
+  outline-offset: -0.5rem;
+}
+.stripe-body h3 {
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+  line-height: 1.05;
+  max-width: 20ch;
+}
+.stripe-body p {
+  margin-top: 0.55rem;
+  max-width: 32rem;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  opacity: 0.92;
+}
+.stripe-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.4rem;
+  margin-top: 1.1rem;
+}
+.stripe-tier {
+  padding: 0.12rem 0.65rem;
+  border: 2px solid currentColor;
+  border-radius: 99px;
+  font: 700 0.8rem/1.3 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Kehys täyttää sarakkeen, joten sen vasen reuna on aina siinä, mihin avattu nauha ulottuu */
+.feature-photo {
+  grid-area: photo;
+  position: relative;
+  display: grid;
+}
+/* Video kansikuvan ikkunassa: okra kehys, iso kaarikulma, nojatuolikuva ikkunassa */
+.feature-stage {
+  /* Kehys voi venyä vasemman sarakkeen korkuiseksi; puhelin pysyy luonnollisen kokoisena keskellä */
+  --w: clamp(14rem, 20vw, 17.5rem);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  isolation: isolate;
+  overflow: clip;
+  /* Vasemmalla enemmän tilaa, jotta kaarikulma ei leikkaa puhelimen yläkulmaa */
+  padding: clamp(2.4rem, 3.5vw, 3rem) clamp(1.2rem, 2vw, 1.8rem)
+    clamp(2rem, 3vw, 2.6rem) calc(var(--w) * 0.38);
+  border: clamp(0.6rem, 1.1vw, 0.9rem) solid var(--ochre);
+  border-radius: calc(var(--w) * 0.75) 1rem 1rem 1rem;
+  /* Puhelin lepää oikean turkoosin neuleen päällä; pinta on pehmeästi
+     sumennettu ja sävy hillitty lähelle --teal-väriä */
+  background:
+    var(--grain),
+    url("/media/home/stage-teal-knit.webp") center / cover,
+    var(--teal);
+  box-shadow: 0 1.2rem 2.4rem rgb(20 22 8 / 0.35);
+}
+.feature-stage .device {
+  position: relative;
+}
+/* Taukopainike pyöreänä nappina kuvaikkunan oikeassa alakulmassa */
+.stage-toggle {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  z-index: 2;
+  background: rgb(30 14 4 / 0.55);
+  color: var(--on-dark);
+}
+.feature-stage .stage-toggle:hover {
+  background: rgb(30 14 4 / 0.75);
+}
+
+.more-features {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+.more-features > h3 {
+  margin-bottom: 1.4rem;
+}
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2vw, 2rem);
+  align-items: start;
+  padding-block: 1rem 2rem;
+}
+.info-card {
+  padding: 1.4rem 1.3rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--ink);
+}
+.info-card h4 {
+  font-size: 1.35rem;
+}
+.info-card p {
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.info-card .card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+/* Ilmoitustaulu: kuvitetut muistilaput (paperi, nuppineula ja kuvake ovat kuvassa).
+   Teksti alkaa kuvakkeen alapuolelta; padding-prosentit lasketaan kortin leveydestä. */
+.more-grid .info-card {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 1086 / 1448;
+  padding: 50% 11% 9%;
+  border-radius: 0;
+  background: none;
+  rotate: var(--tilt, 0deg);
+  translate: 0 var(--drop, 0);
+  transition:
+    rotate 0.35s var(--ease-out),
+    translate 0.35s var(--ease-out);
+}
+/* Kuva ja varjo omassa kerroksessaan, jottei varjosuodin koske tekstiin */
+.more-grid .info-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--note) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0.7rem 0.9rem rgb(20 22 8 / 0.3));
+}
+.more-grid .info-card:hover {
+  rotate: 0deg;
+  translate: 0 calc(var(--drop, 0) - 0.3rem);
+}
+.more-grid .info-card:nth-child(1) {
+  --tilt: -2deg;
+  --drop: 0rem;
+  --note: url("/media/home/note-ravelry.webp");
+}
+.more-grid .info-card:nth-child(2) {
+  --tilt: 1.5deg;
+  --drop: 1.4rem;
+  --note: url("/media/home/note-reference.webp");
+}
+.more-grid .info-card:nth-child(3) {
+  --tilt: -1deg;
+  --drop: -0.4rem;
+  --note: url("/media/home/note-photos.webp");
+}
+.more-grid .info-card:nth-child(4) {
+  --tilt: 2deg;
+  --drop: 0.9rem;
+  --note: url("/media/home/note-widget.webp");
+}
+/* Tekstikoko seuraa lapun leveyttä (cqi), jotta teksti mahtuu lapulle myös kapeana */
+.more-grid .info-card h4 {
+  font-size: clamp(1rem, 10cqi, 1.4rem);
+}
+.more-grid .info-card p {
+  margin-top: 0.4rem;
+  color: #4a4330;
+  font-size: clamp(0.8rem, 6.8cqi, 0.95rem);
+  line-height: 1.45;
+}
+.more-grid .info-card .pro-pill {
+  font-size: clamp(0.68rem, 5.6cqi, 0.8rem);
+}
+
+/* ---------- Lausuma ---------- */
+.statement {
+  padding-block: var(--space-section) clamp(3rem, 6vw, 5rem);
+  text-align: center;
+}
+.statement blockquote {
+  max-width: 22ch;
+  margin-inline: auto;
+  font: 400 clamp(2.1rem, 4.6vw, 4.4rem)/1.08 var(--font-display);
+  text-wrap: balance;
+}
+.statement blockquote::before {
+  content: "\201C";
+  display: block;
+  height: 0.55em;
+  font: 400 2.4em/1 var(--font-display);
+  color: var(--ochre);
+}
+
+/* ---------- Hinnoittelu ---------- */
+.pricing {
+  padding-block: 1rem var(--space-section);
+}
+.pricing-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+}
+.pricing-head .lead {
+  margin-top: 0.6rem;
+}
+/* Tilauskupongit: katkoviiva leikkausviivana ja sakset viivalla */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  /* Tilaa kuponkien takaa kurkistaville tontuille */
+  margin-top: clamp(7.5rem, 10vw, 9.5rem);
+  /* Oma pinoamiskonteksti: tontut (z-index -1) jäävät kuponkien taakse
+     mutta sivun taustan päälle */
+  isolation: isolate;
+  /* Free-kortti jää sisältönsä mittaiseksi, jotta pidempi Pro-kortti erottuu */
+  align-items: start;
+}
+.coupon {
+  --cut: var(--cut-line);
+  --face: var(--card);
+  position: relative;
+  padding: clamp(2.2rem, 3.6vw, 3rem);
+  border-radius: 1.6rem;
+  background: var(--grain), var(--face);
+  outline: 3px dashed var(--cut);
+  outline-offset: -1rem;
+  box-shadow: 0 0.8rem 1.8rem rgb(70 48 16 / 0.14);
+}
+.coupon::before {
+  content: "";
+  position: absolute;
+  top: calc(1rem - 15px);
+  left: 2.4rem;
+  width: 30px;
+  height: 30px;
+  background:
+    var(--scissors) center / 26px no-repeat,
+    var(--face);
+  border-radius: 50%;
+}
+.coupon h3 {
+  font-size: clamp(2.6rem, 4.2vw, 3.6rem);
+  line-height: 0.95;
+}
+.coupon .price {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.coupon .amount {
+  font: 400 clamp(2rem, 3.2vw, 2.8rem)/1 var(--font-display);
+}
+.coupon .price i {
+  font-size: 1.1rem;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1;
+}
+.coupon .trial,
+.coupon .free-note,
+.coupon .terms {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+.coupon h4 {
+  margin-top: 1.4rem;
+  font: 700 1.05rem/1.3 var(--font-label);
+}
+/* Tilauslomakkeen ruksiruudut */
+.inclusions {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 0.65rem;
+}
+.inclusions li {
+  position: relative;
+  padding-left: 2rem;
+}
+.inclusions li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  opacity: 0.7;
+}
+.inclusions li::after {
+  content: "";
+  position: absolute;
+  left: 0.32rem;
+  top: 0.28em;
+  width: 0.5rem;
+  height: 0.85rem;
+  border: solid var(--tick, var(--rust));
+  border-width: 0 3px 3px 0;
+  rotate: 40deg;
+}
+.coupon-pro {
+  --cut: rgb(251 236 210 / 0.7);
+  --face: var(--rust-deep);
+  --tick: var(--ochre);
+  color: var(--on-dark);
+  --scissors: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23f6efdc' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='9' r='4.5'/%3E%3Ccircle cx='7' cy='23' r='4.5'/%3E%3Cpath d='M10.5 11.5 29 24M10.5 20.5 29 8'/%3E%3C/g%3E%3C/svg%3E");
+}
+.coupon-pro .trial,
+.coupon-pro .terms {
+  color: #f2dcc4;
+}
+/* Tontut kurkistavat kuponkien yläreunan takaa: Freessä yksi, Prossa lauma.
+   --peek on näkyvä osuus kuvan korkeudesta; kuponki peittää loput. */
+.coupon-gnome {
+  --h: 7rem;
+  --peek: 0.7;
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--h) * var(--peek) * -1);
+  height: var(--h);
+  transform-origin: 50% calc(var(--peek) * 100%);
+  filter: drop-shadow(0 0.4rem 0.5rem rgb(70 48 16 / 0.25));
+  transition: top 0.35s var(--ease-out);
+}
+.coupon-gnome img {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+.gnome-lone {
+  --h: clamp(8rem, 11vw, 10rem);
+  --peek: 0.8;
+  right: 16%;
+}
+.gnome-crowd {
+  --h: clamp(10rem, 15vw, 13rem);
+  --peek: 0.66;
+  left: 20%;
+}
+/* Hiiri kupongin päällä: tontut nousevat vähän korkeammalle */
+@media (hover: hover) {
+  .coupon:hover .coupon-gnome {
+    top: calc(var(--h) * (var(--peek) + 0.08) * -1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plans.is-waiting .coupon-gnome {
+    translate: 0 calc(var(--h) * var(--peek) + 0.5rem);
+  }
+  /* Nousu kortin takaa, sitten Free-tonttu kurkistaa välillä kallistuen
+     ja lauma hytkähtää eri tahdissa */
+  .plans.is-arrived .gnome-lone {
+    animation:
+      gnome-rise 0.8s var(--ease-out) 0.15s both,
+      gnome-peek 8s ease-in-out 1.5s infinite;
+  }
+  .plans.is-arrived .gnome-crowd {
+    animation:
+      gnome-rise 0.9s var(--ease-out) 0.5s both,
+      gnome-bob 6.5s ease-in-out 2s infinite;
+  }
+}
+@keyframes gnome-rise {
+  from {
+    translate: 0 calc(var(--h) * var(--peek) + 0.5rem);
+  }
+  70% {
+    translate: 0 -0.35rem;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes gnome-peek {
+  0%,
+  70%,
+  100% {
+    rotate: 0deg;
+  }
+  76%,
+  88% {
+    rotate: -10deg;
+  }
+  94% {
+    rotate: 2deg;
+  }
+}
+@keyframes gnome-bob {
+  0%,
+  80%,
+  100% {
+    scale: 1 1;
+  }
+  85% {
+    scale: 1.03 0.96;
+  }
+  90% {
+    scale: 0.98 1.05;
+  }
+  95% {
+    scale: 1 1;
+  }
+}
+
+/* Kumileimasin */
+/* Kumileimasin: yksi sana ympyrän keskellä, koko suhteessa ympyrän leveyteen */
+.stamp {
+  --s: 7rem;
+  position: absolute;
+  top: 2.2rem;
+  right: 2.2rem;
+  width: var(--s);
+  aspect-ratio: 1;
+  rotate: -14deg;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border-radius: 50%;
+  border: 3px solid var(--ochre);
+  box-shadow:
+    inset 0 0 0 5px var(--rust-deep),
+    inset 0 0 0 7px var(--ochre);
+  color: var(--ochre);
+  font: 700 calc(var(--s) * 0.105)/1 var(--font-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Luottamus: okra värialue ja vaatteen hoito-ohjelappu ---------- */
+.trust {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+.care-label {
+  --weave: rgb(80 60 20 / 0.045);
+  position: relative;
+  max-width: 38rem;
+  margin-inline: auto;
+  rotate: -1.2deg;
+  padding: 2.6rem clamp(1.4rem, 4vw, 3rem) 2rem;
+  text-align: center;
+  color: var(--ink);
+  border-radius: 0.3rem 0.3rem 0.5rem 0.5rem;
+  /* Kudottu pinta: hienot vaakaraidat langan suuntaan paperin rakeisuuden päällä */
+  background:
+    repeating-linear-gradient(0deg, var(--weave) 0 1px, transparent 1px 3px),
+    var(--grain), #fbf6ea;
+  box-shadow:
+    0 1.2rem 2.2rem rgb(70 48 16 / 0.3),
+    0 0.2rem 0.4rem rgb(70 48 16 / 0.2);
+}
+/* Ommel lapun reunoilla */
+.care-label::before {
+  content: "";
+  position: absolute;
+  inset: 0.55rem;
+  border: 1.5px dashed rgb(46 42 30 / 0.35);
+  border-radius: 0.2rem;
+  pointer-events: none;
+}
+/* Taitettu yläpää, jonka kautta lappu on ommeltu vaatteeseen */
+.care-label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1.1rem;
+  border-radius: 0.3rem 0.3rem 0 0;
+  background: linear-gradient(to bottom, #e8dcc0, #f3ead4);
+  box-shadow: 0 3px 4px -2px rgb(70 48 16 / 0.28);
+}
+.care-brand {
+  margin-top: 0.4rem;
+  font: 400 1.25rem/1 var(--font-display);
+  color: var(--rust);
+  letter-spacing: 0.02em;
+}
+.care-label h2 {
+  margin-top: 0.9rem;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+}
+.care-text {
+  margin: 0.7rem auto 0;
+  max-width: 26rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+/* Hoitosymbolirivi omin merkein */
+.care-symbols {
+  list-style: none;
+  padding: 0;
+  margin: 1.8rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2.2rem;
+}
+.care-symbols li {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  width: 5.5rem;
+}
+.care-symbols svg {
+  width: 2.6rem;
+  height: 2.6rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.care-symbols span {
+  font: 700 0.72rem/1.2 var(--font-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* Kielet pienellä lapun alareunassa kuten monikielisissä hoito-ohjeissa */
+.care-langs {
+  list-style: none;
+  padding: 1.2rem 0 0;
+  margin: 1.6rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1rem;
+  border-top: 1.5px dashed rgb(46 42 30 / 0.3);
+}
+.care-langs li {
+  font: 500 0.85rem/1.3 var(--font-body);
+  color: var(--muted);
+}
+
+/* Kuvaversio (tabletista ylöspäin): kudottu kangaslappu kuvana, symbolit ovat kuvassa.
+   Sijainnit on mitattu kuvasta (1536 × 1024): symbolien keskikohdat 20,5 / 40 / 59,6 / 78,8 %,
+   symbolit päättyvät 63,5 %:iin ja katkoviiva on 76,6 %:n korkeudella. */
+@media (min-width: 701px) {
+  .care-label {
+    width: min(100%, 46rem);
+    max-width: none;
+    aspect-ratio: 1536 / 1024;
+    padding: 0;
+    isolation: isolate;
+    container-type: inline-size;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .care-label::after {
+    display: none;
+  }
+  /* Kuva ja varjo omassa kerroksessaan, jottei varjosuodin koske tekstiin */
+  .care-label::before {
+    inset: 0;
+    z-index: -1;
+    border: 0;
+    border-radius: 0;
+    background: url("/media/home/care-label.webp") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 1rem 1.2rem rgb(70 48 16 / 0.3));
+  }
+  .care-head {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 12.5%;
+  }
+  .care-brand {
+    margin: 0;
+    font-size: clamp(0.9rem, 2.9cqi, 1.3rem);
+  }
+  .care-label h2 {
+    margin-top: 0.35em;
+    font-size: clamp(1.3rem, 4.6cqi, 2.6rem);
+  }
+  .care-text {
+    margin-top: 0.45em;
+    max-width: 32em;
+    font-size: clamp(0.85rem, 2.5cqi, 1.15rem);
+  }
+  .care-symbols {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    display: block;
+  }
+  .care-symbols li {
+    position: absolute;
+    top: 66%;
+    width: 17%;
+    translate: -50% 0;
+  }
+  .care-symbols li:nth-child(1) {
+    left: 20.5%;
+  }
+  .care-symbols li:nth-child(2) {
+    left: 40%;
+  }
+  .care-symbols li:nth-child(3) {
+    left: 59.6%;
+  }
+  .care-symbols li:nth-child(4) {
+    left: 78.8%;
+  }
+  .care-symbols svg {
+    display: none;
+  }
+  .care-symbols span {
+    font-size: clamp(0.6rem, 1.55cqi, 0.8rem);
+  }
+  .care-langs {
+    position: absolute;
+    left: 11%;
+    right: 11%;
+    top: 79.5%;
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+    gap: 0.15em 0.9em;
+  }
+  .care-langs li {
+    font-size: clamp(0.7rem, 1.85cqi, 0.95rem);
+  }
+}
+
+/* ---------- Ilmaiset työkalut: irrotettava liite ---------- */
+.web-tools {
+  padding-block: var(--space-section);
+}
+.supplement {
+  position: relative;
+  padding: clamp(3rem, 5vw, 4.5rem) clamp(1.5rem, 4.5vw, 4rem)
+    clamp(2rem, 4vw, 3.2rem);
+  border-radius: 0.35rem;
+  rotate: -1deg;
+  background: var(--grain), #fbf4e1;
+  box-shadow:
+    0 1.6rem 3rem rgb(70 48 16 / 0.18),
+    0 0.25rem 0.6rem rgb(70 48 16 / 0.12);
+}
+/* Rei'itys yläreunassa: tästä liitteen voi "repäistä" irti */
+.supplement::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  top: 1.3rem;
+  height: 10px;
+  background: radial-gradient(circle at 5px 5px, #d9cba5 3.4px, transparent 4px)
+    repeat-x 0 0 / 17px 10px;
+}
+.supplement::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  top: calc(1.3rem + 16px);
+  border-top: 2px dashed #d9cba5;
+}
+.supplement .ribbon {
+  position: absolute;
+  top: -1rem;
+  left: clamp(1.5rem, 4.5vw, 4rem);
+  rotate: -3deg;
+  background: var(--rust);
+  color: var(--on-dark);
+  padding: 0.5rem 1.1rem 0.45rem;
+  font-size: 0.9rem;
+}
+.supplement-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+}
+.supplement h2 {
+  font-size: clamp(2.8rem, 5.2vw, 5rem);
+  line-height: 0.98;
+}
+/* Otsikon loppu pehmeänä kursiivina, kuten vanhojen lehtien juttujen otsikoissa */
+.ital {
+  color: var(--rust);
+}
+.supplement .sub-note {
+  margin-top: 1.1rem;
+  font-size: 1.3rem;
+  max-width: 24rem;
+}
+.supplement .tools-more {
+  margin-top: 1.4rem;
+}
+.workbasket {
+  width: clamp(13rem, 23vw, 22rem);
+  filter: var(--cutout-shadow);
+}
+
+/* Ohjekorttien ruudukko; itse kortti on pattern-card.css:ssä */
+.pattern-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.4vw, 2.2rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+/* ---------- Kysymykset ---------- */
+/* Kysymykset: turkoosi värialue, jonka alareunan yli lankakerä on vierinyt */
+.questions {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+.questions-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: start;
+}
+.questions h2 {
+  max-width: 12ch;
+}
+/* Varjo kääreessä, kierto kuvassa: varjo pysyy samassa suunnassa kerän pyöriessä */
+.faq-ball {
+  position: absolute;
+  left: calc(var(--inset) + var(--gutter));
+  bottom: clamp(-5rem, -5vw, -3rem);
+  width: clamp(9rem, 19vw, 17rem);
+  filter: var(--cutout-shadow);
+  pointer-events: none;
+}
+.faq-ball img {
+  display: block;
+  width: 100%;
+  height: auto;
+  rotate: calc(8deg + var(--sy, 0) * 0.03deg);
+}
+.faq {
+  --rule-on-teal: rgb(246 239 220 / 0.3);
+  --marker: 2.1rem;
+}
+.faq details {
+  border-bottom: 2px solid var(--rule-on-teal);
+}
+.faq details:first-child {
+  border-top: 2px solid var(--rule-on-teal);
+}
+.faq summary {
+  display: grid;
+  grid-template-columns: var(--marker) 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 4rem;
+  padding-block: 1rem;
+  cursor: pointer;
+  list-style: none;
+  font: 400 clamp(1.25rem, 1.8vw, 1.55rem)/1.15 var(--font-display);
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::before {
+  content: "Q.";
+  color: var(--peach);
+}
+/* Sama nappi kuin sovelluksessa; auki ollessa se kiertyy ristiksi */
+.faq summary::after {
+  content: "";
+  width: 2.6rem;
+  aspect-ratio: 1;
+  background: url("/images/buttons/button-plus.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0.2rem 0.25rem rgb(20 40 40 / 0.35));
+  transition: rotate 0.3s var(--ease-out);
+}
+.faq details[open] summary::after {
+  rotate: 45deg;
+}
+.faq details p {
+  display: grid;
+  grid-template-columns: var(--marker) 1fr;
+  gap: 0.9rem;
+  padding: 0 3.5rem 1.4rem 0;
+}
+.faq details p::before {
+  content: "A.";
+  color: var(--on-dark-muted);
+  font: 400 clamp(1.25rem, 1.8vw, 1.55rem)/1.15 var(--font-display);
+}
+
+/* ---------- Loppu ---------- */
+.closing {
+  padding-block: clamp(3rem, 6vw, 5rem);
+  text-align: center;
+}
+.closing .wordmark {
+  --type: min(20vw, 15rem);
+  height: min(16vw, 12.5rem);
+}
+.closing-badge {
+  --badge-h: 3.6rem;
+  margin-top: 1.5rem;
+}
+.closing .price-note {
+  margin-top: 0.7rem;
+}
+.closing .primary {
+  margin: 1.4rem auto 0;
+}
+
+/* =========================================================
+   Kapeat näytöt
+   ========================================================= */
+/* Kun kolmelle sarakkeelle ei ole tilaa, tietolaatikko siirtyy otsikon alle */
+@media (max-width: 1180px) {
+  .cover-window {
+    grid-template-columns: minmax(16rem, 1fr) auto;
+    grid-template-areas: "copy scene" "caption scene";
+    grid-template-rows: auto auto;
+    align-content: center;
+  }
+  .copy {
+    align-self: end;
+  }
+  .caption {
+    justify-self: start;
+    align-self: start;
+    margin-top: clamp(1.5rem, 2.5vw, 2.2rem);
+  }
+}
+/* Muistilapuilla on kiinteä kuvasuhde, joten neljä rinnakkain vain kun tekstille on tilaa */
+@media (max-width: 1080px) {
+  .more-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 46rem;
+  }
+}
+@media (max-width: 900px) {
+  .hero {
+    --phone: min(16rem, 58vw);
+    --type: 21vw;
+  }
+  .hero .wordmark {
+    height: 18vw;
+  }
+  .cover-window {
+    --overlap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "scene" "caption";
+    grid-template-rows: none;
+    row-gap: 2rem;
+    padding: calc(var(--overlap) + 1.6rem) 1.25rem 0;
+    border-radius: 0.6rem 5rem 0.6rem 0.6rem;
+  }
+  .scene {
+    justify-self: center;
+    margin: 0;
+    width: min(100%, calc(var(--phone) * 1.7));
+    height: calc(var(--phone) * 2.32);
+  }
+  .scene .device {
+    left: 50%;
+    margin-left: calc(var(--phone) * -0.5);
+    bottom: calc(var(--phone) * 0.04);
+  }
+  .shawl {
+    width: calc(var(--phone) * 1.05);
+    right: calc(var(--phone) * -0.45);
+    bottom: calc(var(--phone) * 0.1);
+  }
+  .caption {
+    justify-self: stretch;
+    align-self: auto;
+    width: auto;
+    margin: 0 0 1.25rem;
+  }
+  .burst {
+    --b: 4.9rem;
+    top: -1.1rem;
+    right: 0.1rem;
+  }
+
+  .feature-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "photo";
+    row-gap: 2.5rem;
+  }
+  /* Mobiilissa valittu nauha venyy oikeaan reunaan asti */
+  .feature-stage {
+    border-radius: 4.5rem 1rem 1rem 1rem;
+    padding: 2.6rem 1.2rem 2.4rem;
+  }
+  .stripe {
+    width: calc(86% + 0.14 * var(--bleed));
+  }
+  .stripe.is-open {
+    width: calc(100% + var(--bleed));
+  }
+  .stripe-body {
+    margin-right: var(--gutter);
+  }
+  .supplement-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workbasket {
+    width: 13rem;
+  }
+  .pattern-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .care-label {
+    rotate: 0deg;
+  }
+  .care-symbols {
+    gap: 1rem 1.2rem;
+  }
+  .questions {
+    padding-bottom: 7rem;
+  }
+  .questions-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .faq-ball {
+    left: auto;
+    right: calc(var(--inset) + var(--gutter));
+    bottom: -2.5rem;
+    width: 8.5rem;
+  }
+}
+@media (max-width: 640px) {
+  .plans,
+  .more-grid,
+  .pattern-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Pro-kupongin tontuille tilaa kuponkien väliin */
+  .plans {
+    row-gap: 8.5rem;
+  }
+  .more-grid .info-card:nth-child(n) {
+    --drop: 0rem;
+  }
+  .stamp {
+    --s: 5.6rem;
+    top: 1.8rem;
+    right: 1.6rem;
+  }
+  .supplement {
+    rotate: 0deg;
+  }
+}
