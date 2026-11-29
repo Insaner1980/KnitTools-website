@@ -255,6 +255,14 @@ const articleModifiedIso = toIsoDateTime(articleModifiedTime);
           .forEach((el) => {
             el.hidden = el.dataset.campaignPhase !== phase;
           });
+        // Google Play -kohta: lappu ennen julkaisua, virallinen merkki sen jälkeen
+        document
+          .querySelectorAll<HTMLElement>("[data-release-state]")
+          .forEach((el) => {
+            el.hidden =
+              (el.dataset.releaseState === "prelaunch") !==
+              (phase === "prelaunch");
+          });
         document
           .querySelectorAll<HTMLElement>("[data-release-availability]")
           .forEach((el) => {

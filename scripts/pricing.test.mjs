@@ -114,25 +114,45 @@ test("built landing page renders the configured phase and matching structured pr
   }
 });
 
-test("Google Play badges are visible in the page language", () => {
+test("Google Play spot follows the release phase in the page language", () => {
+  const released =
+    pricing.getLaunchPhase(
+      Date.now(),
+      pricing.PRICING.launchStartMs,
+      pricing.PRICING.launchEndMs,
+    ) !== "prelaunch";
   const pages = {
-    en: "../dist/tools/cast-on-calculator/index.html",
-    fi: "../dist/fi/tyokalut/silmukkalaskuri/index.html",
+    en: {
+      path: "../dist/tools/cast-on-calculator/index.html",
+      coming: "Coming to Google Play",
+    },
+    fi: {
+      path: "../dist/fi/tyokalut/silmukkalaskuri/index.html",
+      coming: "Tulossa Google Playhin",
+    },
   };
-  for (const [lang, path] of Object.entries(pages)) {
+  for (const [lang, { path, coming }] of Object.entries(pages)) {
     const html = readFileSync(new URL(path, import.meta.url), "utf8");
-    // Alatunniste ja laskimen jälkeinen kehotus: merkki sivun kielellä
-    const badges = [
-      ...html.matchAll(/<a\b[^>]*class="[^"]*play-badge[^"]*"[^>]*>/g),
+    // Alatunniste ja laskimen jälkeinen kehotus: merkki ja lappu sivun kielellä
+    const links = [
+      ...html.matchAll(/<a\b[^>]*class="[^"]*play-link[^"]*"[^>]*>/g),
     ].map((match) => match[0]);
-    assert.ok(badges.length >= 2, `${lang}: badge in footer and app CTA`);
-    for (const badge of badges) {
+    const labels = [
+      ...html.matchAll(/<span\b[^>]*class="[^"]*play-coming[^"]*"[^>]*>/g),
+    ].map((match) => match[0]);
+    assert.ok(links.length >= 2, `${lang}: badge in footer and app CTA`);
+    assert.equal(labels.length, links.length, `${lang}: label for each badge`);
+    for (const link of links) {
       assert.match(
-        badge,
+        link,
         /play\.google\.com\/store\/apps\/details\?id=com\.finnvek\.knittools/,
       );
-      assert.doesNotMatch(badge, /\shidden\b/, `${lang}: badge is visible`);
+      assert.equal(/\shidden\b/.test(link), !released, `${lang}: badge state`);
     }
+    for (const label of labels) {
+      assert.equal(/\shidden\b/.test(label), released, `${lang}: label state`);
+    }
+    assert.match(html, new RegExp(coming));
     assert.match(
       html,
       new RegExp(`/images/badges/google-play-badge-${lang}\\.png`),
@@ -148,5 +168,5 @@ test("Google Play badges are visible in the page language", () => {
     "utf8",
   );
   assert.match(home, /class="[^"]*play-badge[^"]*hero-badge/);
-  assert.doesNotMatch(home, /Coming to Google Play/);
+  assert.match(home, /Coming to Google Play/);
 });

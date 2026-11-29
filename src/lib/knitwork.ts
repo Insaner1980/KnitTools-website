@@ -96,39 +96,41 @@ const piece = (
   pattern,
 });
 
-/** Valmiit työt läpinäkyvällä taustalla */
+/** Valmiit työt läpinäkyvällä taustalla. "-cut"-kuvissa on käsin leikatun
+    näköinen paperireunus (scripts/paper-cutout.py, lähdekuvat media-source/);
+    tontuilla ei ole reunusta. */
 export const KNITWORK = {
-  beanies: piece("beanies", 900, 699, "Three ribbed beanies"),
+  beanies: piece("beanies-cut", 964, 763, "Three ribbed beanies"),
   "blanket-squares": piece(
-    "blanket-squares",
-    660,
-    900,
+    "blanket-squares-cut",
+    725,
+    984,
     "Patchwork blanket with motif squares",
   ),
   "blanket-mitered": piece(
-    "blanket-mitered",
-    900,
-    681,
+    "blanket-mitered-cut",
+    983,
+    753,
     "Striped patchwork blanket",
   ),
   "sweater-green": piece(
-    "sweater-green",
-    576,
-    900,
+    "sweater-green-cut",
+    649,
+    962,
     "Bright green striped cardigan",
     { designer: "Anna Johanna" },
   ),
-  "sweater-blue": piece("sweater-blue", 900, 587, "Blue striped sweater"),
+  "sweater-blue": piece("sweater-blue-cut", 967, 659, "Blue striped sweater"),
   "shawl-colorblock": piece(
-    "shawl-colorblock",
-    514,
-    800,
+    "shawl-colorblock-cut",
+    566,
+    858,
     "Color-blocked shawl",
   ),
   basket: piece(
-    "basket",
-    900,
-    683,
+    "basket-cut",
+    969,
+    728,
     "Project basket with a sweater in progress",
   ),
   // Alatunnisteen tonttu: tässä vartalo, jalat ovat omina kuvinaan

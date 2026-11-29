@@ -1,7 +1,7 @@
 ---
 // Oikea neulekuva otsikko-osiossa tai artikkelikortissa.
 // "swatch": nuppineulalla kiinnitetty mallitilkku otsikko-osion reunassa.
-// "piece": valmis työ läpinäkyvällä taustalla otsikko-osion reunassa.
+// "piece": valmis työ paperireunuksella otsikko-osion reunassa.
 // "tape": artikkelikortin yläreunan yli teipattu pieni tilkku.
 // Ohjeen nimi ja suunnittelija näkyvät kuvan alla, kun ne ovat tiedossa.
 import type { KnitImage } from "../lib/knitwork";
@@ -132,7 +132,7 @@ const t = useTranslations(lang);
   }
 
   .is-piece .knit-frame img {
-    filter: drop-shadow(0 0.7rem 0.9rem rgb(30 20 6 / 0.35));
+    filter: var(--cutout-shadow);
   }
 
   figcaption {

@@ -13,8 +13,6 @@ body.home {
   --radius-md: 1.1rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.35, 0.5, 1);
-  --cutout-shadow: drop-shadow(0 0.9rem 1.1rem rgb(70 48 16 / 0.26))
-    drop-shadow(0 0.15rem 0.25rem rgb(70 48 16 / 0.22));
   --soft-shadow:
     0 1rem 2.2rem rgb(70 48 16 / 0.16), 0 0.15rem 0.4rem rgb(70 48 16 / 0.1);
   /* Intron viive: sanamerkki neulotaan ensin, muut osat tulevat sen jälkeen */
@@ -760,12 +758,10 @@ body.home {
     clamp(2rem, 3vw, 2.6rem) calc(var(--w) * 0.38);
   border: clamp(0.6rem, 1.1vw, 0.9rem) solid var(--ochre);
   border-radius: calc(var(--w) * 0.75) 1rem 1rem 1rem;
-  /* Puhelin lepää oikean turkoosin neuleen päällä; pinta on pehmeästi
-     sumennettu ja sävy hillitty lähelle --teal-väriä */
-  background:
-    var(--grain),
-    url("/media/home/stage-teal-knit.webp") center / cover,
-    var(--teal);
+  /* Tasainen tumma petrooli, kansikuvan turkoosin ikkunan sukulainen mutta
+     erottuu turkoosista nauhasta; paperin rakeisuus tekee siitä painetun
+     näköisen */
+  background: var(--grain), var(--petrol);
   box-shadow: 0 1.2rem 2.4rem rgb(20 22 8 / 0.35);
 }
 .feature-stage .device {

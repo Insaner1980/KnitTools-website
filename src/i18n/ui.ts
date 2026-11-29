@@ -38,6 +38,7 @@ export const ui = {
     backToAllArticles: "Back to all articles",
     frequentlyAskedQuestions: "Frequently asked questions",
     getItOnGooglePlay: "Get it on Google Play",
+    comingToGooglePlay: "Coming to Google Play",
     appCtaTitle: "Your projects in one app",
     appCtaText:
       "KnitTools keeps your row counter, pattern and yarn together for every knitting and crochet project.",
@@ -79,6 +80,7 @@ export const ui = {
     backToAllArticles: "Takaisin kaikkiin artikkeleihin",
     frequentlyAskedQuestions: "Usein kysytyt kysymykset",
     getItOnGooglePlay: "Lataa se Google Playsta",
+    comingToGooglePlay: "Tulossa Google Playhin",
     appCtaTitle: "Projektisi yhdessä sovelluksessa",
     appCtaText:
       "KnitTools pitää laskurin, ohjeen ja langat yhdessä jokaisessa neule- ja virkkausprojektissa.",
@@ -121,6 +123,7 @@ export const ui = {
     backToAllArticles: "Zurück zu allen Artikeln",
     frequentlyAskedQuestions: "Häufige Fragen",
     getItOnGooglePlay: "Jetzt bei Google Play",
+    comingToGooglePlay: "Demnächst bei Google Play",
     appCtaTitle: "Deine Projekte in einer App",
     appCtaText:
       "KnitTools hält Reihenzähler, Anleitung und Garn für jedes Strick- und Häkelprojekt zusammen.",
@@ -162,6 +165,7 @@ export const ui = {
     backToAllArticles: "Tillbaka till alla artiklar",
     frequentlyAskedQuestions: "Vanliga frågor",
     getItOnGooglePlay: "Ladda ned på Google Play",
+    comingToGooglePlay: "Kommer snart till Google Play",
     appCtaTitle: "Dina projekt i en app",
     appCtaText:
       "KnitTools håller ihop varvräknare, mönster och garn för varje stick- och virkprojekt.",
@@ -203,6 +207,7 @@ export const ui = {
     backToAllArticles: "Tilbake til alle artikler",
     frequentlyAskedQuestions: "Vanlige spørsmål",
     getItOnGooglePlay: "Last ned på Google Play",
+    comingToGooglePlay: "Kommer snart på Google Play",
     appCtaTitle: "Prosjektene dine i én app",
     appCtaText:
       "KnitTools holder telleren, oppskriften og garnet samlet for hvert strikke- og hekleprosjekt.",
@@ -246,6 +251,7 @@ export const ui = {
     backToAllArticles: "Retour à tous les articles",
     frequentlyAskedQuestions: "Questions fréquentes",
     getItOnGooglePlay: "Disponible sur Google Play",
+    comingToGooglePlay: "Bientôt sur Google Play",
     appCtaTitle: "Tes projets dans une seule appli",
     appCtaText:
       "KnitTools garde ton compteur de rangs, ton patron et ta laine ensemble pour chaque projet de tricot et de crochet.",
@@ -287,6 +293,7 @@ export const ui = {
     backToAllArticles: "Terug naar alle artikelen",
     frequentlyAskedQuestions: "Veelgestelde vragen",
     getItOnGooglePlay: "Ontdek het op Google Play",
+    comingToGooglePlay: "Binnenkort op Google Play",
     appCtaTitle: "Je projecten in één app",
     appCtaText:
       "KnitTools houdt je teller, patroon en garen bij elkaar voor elk brei- en haakproject.",
@@ -329,6 +336,7 @@ export const ui = {
     backToAllArticles: "Tilbage til alle artikler",
     frequentlyAskedQuestions: "Ofte stillede spørgsmål",
     getItOnGooglePlay: "Hent i Google Play",
+    comingToGooglePlay: "Kommer snart til Google Play",
     appCtaTitle: "Dine projekter i én app",
     appCtaText:
       "KnitTools samler din rækketæller, opskrift og garn for hvert strikke- og hækleprojekt.",

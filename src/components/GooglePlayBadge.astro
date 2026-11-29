@@ -1,45 +1,89 @@
 ---
-// Virallinen "Get it on Google Play" -merkki sivun kielellä (Googlen merkkiohjeet:
-// kuvaa ei muuteta, korkeus vähintään 28 px, ympärillä tyhjää neljäsosa korkeudesta).
-// Koon voi asettaa vanhemmassa muuttujalla --badge-h.
+// Google Play -kohta sivun kielellä julkaisuvaiheen mukaan:
+// - ennen julkaisua (prelaunch) "Coming to Google Play" ‑lappu ilman linkkiä,
+//   koska Play-sivua ei vielä ole
+// - julkaisun jälkeen virallinen "Get it on Google Play" -merkki (Googlen
+//   merkkiohjeet: kuvaa ei muuteta, korkeus vähintään 28 px, ympärillä tyhjää
+//   neljäsosa korkeudesta)
+// Vaihe lasketaan buildissa pricing.ts:n julkaisupäivästä, ja BaseLayoutin
+// skripti päivittää sen selaimessa (data-release-state). Koon voi asettaa
+// vanhemmassa muuttujalla --badge-h; lappu on saman korkuinen kuin merkki.
 import type { HTMLAttributes } from "astro/types";
 import type { Lang } from "../i18n/config";
 import { useTranslations } from "../i18n/ui";
 import { GOOGLE_PLAY_URL } from "../config/brand";
+import { PRICING, getLaunchPhase } from "../config/pricing";
 
-interface Props extends HTMLAttributes<"a"> {
+interface Props extends HTMLAttributes<"span"> {
   lang?: Lang;
 }
 
 const { lang = "en", class: className, ...rest } = Astro.props;
 const t = useTranslations(lang);
+const released =
+  getLaunchPhase(Date.now(), PRICING.launchStartMs, PRICING.launchEndMs) !==
+  "prelaunch";
 ---
 
-<a {...rest} class:list={["play-badge", className]} href={GOOGLE_PLAY_URL}>
-  <img
-    src={`/images/badges/google-play-badge-${lang}.png`}
-    width="478"
-    height="142"
-    alt={t("getItOnGooglePlay")}
-    loading="lazy"
-    decoding="async"
-  />
-</a>
+<span {...rest} class:list={["play-badge", className]}>
+  <span class="play-coming" data-release-state="prelaunch" hidden={released}>
+    {t("comingToGooglePlay")}
+  </span>
+  <a
+    class="play-link"
+    href={GOOGLE_PLAY_URL}
+    data-release-state="released"
+    hidden={!released}
+  >
+    <img
+      src={`/images/badges/google-play-badge-${lang}.png`}
+      width="478"
+      height="142"
+      alt={t("getItOnGooglePlay")}
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+</span>
 
 <style>
   .play-badge {
     display: inline-block;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .play-link {
+    display: block;
     border-radius: 0.6rem;
   }
 
-  .play-badge img {
+  .play-link img {
     display: block;
     width: auto;
     height: var(--badge-h, 3.25rem);
   }
 
-  .play-badge:focus-visible {
+  .play-link:focus-visible {
     outline: 3px solid var(--rust);
     outline-offset: 3px;
+  }
+
+  /* Tumma ommeltu lappu samalla paikalla ja samankorkuisena kuin merkki,
+     jottei asettelu muutu julkaisussa */
+  .play-coming {
+    display: inline-flex;
+    align-items: center;
+    height: var(--badge-h, 3.25rem);
+    padding-inline: calc(var(--badge-h, 3.25rem) * 0.42);
+    border-radius: 0.6rem;
+    background: var(--night);
+    color: var(--on-dark);
+    outline: 1.5px dashed var(--on-dark-muted);
+    outline-offset: calc(var(--badge-h, 3.25rem) * -0.12);
+    font: 700 calc(var(--badge-h, 3.25rem) * 0.36) / 1 var(--font-label);
+    white-space: nowrap;
   }
 </style>
