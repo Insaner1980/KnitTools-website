@@ -21,41 +21,73 @@ function extractRule(source, selector) {
   return match[1];
 }
 
-function assertEnglishToolBackLinkStyle(rule, linkRule) {
-  assert.match(rule, /font-family:\s*var\(--mono\);/);
-  assert.match(rule, /font-size:\s*12px;/);
-  assert.doesNotMatch(rule, /font-weight:/);
-  assert.match(rule, /letter-spacing:\s*0\.24em;/);
-  assert.match(rule, /text-transform:\s*uppercase;/);
-  assert.match(rule, /margin:\s*0 0 24px;/);
-  assert.match(linkRule, /color:\s*var\(--ink-soft\);/);
-  assert.match(linkRule, /text-decoration:\s*none;/);
+// Kaikki paluulinkit käyttävät yhteistä PillLink-komponenttia: sama
+// paperinen pilleri ja nuolinappi kaikilla sivuilla ja kielillä.
+function assertUsesPillLink(source, path) {
+  assert.match(
+    source,
+    /import PillLink from "[./]+(components\/)?PillLink\.astro";/,
+    path,
+  );
+  assert.match(source, /<PillLink\s+href=/, path);
+  assert.doesNotMatch(source, /class="eyebrow-back"/, path);
+  assert.doesNotMatch(source, /\n\s*\.(eyebrow-back|back a)\s*\{/, path);
+  assert.doesNotMatch(source, />(←|&larr;) /, path);
 }
+
+test("pill link component is a flat paper pill with an arrow badge", () => {
+  const pillLink = read("src/components/PillLink.astro");
+
+  assert.match(pillLink, /"pill-link"/);
+  assert.match(pillLink, /direction\?: "back" \| "forward"/);
+  assert.match(pillLink, /<span class="arrow" aria-hidden="true">/);
+  assert.match(extractRule(pillLink, ".pill-link"), /var\(--font-label\)/);
+  assert.doesNotMatch(extractRule(pillLink, ".pill-link"), /uppercase/);
+});
 
 test("localized tool pages use the English tool hero heading pattern", () => {
   const source = read("src/components/LocalizedToolPage.astro");
+  const toolPageCss = read("src/styles/tool-page.css");
 
   assert.doesNotMatch(source, /toolEyebrow/);
   assert.doesNotMatch(source, /class="tool-eyebrow"/);
-  assert.match(source, /max-width:\s*760px;/);
-  assert.match(source, /font-size:\s*clamp\(2rem,\s*4vw,\s*3\.25rem\);/);
-
-  assertEnglishToolBackLinkStyle(
-    extractRule(source, ".eyebrow"),
-    extractRule(source, ".eyebrow-back"),
+  assert.match(source, /import "\.\.\/styles\/tool-page\.css";/);
+  assertUsesPillLink(source, "src/components/LocalizedToolPage.astro");
+  for (const page of [
+    "cast-on-calculator",
+    "knitting-abbreviations",
+    "knitting-size-charts",
+    "needle-size-chart",
+    "yarn-estimator",
+    "yarn-weight-chart",
+  ]) {
+    const path = `src/pages/tools/${page}.astro`;
+    const pageSource = read(path);
+    assert.match(
+      pageSource,
+      /import "\.\.\/\.\.\/styles\/tool-page\.css";/,
+      page,
+    );
+    assertUsesPillLink(pageSource, path);
+  }
+  assert.match(
+    extractRule(toolPageCss, ".tool-hero h1"),
+    /var\(--font-display\)/,
   );
 });
 
-test("article pages use the English tool back-link style", () => {
-  const source = read("src/layouts/ArticleLayout.astro");
-
-  assertEnglishToolBackLinkStyle(
-    extractRule(source, ".eyebrow"),
-    extractRule(source, ".eyebrow-back"),
+test("article pages use the shared back link", () => {
+  assertUsesPillLink(
+    read("src/layouts/ArticleLayout.astro"),
+    "src/layouts/ArticleLayout.astro",
+  );
+  assertUsesPillLink(
+    read("src/pages/screens.astro"),
+    "src/pages/screens.astro",
   );
 });
 
-test("article category pages use the same back-link style", () => {
+test("article category pages use the shared back link", () => {
   const paths = [
     "src/pages/articles/category/[slug].astro",
     "src/pages/fi/artikkelit/kategoria/[slug].astro",
@@ -68,56 +100,44 @@ test("article category pages use the same back-link style", () => {
   ];
 
   for (const path of paths) {
-    const source = read(path);
-    assertEnglishToolBackLinkStyle(
-      extractRule(source, ".back"),
-      extractRule(source, ".back a"),
-    );
+    assertUsesPillLink(read(path), path);
   }
 });
 
 test("homepage hero uses one descriptive visible h1", () => {
-  const source = read("src/components/Hero.astro");
-  const h1Match = source.match(/<h1[\s\S]*?<\/h1>/);
+  const hero = read("src/components/home/HomeHero.astro");
+  const wordmark = read("src/components/home/HomeWordmark.astro");
+  const h1s = hero.match(/<h1[\s\S]*?<\/h1>/g) ?? [];
 
-  assert.ok(h1Match, "Hero should include a visible h1");
-
-  const h1 = h1Match[0];
-  assert.doesNotMatch(h1, /aria-label="KnitTools"/);
+  assert.equal(h1s.length, 1, "Hero should include exactly one visible h1");
   assert.match(
-    h1,
-    /<span class="eyebrow">An Android app for knitters and crocheters<\/span>/,
+    normalizeText(h1s[0]),
+    /The knitting and crochet app that keeps your place\./,
   );
-  assert.match(h1, /<span class="wordmark-line">Knit<\/span>/);
-  assert.match(h1, /<span class="wordmark-line">Tools<\/span>/);
+  // Sanamerkki on kuva, jonka nimi on KnitTools; kirjaimet eivät ole otsikkoa.
+  assert.match(wordmark, /role="img" aria-label="KnitTools"/);
+  assert.doesNotMatch(wordmark, /<h1\b/);
 });
 
 test("homepage features copy and FAQ stay specific", () => {
   const index = read("src/pages/index.astro");
-  const features = read("src/components/NineTools.astro");
-  const faq = read("src/components/HomeFaq.astro");
+  const features = read("src/components/home/HomeFeatures.astro");
+  const faq = read("src/components/home/HomeFaq.astro");
   const featureCopy =
-    "Start with knitting or crochet, then keep your counter, pattern, yarn, notes, progress photos, and calculators together, so you can pick up where you left off.";
+    "Start with knitting or crochet, and keep your counter, pattern, yarn and notes together.";
 
   assert.match(
     normalizeText(features),
     new RegExp(featureCopy.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
   );
-  assert.doesNotMatch(
-    features,
-    /Keep your counter, pattern, notes, photos, and tools together in one\s+project home/,
-  );
   assert.match(index, /<HomeFaq\b/);
+  assert.match(faq, /aria-labelledby="questions-title"/);
   assert.match(
     faq,
-    /<section class="home-faq" aria-labelledby="home-faq-heading">/,
+    /<h2 id="questions-title">Frequently asked questions<\/h2>/,
   );
-  assert.match(
-    faq,
-    /<h2 id="home-faq-heading" data-reveal="clip">Frequently asked questions<\/h2>/,
-  );
-  assert.match(faq, /<details data-reveal data-animate-details>/);
-  assert.match(faq, /<span class="faq-icon" aria-hidden="true">/);
+  assert.match(faq, /<details>/);
+  assert.match(faq, /data-release-availability=/);
 
   for (const question of [
     "What is KnitTools?",
@@ -140,14 +160,12 @@ test("homepage features copy and FAQ stay specific", () => {
 });
 
 test("homepage privacy card keeps the requested device-local copy", () => {
-  const trust = read("src/components/TrustSection.astro");
+  const trust = read("src/components/home/HomeTrust.astro");
 
-  assert.match(trust, /eyebrow:\s*"Privacy"/);
-  assert.match(trust, /lead:\s*"No ads\."/);
-  assert.match(trust, /italic:\s*"No account needed\."/);
+  assert.match(trust, /No ads\. No account needed\./);
   assert.match(
-    trust,
-    /body:\s*"Your stash, patterns, and projects stay on your device\."/,
+    normalizeText(trust),
+    /Your stash, patterns, and projects stay on your device\./,
   );
   assert.doesNotMatch(trust, /nothing sold, nothing tracked/);
 });

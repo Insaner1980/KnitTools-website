@@ -1,0 +1,276 @@
+---
+import PillLink from "../components/PillLink.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+
+// Sovelluksen näkymät Pixel 9 -kuvakaappauksina. Pienet kuvat ovat WebP-muodossa,
+// ja täysikokoinen PNG avautuu katseluikkunaan (tai omaan välilehteen ilman JS:ää).
+const screens = [
+  {
+    file: "knittools-project-list",
+    name: "project list",
+    alt: "A list of projects with the last row or round saved for each one.",
+    title: "Project list",
+    text: "See your active projects and where you left off.",
+  },
+  {
+    file: "knittools-project-details",
+    name: "project details",
+    alt: "A cardigan project with the last row saved for its right sleeve.",
+    title: "Project details",
+    text: "Return to the part of a project you last worked on.",
+  },
+  {
+    file: "knittools-row-counter",
+    name: "row counter",
+    alt: "Dark-mode row counter showing 86 of 164 rows on a cardigan sleeve.",
+    title: "Row counter",
+    text: "Keep your place between knitting sessions.",
+  },
+  {
+    file: "knittools-crochet-round-counter",
+    name: "round counter",
+    alt: "Round counter for a crochet bag.",
+    title: "Round counter",
+    text: "Count rounds on a crochet project.",
+  },
+  {
+    file: "knittools-pdf-pattern-reader",
+    name: "pattern reader",
+    alt: "The Forest Cardigan PDF with a reading line and a row counter.",
+    title: "Pattern reader",
+    text: "Keep a reading guide on the line you’re working on.",
+  },
+  {
+    file: "knittools-pdf-pattern-markup",
+    name: "pattern markup",
+    alt: "A PDF open with pen, highlighter and eraser tools.",
+    title: "Pattern markup",
+    text: "Highlight a size or mark a change directly on your PDF.",
+  },
+  {
+    file: "knittools-yarn-library",
+    name: "yarn stash",
+    alt: "The KnitTools yarn library with colours, skein counts and project names.",
+    title: "Yarn stash",
+    text: "Build a yarn library with Pro and see which projects use each yarn.",
+  },
+  {
+    file: "knittools-yarn-details",
+    name: "yarn details",
+    alt: "Details for a terracotta linen yarn linked to a bag project.",
+    title: "Yarn details",
+    text: "Record a yarn’s dye lot, weight and length per skein on a Pro yarn card.",
+  },
+  {
+    file: "knittools-project-yarn",
+    name: "project yarn",
+    alt: "Forest Moss and Natural Cream yarns linked to the same project.",
+    title: "Project yarn",
+    text: "Check which colours you set aside for a project.",
+  },
+  {
+    file: "knittools-cast-on-calculator",
+    name: "cast-on calculator",
+    alt: "Cast-on calculator with fields for width, gauge and stitch repeat.",
+    title: "Cast-on calculator",
+    text: "Use your gauge to work out how many stitches to cast on.",
+  },
+  {
+    file: "knittools-yarn-estimator",
+    name: "yarn estimator",
+    alt: "Yarn estimator with fields for the total length and length per skein.",
+    title: "Yarn estimator",
+    text: "Work out how many skeins to buy.",
+  },
+  {
+    file: "knittools-knitting-time-insights",
+    name: "making time",
+    alt: "A daily bar chart of time spent knitting and crocheting.",
+    title: "Making time",
+    text: "Look back at your making time with Pro.",
+  },
+  {
+    file: "knittools-project-time",
+    name: "time by project",
+    alt: "Time totals for individual projects in the Insights view.",
+    title: "Time by project",
+    text: "See how you divided your time between projects with Pro.",
+  },
+];
+---
+
+<PageLayout
+  title="KnitTools App Screens"
+  browserTitle="KnitTools App Screens: Counter, Patterns, Yarn and Stats"
+  description="See the KnitTools Android app screen by screen: project list, row and round counters, pattern reader, yarn stash, calculators and making-time stats."
+  canonicalPath="/screens/"
+>
+  <div class="screens-main">
+    <p class="back"><PillLink href="/#inside" label="Back to the app" /></p>
+    <h1>App <em>screens</em></h1>
+    <p class="intro">Select a screen to see it at full size.</p>
+    <div class="screens-grid">
+      {
+        screens.map((screen, index) => (
+          <figure>
+            <a
+              class="shot"
+              href={`/media/screens/${screen.file}.png`}
+              aria-label={`Enlarge ${screen.name} screenshot`}
+              aria-haspopup="dialog"
+              data-shot
+            >
+              <img
+                src={`/media/screens/${screen.file}.webp`}
+                alt={screen.alt}
+                width="800"
+                height="1690"
+                loading={index === 0 ? undefined : "lazy"}
+              />
+            </a>
+            <figcaption>
+              <h2>{screen.title}</h2>
+              <p>{screen.text}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+
+  <dialog id="image-viewer" aria-label="Full app screenshot">
+    <form method="dialog">
+      <button type="submit" autofocus
+        >Close <span aria-hidden="true">×</span></button
+      >
+    </form>
+    <img alt="" width="1198" height="2531" />
+  </dialog>
+</PageLayout>
+
+<script>
+  // Täysikokoinen kuvakaappaus avautuu katseluikkunaan; muokkausnäppäimillä
+  // linkki toimii tavalliseen tapaan.
+  const viewer = document.getElementById("image-viewer");
+  if (viewer instanceof HTMLDialogElement) {
+    const image = viewer.querySelector("img");
+    document
+      .querySelectorAll<HTMLAnchorElement>("[data-shot]")
+      .forEach((link) => {
+        link.addEventListener("click", (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+            return;
+          event.preventDefault();
+          if (!image) return;
+          image.src = link.href;
+          image.alt = link.querySelector("img")?.alt ?? "";
+          viewer.showModal();
+          viewer.scrollTop = 0;
+        });
+      });
+    // Klikkaus katseluikkunan ulkopuolelle sulkee sen
+    viewer.addEventListener("click", (event) => {
+      const bounds = viewer.getBoundingClientRect();
+      if (
+        event.target === viewer &&
+        (event.clientX < bounds.left ||
+          event.clientX > bounds.right ||
+          event.clientY < bounds.top ||
+          event.clientY > bounds.bottom)
+      )
+        viewer.close();
+    });
+  }
+</script>
+
+<style>
+  .screens-main {
+    max-width: var(--content-max);
+    margin: auto;
+    padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) clamp(4rem, 8vw, 7rem);
+  }
+  .back {
+    margin: 0 0 1rem;
+  }
+  h1 {
+    margin-top: 1rem;
+    font-size: clamp(2.2rem, 4vw, 4rem);
+    line-height: 1.05;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--rust);
+  }
+  .intro {
+    margin-top: 0.6rem;
+    color: var(--muted);
+  }
+  .screens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.75rem), 1fr));
+    gap: 2.5rem 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .shot {
+    display: block;
+    max-width: 14rem;
+    margin-inline: auto;
+    cursor: zoom-in;
+  }
+  .shot img {
+    width: 100%;
+    height: auto;
+  }
+  .shot:focus-visible {
+    outline: 3px solid var(--rust);
+    outline-offset: 4px;
+  }
+  figcaption {
+    max-width: 14rem;
+    margin: 0.8rem auto 0;
+  }
+  figcaption h2 {
+    font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+    line-height: 1.05;
+  }
+  figcaption p {
+    margin-top: 0.3rem;
+  }
+
+  #image-viewer {
+    margin: auto;
+    padding: 0 1rem 1rem;
+    width: min(100% - 1.5rem, 35rem);
+    max-height: 92svh;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+  }
+  #image-viewer::backdrop {
+    background: rgb(18 17 13 / 0.88);
+  }
+  #image-viewer form {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: end;
+    padding-block: 0.4rem;
+  }
+  #image-viewer button {
+    padding: 0.45rem 0.9rem;
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font: 700 1rem/1.35 var(--font-label);
+  }
+  #image-viewer img {
+    width: 100%;
+    height: auto;
+  }
+  :global(body:has(#image-viewer[open])) {
+    overflow: hidden;
+  }
+</style>

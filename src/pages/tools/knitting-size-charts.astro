@@ -1,5 +1,10 @@
 ---
+import AppCta from "../../components/AppCta.astro";
+import KnitPhoto from "../../components/KnitPhoto.astro";
+import { getToolSwatch } from "../../lib/knitwork";
+import PillLink from "../../components/PillLink.astro";
 import PageLayout from "../../layouts/PageLayout.astro";
+import "../../styles/tool-page.css";
 import LaunchPriceCopy from "../../components/LaunchPriceCopy.astro";
 import RegionalPricingNote from "../../components/RegionalPricingNote.astro";
 import ToolStructuredData from "../../components/ToolStructuredData.astro";
@@ -795,10 +800,11 @@ const faqs = [
   />
 
   <!-- 1. Tool hero -->
-  <section class="tool-hero">
+  <section class="tool-hero variant-rose">
     <div class="hero-inner">
+      <KnitPhoto image={getToolSwatch("rose")} variant="swatch" />
       <p class="eyebrow">
-        <a href="/tools/" class="eyebrow-back">← All tools</a>
+        <PillLink href="/tools/" label="All tools" />
       </p>
       <h1 data-reveal="heading" aria-label="Knitting Size Charts">
         Knitting Size Charts
@@ -813,7 +819,7 @@ const faqs = [
       </p>
 
       <div
-        class="form-card variant-terracotta is-wide"
+        class="form-card variant-rose is-wide"
         data-reveal="scale"
         data-size-chart
         data-mobile-size-label="Choose size"
@@ -947,6 +953,8 @@ const faqs = [
   </section>
 
   <!-- 2. SEO content -->
+  <AppCta />
+
   <section class="seo-content">
     <div class="content-inner">
       <h2 data-reveal="clip">How to take body measurements</h2>
@@ -1110,7 +1118,7 @@ const faqs = [
   </section>
 
   <!-- 3. FAQ -->
-  <section class="tool-faq">
+  <section class="tool-faq faq-block">
     <div class="faq-inner">
       <h2 data-reveal="clip">Frequently asked questions</h2>
       <div class="faq">
@@ -1133,89 +1141,13 @@ const faqs = [
 
   <SizeChartControls />
   <p class="tool-release-note">
-    <strong>KnitTools for Android.</strong>
-    <LaunchPriceCopy />
+    <strong>KnitTools for Android.</strong>{" "}
+    <LaunchPriceCopy />{" "}
     <RegionalPricingNote />
   </p>
 </PageLayout>
 
 <style>
-  /* ---- Shared section rhythm (v11 editorial) ---- */
-  .tool-hero,
-  .seo-content,
-  .tool-faq {
-    background: var(--paper);
-    color: var(--ink);
-    padding: 80px 40px;
-  }
-
-  .tool-hero {
-    padding-top: 60px;
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .seo-content {
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .hero-inner,
-  .content-inner,
-  .faq-inner {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  .hero-inner {
-    max-width: 960px;
-  }
-
-  .content-inner,
-  .faq-inner {
-    max-width: 720px;
-  }
-
-  /* ---- 1. Tool hero ---- */
-  .eyebrow {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    margin: 0 0 24px;
-  }
-  .eyebrow-back {
-    color: var(--ink-soft);
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-  .eyebrow-back:hover {
-    color: var(--terracotta);
-  }
-
-  .tool-hero h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    text-transform: none;
-    margin: 0 0 20px;
-    padding-bottom: 0.08em;
-  }
-
-  .hero-intro {
-    font-family: var(--body-ed);
-    font-size: clamp(17px, 1.5vw, 20px);
-    line-height: 1.55;
-    color: var(--ink);
-    max-width: 640px;
-    margin: 0 0 12px;
-  }
-
   .hero-note {
     font-family: var(--body-ed);
     font-style: italic;
@@ -1250,27 +1182,25 @@ const faqs = [
 
   .tabs {
     display: flex;
-    gap: 24px;
+    gap: 0.3rem;
     width: max-content;
   }
 
   .tab-btn,
   .unit-btn {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    padding: 10px 2px;
+    font-family: var(--font-label);
+    font-size: 1rem;
+    padding: 0.45rem 1rem;
     background: transparent;
     color: var(--ink-soft);
     border: 0;
-    border-bottom: 1.5px solid transparent;
-    border-radius: 0;
+    border-radius: 99px;
     cursor: pointer;
     transition:
       color 0.15s ease,
-      border-color 0.15s ease;
+      background-color 0.15s ease;
     white-space: nowrap;
+    font-weight: 700;
   }
 
   .tab-btn:hover,
@@ -1280,8 +1210,8 @@ const faqs = [
 
   .tab-btn.is-active,
   .unit-btn.is-active {
-    color: var(--terracotta);
-    border-bottom-color: var(--terracotta);
+    background: var(--tool-ink);
+    color: var(--on-dark);
   }
 
   .tab-btn:focus-visible,
@@ -1292,7 +1222,7 @@ const faqs = [
 
   .unit-toggle {
     display: inline-flex;
-    gap: 20px;
+    gap: 0.3rem;
     flex-shrink: 0;
   }
 
@@ -1318,13 +1248,11 @@ const faqs = [
   }
 
   .table-caption {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-family: var(--font-label);
+    font-size: 1rem;
     color: var(--terracotta);
     margin: 0 0 14px;
-    font-weight: 400;
+    font-weight: 700;
   }
 
   .table-scroll {
@@ -1340,17 +1268,14 @@ const faqs = [
   }
 
   .size-table thead th {
-    font-family: var(--mono);
-    font-weight: 400;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--terracotta);
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--th-ink);
     padding: 16px 12px;
     text-align: left;
-    border-bottom: 1.5px solid var(--ink);
     white-space: nowrap;
-    background: transparent;
+    background: var(--row-bg);
   }
 
   .size-table tbody td,
@@ -1360,26 +1285,16 @@ const faqs = [
     font-size: 16px;
     color: var(--ink);
     padding: 14px 12px;
-    border-bottom: 1px solid rgba(244, 234, 217, 0.15);
     white-space: nowrap;
     text-align: left;
-    background: transparent;
-  }
-
-  .size-table tbody tr:hover td,
-  .size-table tbody tr:hover th.row-label {
-    background-color: rgba(160, 80, 56, 0.08);
+    background: var(--row-bg, transparent);
   }
 
   .sticky-col {
     position: sticky;
     left: 0;
     z-index: 1;
-    background: var(--paper);
-  }
-
-  .size-table tbody tr:hover .sticky-col {
-    background: color-mix(in srgb, var(--paper) 92%, var(--terracotta) 8%);
+    background: var(--row-bg, var(--paper));
   }
 
   .row-label {
@@ -1398,136 +1313,8 @@ const faqs = [
   .chart-wrap.show-inch .unit-cm {
     display: none;
   }
-
-  /* ---- 2. SEO content ---- */
-  .seo-content h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    color: var(--ink);
-    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-    line-height: 1.2;
-    padding-bottom: 0.08em;
-    letter-spacing: -0.02em;
-    margin-top: 56px;
-    margin-bottom: 16px;
-    text-transform: none;
-  }
-  .seo-content h2:first-child {
-    margin-top: 0;
-  }
-
-  .seo-content p {
-    font-family: var(--body-ed);
-    color: var(--ink);
-    font-size: 17px;
-    line-height: 1.65;
-    margin-bottom: 0;
-  }
-  .seo-content p + p {
-    margin-top: 14px;
-  }
-  .seo-content p strong {
-    font-weight: 600;
-    color: var(--terracotta);
-  }
-  .seo-content a {
-    color: var(--terracotta);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    transition: color 0.15s ease;
-  }
-  .seo-content a:hover {
-    color: var(--ink);
-  }
-
-  /* ---- 3. FAQ ---- */
-  .tool-faq h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    color: var(--ink);
-    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-    line-height: 1.2;
-    padding-bottom: 0.08em;
-    letter-spacing: -0.02em;
-    margin-bottom: 32px;
-    text-transform: none;
-  }
-
-  .faq {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .faq details {
-    border-top: 1px solid rgba(42, 30, 23, 0.2);
-  }
-  .faq details:last-child {
-    border-bottom: 1px solid rgba(42, 30, 23, 0.2);
-  }
-
-  .faq summary {
-    padding: 18px 0;
-    cursor: pointer;
-    color: var(--ink);
-    font-family: var(--body-ed);
-    font-weight: 500;
-    font-size: 17px;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: color 200ms ease;
-  }
-  .faq summary::-webkit-details-marker {
-    display: none;
-  }
-  .faq summary:hover {
-    color: var(--terracotta);
-  }
-
-  .faq summary .faq-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-    margin-left: 1rem;
-    font-family: var(--mono);
-    font-size: 22px;
-    font-weight: 300;
-    color: var(--terracotta);
-    line-height: 1;
-    transition:
-      transform 300ms ease,
-      color 200ms ease;
-  }
-  .faq summary:hover .faq-icon {
-    color: var(--ink);
-  }
-  .faq details[open] summary .faq-icon {
-    transform: rotate(45deg);
-  }
-
-  .faq details p {
-    max-width: 440px;
-    padding-bottom: 18px;
-    font-family: var(--body-ed);
-    font-size: 16px;
-    color: var(--ink-soft);
-    line-height: 1.65;
-  }
   /* ---- Mobile ---- */
   @media (max-width: 768px) {
-    .tool-hero,
-    .seo-content,
-    .tool-faq {
-      padding: 60px 20px;
-    }
-    .tool-hero {
-      padding-top: 48px;
-    }
-
     .chart-controls {
       flex-direction: column;
       align-items: stretch;
@@ -1550,7 +1337,6 @@ const faqs = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .eyebrow-back,
     .tab-btn,
     .unit-btn {
       transition: none;

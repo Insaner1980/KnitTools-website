@@ -1,0 +1,121 @@
+---
+import LaunchPriceCopy from "../LaunchPriceCopy.astro";
+import RegionalPrice from "../RegionalPrice.astro";
+import RegionalPricingNote from "../RegionalPricingNote.astro";
+import { PRICING, getPricePhase, type LaunchPhase } from "../../config/pricing";
+import { KNITWORK, describeKnit } from "../../lib/knitwork";
+import { useTranslations } from "../../i18n/ui";
+
+interface Props {
+  phase: LaunchPhase;
+}
+
+const { phase } = Astro.props;
+const t = useTranslations("en");
+
+// Freessä yksi projekti ja yksi tonttu, Prossa rajattomasti ja koko lauma
+const loneGnome = KNITWORK["gnome-teal"];
+const gnomeCrowd = KNITWORK["gnome-group"];
+const loneGnomeText = describeKnit("en", t("knittedGnome"), loneGnome);
+const gnomeCrowdText = describeKnit("en", t("knittedGnomes"), gnomeCrowd);
+
+const freeInclusions = [
+  "Saved row and round counter",
+  "Pattern viewer (PDF or Ravelry)",
+  "Four calculators (gauge, cast-on, increases, yardage)",
+  "Ravelry sign-in",
+  "Reference library (needles, sizes, symbols, abbreviations)",
+  "One project",
+  "Twelve languages",
+];
+
+const proInclusions = [
+  "Unlimited projects",
+  "Project notes",
+  "Extra counters for repeats, shaping, and row sections",
+  "Row reminders inside the app",
+  "Progress photos linked to your project count",
+  "Project stats, streaks, and pace over time",
+  "Home-screen counter widget",
+  "Yarn library",
+  "Photograph paper patterns into a PDF",
+  "Paste a written instruction to fill in a calculator",
+];
+---
+
+<section class="wrap pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="pricing-head">
+    <div>
+      <h2 id="pricing-title">Pay once. <em>Own it.</em></h2>
+      <p class="lead">No subscription, ever.</p>
+    </div>
+  </div>
+  <div class="plans" data-plans>
+    <article class="coupon" aria-labelledby="free-title">
+      <span
+        class="coupon-gnome gnome-lone"
+        role="img"
+        aria-label={loneGnomeText}
+        title={loneGnomeText}
+      >
+        <img
+          src={loneGnome.src}
+          width={loneGnome.width}
+          height={loneGnome.height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+      <h3 id="free-title">Free</h3>
+      <p class="price"><span class="amount">$0</span><i>free forever</i></p>
+      <ul class="inclusions">
+        {freeInclusions.map((item) => <li>{item}</li>)}
+      </ul>
+      <p class="free-note">No trial expiry. No card.</p>
+    </article>
+    <article class="coupon coupon-pro" aria-labelledby="pro-title">
+      <span
+        class="coupon-gnome gnome-crowd"
+        role="img"
+        aria-label={gnomeCrowdText}
+        title={gnomeCrowdText}
+      >
+        <img
+          src={gnomeCrowd.src}
+          width={gnomeCrowd.width}
+          height={gnomeCrowd.height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+      <p class="stamp"><span>Recommended</span></p>
+      <h3 id="pro-title">Pro</h3>
+      <p class="price">
+        <span class="amount"
+          ><RegionalPrice phase={getPricePhase(phase)} current /></span
+        ><i>one-time</i>
+      </p>
+      <p class="trial">
+        {PRICING.trialDays}-day free trial. No credit card required.
+      </p>
+      <h4>Everything in Free, plus:</h4>
+      <ul class="inclusions">
+        {proInclusions.map((item) => <li>{item}</li>)}
+      </ul>
+      <p class="terms">
+        <LaunchPriceCopy phase={phase} />
+        <RegionalPricingNote />
+      </p>
+    </article>
+  </div>
+</section>
+
+<script>
+  import { playWhenVisible } from "../../scripts/motion";
+
+  // Tontut nousevat kuponkien takaa, kun kupongit tulevat näkyviin
+  const plans = document.querySelector<HTMLElement>("[data-plans]");
+  if (plans) playWhenVisible(plans);
+</script>

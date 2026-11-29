@@ -1,0 +1,54 @@
+---
+// Puhelinkehys, jonka ruudulla pyörii sovelluksen video.
+// Mitat skaalautuvat leveydestä --w, joka asetetaan käyttäjän tyyleissä.
+interface Props {
+  videoId: string;
+  src: string;
+  poster: string;
+  preload?: "auto" | "metadata";
+  label?: string;
+  aspect?: string;
+}
+
+const {
+  videoId,
+  src,
+  poster,
+  preload = "metadata",
+  label,
+  aspect,
+} = Astro.props;
+---
+
+<div class="device">
+  <div class="screen">
+    <div class="status" aria-hidden="true">
+      <span>12:30</span>
+      <span class="icons">
+        <svg viewBox="0 0 20 16"
+          ><path d="M1 13h3v3H1zM6 9h3v7H6zM11 5h3v11h-3zM16 1h3v15h-3z"
+          ></path></svg
+        >
+        <svg viewBox="0 0 20 16"
+          ><path d="M10 15.5 0 4.2a14 14 0 0 1 20 0z"></path></svg
+        >
+        <svg viewBox="0 0 12 20"
+          ><path
+            d="M3.5 0h5v2H11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h2.5z"
+          ></path></svg
+        >
+      </span>
+    </div>
+    <video
+      id={videoId}
+      muted
+      loop
+      playsinline
+      preload={preload}
+      poster={poster}
+      src={src}
+      style={aspect ? `aspect-ratio: ${aspect}` : undefined}
+      aria-label={label}></video>
+    <div class="gesture" aria-hidden="true"></div>
+  </div>
+</div>

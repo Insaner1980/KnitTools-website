@@ -15,7 +15,7 @@
   border: 0;
 }
 
-/* --- Fonts (v11 retro: Lalezar display + General Sans body + Teko logo) --- */
+/* --- Fonts: Lalezar display + General Sans body + Barlow Semi Condensed label --- */
 
 @font-face {
   font-family: "Lalezar";
@@ -62,19 +62,11 @@
 }
 
 @font-face {
-  font-family: "Teko";
+  font-family: "Barlow Semi Condensed";
+  src: url("/fonts/barlow-semi-condensed-bold.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
-  font-weight: 400;
   font-display: swap;
-  src: url("/fonts/teko-400-subset.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Teko";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/teko-500-subset.woff2") format("woff2");
 }
 
 /* --- Colors --- */
@@ -100,14 +92,14 @@
   --text-on-light-muted: #5c5750;
 
   --font-display: "Lalezar", Georgia, serif;
-  --font-logo: "Teko", sans-serif;
+  /* Tiivis lihavoitu otsake: yläpalkki, napit, pillerit ja pienotsikot */
+  --font-label: "Barlow Semi Condensed", "General Sans", sans-serif;
   --font-body:
     "General Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Shared label/card scale. Token names are legacy but values are active. */
   --bebas-ui-size: 1.05rem;
   --bebas-card-size: 1.3rem;
-  --bebas-card-tracking: 0.04em;
 
   --container-form-max: 420px;
 
@@ -133,10 +125,6 @@
   --landing-card-title-size: clamp(1.35rem, 1.7vw, 1.65rem);
   --landing-body-size: 1rem;
   --landing-small-size: 0.875rem;
-  /* Marquee-nauhan kierrosaika yhtä sisältökopiota kohden. Sama arvo on
-     peilattava revealAnimations.ts:n MARQUEE_DURATION-vakioon, jotta
-     GSAP:n haltuunotto ei näytä nopeuden hyppäykseltä. */
-  --marquee-duration: 60s;
   --landing-label-size: 0.875rem;
   --closing-cta-heading-size: clamp(3rem, 6vw, 6rem);
   --closing-cta-heading-line-height: 0.95;
@@ -144,6 +132,35 @@
   --closing-cta-heading-margin: 0 0 48px;
   --closing-cta-heading-em-size: 1.3em;
   --closing-cta-heading-em-margin-top: 6px;
+
+  /* 70-luvun käsityölehden paletti: etusivu, yläpalkki ja alatunniste.
+     Sama ruoste kuin --accent; muut sävyt ovat sovelluksen paletista. */
+  --rust: var(--accent);
+  --rust-deep: #9a3f00;
+  --ochre: #d6ae42;
+  --olive: #4b5122;
+  --teal: #4a7172;
+  --rose: #a9706b;
+  --peach: #f3c58f;
+  --night: #2a2a1b;
+  --on-dark: #f6efdc;
+  --on-dark-muted: #ddd4bb;
+  --paper-deep: #e9dfc5;
+  --card: #fbf6ea;
+  --rule: #d8cca9;
+  --muted: var(--text-on-light-muted);
+  --fs-small: 0.9375rem;
+  --gutter: clamp(1rem, 5vw, 5rem);
+  --inset: clamp(0.5rem, 1.6vw, 1.4rem);
+  --radius-lg: clamp(1.4rem, 3vw, 2.6rem);
+  --content-max: 88rem;
+  /* Suora nuoli vasemmalle maskina (pillerilinkit ja artikkelikortit) */
+  --arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7.5 3 2.5 8l5 5M3 8h10.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* Katkoviiva (työkalukortit ja kupongit) ja sakset (etusivun kupongit ja hintakuponki) */
+  --cut-line: #9b8b62;
+  --scissors: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%232e2a1e' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='9' r='4.5'/%3E%3Ccircle cx='7' cy='23' r='4.5'/%3E%3Cpath d='M10.5 11.5 29 24M10.5 20.5 29 8'/%3E%3C/g%3E%3C/svg%3E");
+  /* Hienovarainen paperin rakeisuus värialueiden ja paperin päällä */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* Hover lift shadows shared by landing cards and pills. */
   --lift-shadow: 6px 6px 0 rgba(42, 30, 23, 0.22);
@@ -162,7 +179,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 1rem;
 }
 
 ::selection {
@@ -184,7 +201,6 @@ body {
   line-height: 1.6;
   margin: 0;
   padding: 0;
-  padding-top: 80px;
   color: var(--text-on-light);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
@@ -197,12 +213,11 @@ h2 {
   margin: 0;
 }
 
+/* Väliotsikot kirjoitetaan normaalisti, ei isoilla kirjaimilla */
 h3 {
   font-family: var(--font-body);
   font-size: var(--bebas-card-size);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: var(--bebas-card-tracking);
   line-height: 1.2;
   margin: 0;
 }
@@ -246,9 +261,6 @@ p {
 }
 
 @media (max-width: 768px) {
-  body {
-    padding-top: 80px;
-  }
   /* h1 and h2 use clamp() — no mobile override needed */
   h3 {
     font-size: var(--bebas-card-size);
@@ -394,15 +406,6 @@ p {
   html {
     scroll-behavior: auto;
   }
-
-  /* Tietoinen poikkeus universaaliin resettiin: marquee-nauha liikkuu
-     asetuksesta riippumatta. Tuotteen omistajan nimenomainen päätös
-     (2026-08-13) — nauha on sivuston ainoa itsestään liikkuva elementti
-     ja se halutaan käyttäytyvän identtisesti kaikilla laitteilla.
-     Vastaava opt-out on revealAnimations.ts:n initMarquee-funktiossa. */
-  .marquee-track {
-    animation-duration: var(--marquee-duration) !important;
-  }
 }
 
 /* --- Cross-document view transitions (progressive enhancement) ---
@@ -451,93 +454,88 @@ p {
    ============================================================ */
 
 /* Kicker: "Nº 01 / Knitting tools" with terracotta rule */
-.hero-kicker {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-.kicker-rule {
-  display: block;
-  width: 60px;
-  height: 1px;
-  background: var(--terracotta);
-}
-.kicker-label {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--terracotta);
-}
 
 /* Italic serif subtitle under H1 */
-.hero-sub {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
-  color: var(--ink-soft);
-  margin: 0 0 20px;
-  line-height: 1.3;
-}
 
 /* ============================================================
-   Form card — colored "island" matching tools/index.astro tile colors
-   Each variant re-defines --paper/--ink/--terracotta so child components
-   automatically pick up correct contrast.
+   Työkalukortti (.form-card): kerman värinen ohjekortti, jonka yläreunassa on työkalun
+   värinauha ja sisäreunalla ommelmainen katkoviiva (sama kuin etusivun
+   ohjekorteissa ja kupongeissa). Varianttien värit vastaavat etusivun
+   ohjekortteja. Kortti määrittää --paper/--ink/--terracotta uudelleen, joten
+   laskurit ja taulukot mukautuvat automaattisesti.
+   --tool = nauhan väri, --tool-ink = korostusteksti kortilla (AA-kontrasti).
    ============================================================ */
 
-/* Colored-interior card on cream page bg — same approach as tools/index.astro tiles.
-   Each variant sets --paper/--ink/etc so child components automatically adapt. */
+/* Työkalukortti: kerman värinen kortti, jonka sisäreunalla kulkee katkoviiva.
+   Kortti määrittää --paper/--ink/--terracotta uudelleen, joten laskurit ja
+   taulukot mukautuvat. Taulukon otsikkorivi on työkalun värinen. */
 .form-card {
-  position: relative;
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid rgba(46, 42, 38, 0.1);
-  padding: 40px 44px 36px;
-  margin-top: 8px;
-  max-width: 560px;
-}
-
-.form-card.variant-terracotta {
-  --paper: #a05038;
-  --paper-2: #8c4530;
-  --ink: #f4ead9;
-  --ink-soft: rgba(244, 234, 217, 0.78);
-  --terracotta: #f4ead9;
-}
-
-.form-card.variant-rust {
-  --paper: #c2703e;
-  --paper-2: #a55f32;
-  --ink: #f4ead9;
-  --ink-soft: rgba(244, 234, 217, 0.82);
-  --terracotta: #f4ead9;
-}
-
-.form-card.variant-teal {
-  --paper: #5b8072;
-  --paper-2: #4a6b60;
-  --ink: #f4ead9;
-  --ink-soft: rgba(244, 234, 217, 0.78);
-  --terracotta: #f4ead9;
-}
-
-.form-card.variant-brown {
-  --paper: #6b4332;
-  --paper-2: #5a3828;
-  --ink: #f4ead9;
-  --ink-soft: rgba(244, 234, 217, 0.72);
-  --terracotta: #f4ead9;
-}
-
-.form-card.variant-sand {
-  --paper: var(--wheat);
-  --paper-2: #b0924c;
+  --paper: var(--card);
+  --paper-2: var(--paper-deep);
   --ink: var(--text-on-light);
-  --ink-soft: var(--text-on-light);
-  --terracotta: var(--text-on-light);
+  --ink-soft: var(--muted);
+  --terracotta: var(--tool-ink);
+  --th-bg: var(--tool-block);
+  --th-ink: var(--tool-block-ink);
+  --row-alt: color-mix(in srgb, var(--tool) 10%, var(--card));
+  --row-hover: color-mix(in srgb, var(--tool) 22%, var(--card));
+  position: relative;
+  max-width: 560px;
+  margin-top: 8px;
+  padding: 2.9rem 2.8rem 2.6rem;
+  border-radius: 1.6rem;
+  background: var(--grain), var(--card);
+  color: var(--text-on-light);
+  outline: 3px dashed var(--cut-line);
+  outline-offset: -1rem;
+  box-shadow:
+    0 1.1rem 2.2rem rgb(30 20 5 / 0.28),
+    0 0.2rem 0.5rem rgb(30 20 5 / 0.18);
+}
+
+/* Työkalujen ja artikkelikategorioiden värit (samat kuin etusivun ohjekorteissa).
+   --tool = perusväri, --tool-ink = korostusteksti paperilla,
+   --tool-block / --tool-block-ink = värialue ja sen teksti (AA-kontrasti). */
+.variant-rust {
+  --tool: var(--rust);
+  --tool-ink: var(--rust-deep);
+  --tool-block: var(--rust-deep);
+  --tool-block-ink: var(--on-dark);
+}
+
+.variant-ochre {
+  --tool: var(--ochre);
+  --tool-ink: #6e5208;
+  --tool-block: var(--ochre);
+  --tool-block-ink: var(--text-on-light);
+}
+
+.variant-olive {
+  --tool: var(--olive);
+  --tool-ink: var(--olive);
+  --tool-block: var(--olive);
+  --tool-block-ink: var(--on-dark);
+}
+
+.variant-teal {
+  --tool: var(--teal);
+  --tool-ink: #3c5d5e;
+  --tool-block: var(--teal);
+  --tool-block-ink: var(--on-dark);
+}
+
+.variant-rose {
+  --tool: var(--rose);
+  --tool-ink: #8a4c46;
+  --tool-block: #8a4c46;
+  --tool-block-ink: var(--on-dark);
+}
+
+.variant-brown {
+  --tool: var(--walnut);
+  --tool-ink: var(--walnut);
+  --tool-block: var(--walnut);
+  --tool-block-ink: var(--on-dark);
 }
 
 /* Wide variant for reference pages (tables, lists) that need more room */
@@ -547,13 +545,7 @@ p {
 
 @media (max-width: 768px) {
   .form-card {
-    padding: 32px 24px 28px;
-  }
-  .hero-kicker {
-    gap: 12px;
-  }
-  .kicker-rule {
-    width: 40px;
+    padding: 2.6rem 1.9rem 2rem;
   }
 }
 
@@ -736,13 +728,4 @@ html.reveal-animations [data-reveal="clip"].is-revealed {
     clip-path: none;
     will-change: auto;
   }
-}
-
-.tool-release-note {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 1rem clamp(1rem, 4vw, 2rem) 3rem;
-  font-size: var(--landing-small-size);
-  line-height: 1.6;
-  color: var(--ink-soft);
 }

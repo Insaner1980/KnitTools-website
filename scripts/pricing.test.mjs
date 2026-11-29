@@ -90,8 +90,12 @@ test("built landing page renders the configured phase and matching structured pr
   );
   assert.deepEqual(app.offers, pricing.getStructuredOffers(pricePhase));
   const body = visibleText(document).replace(/\s+/g, " ");
-  assert.doesNotMatch(body, /Fall 2026|Eleven languages|price.*?later\./);
-  assert.match(body, /Twelve languages/);
+  assert.doesNotMatch(
+    body,
+    /Fall 2026|Eleven languages|11 languages|price.*?later\./,
+  );
+  // Etusivun hoito-ohjelappu kertoo kielimäärän numerolla
+  assert.match(body, /Twelve languages|12 languages/);
   assert.match(
     body,
     /Google Play confirms your price and currency for your billing country/,
@@ -105,4 +109,41 @@ test("built landing page renders the configured phase and matching structured pr
   } else if (phase === "regular") {
     assert.doesNotMatch(body, /Launch price ends|Planned launch price/);
   }
+});
+
+test("Google Play badges are visible in the page language", () => {
+  const pages = {
+    en: "../dist/tools/cast-on-calculator/index.html",
+    fi: "../dist/fi/tyokalut/silmukkalaskuri/index.html",
+  };
+  for (const [lang, path] of Object.entries(pages)) {
+    const html = readFileSync(new URL(path, import.meta.url), "utf8");
+    // Alatunniste ja laskimen jälkeinen kehotus: merkki sivun kielellä
+    const badges = [
+      ...html.matchAll(/<a\b[^>]*class="[^"]*play-badge[^"]*"[^>]*>/g),
+    ].map((match) => match[0]);
+    assert.ok(badges.length >= 2, `${lang}: badge in footer and app CTA`);
+    for (const badge of badges) {
+      assert.match(
+        badge,
+        /play\.google\.com\/store\/apps\/details\?id=com\.finnvek\.knittools/,
+      );
+      assert.doesNotMatch(badge, /\shidden\b/, `${lang}: badge is visible`);
+    }
+    assert.match(
+      html,
+      new RegExp(`/images/badges/google-play-badge-${lang}\\.png`),
+    );
+    assert.doesNotMatch(
+      html,
+      new RegExp(`google-play-badge-(?!${lang}\\.png)[a-z]{2}\\.png`),
+      `${lang}: no badge in another language`,
+    );
+  }
+  const home = readFileSync(
+    new URL("../dist/index.html", import.meta.url),
+    "utf8",
+  );
+  assert.match(home, /class="[^"]*play-badge[^"]*hero-badge/);
+  assert.doesNotMatch(home, /Coming to Google Play/);
 });

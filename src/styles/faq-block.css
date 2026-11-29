@@ -1,0 +1,85 @@
+/* FAQ turkoosina värialueena: kysymykset avautuvat sovelluksen plus-napista.
+   Käytössä työkalusivuilla (.tool-faq) ja artikkelien lopussa (.article-faq,
+   articleFaqPlugin muuntaa markdownin FAQ-osion). Etusivun FAQ on home.css:ssä. */
+.faq-block {
+  border-radius: var(--radius-lg);
+  background: var(--grain), var(--teal);
+  color: var(--on-dark);
+}
+
+.faq-block h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: normal;
+  text-transform: none;
+  margin: 0 0 2rem;
+  color: var(--on-dark);
+}
+
+.faq-block .faq {
+  display: block;
+  border: 0;
+}
+
+.faq-block details {
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid rgb(246 239 220 / 0.3);
+}
+
+.faq-block details:first-child {
+  border-top: 2px solid rgb(246 239 220 / 0.3);
+}
+
+.faq-block summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  min-height: 4rem;
+  padding-block: 1rem;
+  cursor: pointer;
+  list-style: none;
+  font: 400 clamp(1.2rem, 1.7vw, 1.45rem) / 1.2 var(--font-display);
+  color: var(--on-dark);
+}
+
+.faq-block summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Tekstinä oleva plus piilotetaan; tilalla sama nappi kuin sovelluksessa */
+.faq-block summary > span[aria-hidden="true"] {
+  display: none;
+}
+
+.faq-block summary::after {
+  content: "";
+  flex: none;
+  width: 2.6rem;
+  aspect-ratio: 1;
+  background: url("/images/buttons/button-plus.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0.2rem 0.25rem rgb(20 40 40 / 0.35));
+  transition: rotate 0.3s ease;
+}
+
+.faq-block details[open] summary::after {
+  rotate: 45deg;
+}
+
+.faq-block summary:focus-visible {
+  outline: 3px solid var(--on-dark);
+  outline-offset: 3px;
+}
+
+.faq-block details p,
+.faq-block .faq-answer > * {
+  max-width: 40rem;
+  margin: 0;
+  padding: 0 0 1.4rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--on-dark);
+}

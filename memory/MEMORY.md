@@ -1,5 +1,24 @@
 # KnitTools Website Memory
 
+## 2026-11-28: oikeat neulekuvat sivustolle
+
+- Uusi rekisteri `src/lib/knitwork.ts` ja komponentti `KnitPhoto.astro`. Artikkelien ja työkalusivujen otsikko-osioissa on mallitilkku tai aiheeseen sopiva valmis työ, ja artikkelikorteissa on teipattu tilkku. Etusivun värinauhoissa on neulepinta.
+- Neulojan nimeä ei näytetä, eikä töille tehdä erillistä galleriaa: kuvat ovat vain sivujen omissa kohdissa. Ohjeiden nimet ja suunnittelijat lisätään `pattern`-kenttiin, kun ne saadaan, ja kuvateksti näyttää ne.
+
+## 2026-11-27: Google Play -merkit ja julkaisukytkin
+
+- Sivut julkaistaan vasta samaan aikaan kuin sovellus, joten Play-merkit (`GooglePlayBadge.astro`) ja latauskehotus (`AppCta.astro`) näkyvät aina. "Coming to Google Play"- ja "Launching soon" ‑tekstit poistettiin. Julkaisuhintojen `PRICING.launchStartMs` asetetaan julkaisupäivänä erikseen.
+- Merkki sivun kielellä: etusivu (hero ja loppu), alatunniste kaikilla sivuilla, työkalusivut laskimen jälkeen ja artikkelien loppu. Kuvat `public/images/badges/`, Googlen merkkiohjeiden mukaan muokkaamattomina.
+- `/screens/`-sivun kuvat nimettiin `knittools-*`-nimille; kellonaika siirrettiin kaikissa kuvissa oikean Pixel 9:n kohdalle. Markdownin Shiki-korostus poistettiin (`syntaxHighlight: false`), koska se ei sovi CSP:n kanssa.
+
+## 2026-11-26: uusi etusivu ja yhteinen yläpalkki/alatunniste
+
+- Etusivu vaihtui 70-luvun käsityölehden henkiseen ilmeeseen (malli tehtiin `KnitTools-website-version2-codex/mockup/`-kansiossa). Komponentit `src/components/home/`, tyylit `src/styles/home.css`, skripti `src/scripts/home.ts`, media `public/media/home/`.
+- Navbar ja Footer uudistettiin kaikille sivuille samaan ilmeeseen. Yläpalkki ei ole enää kiinteä; bodyn 80px yläpadding poistettiin.
+- Uusi sivu `/screens/` (sovelluksen 13 näkymää) siirrettiin version2-codex-kansion `screens.html`-sivulta; sitä muokataan vielä myöhemmin.
+- Teko-fontti poistettiin, Barlow Semi Condensed lisättiin (`--font-label`).
+- Muut sivut (työkalut, artikkelit, About, 404) uudistetaan uuteen ilmeeseen myöhemmin.
+
 ## 2026-06-01: rakenne- ja ylläpidettävyysrefaktorointi
 
 - `src/scripts/waitlistSignup.ts` on waitlist-lomakkeiden yksi client-helper. Hero, `ClosingCTA` ja englanninkielisten työkalusivujen waitlist-CTA:t kytkeytyvät siihen `data-waitlist-signup`-attribuutilla.

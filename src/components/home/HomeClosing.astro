@@ -1,0 +1,24 @@
+---
+import GooglePlayBadge from "../GooglePlayBadge.astro";
+import RegionalPrice from "../RegionalPrice.astro";
+import HomeWordmark from "./HomeWordmark.astro";
+import { PRICING, getPricePhase, type LaunchPhase } from "../../config/pricing";
+
+interface Props {
+  phase: LaunchPhase;
+}
+
+const { phase } = Astro.props;
+---
+
+<section class="closing" aria-label="Explore KnitTools">
+  <div class="wrap">
+    <HomeWordmark id="closing-mark" />
+    <GooglePlayBadge class="closing-badge" />
+    <p class="price-note">
+      Pro <RegionalPrice phase={getPricePhase(phase)} current /> one-time.{" "}
+      {PRICING.trialDays}-day free trial.
+    </p>
+    <a class="primary" href="/screens/">See all app screens</a>
+  </div>
+</section>

@@ -1,5 +1,10 @@
 ---
+import AppCta from "../../components/AppCta.astro";
+import KnitPhoto from "../../components/KnitPhoto.astro";
+import { getToolSwatch } from "../../lib/knitwork";
+import PillLink from "../../components/PillLink.astro";
 import PageLayout from "../../layouts/PageLayout.astro";
+import "../../styles/tool-page.css";
 import ResponsiveTableControls from "../../components/ResponsiveTableControls.astro";
 import LaunchPriceCopy from "../../components/LaunchPriceCopy.astro";
 import RegionalPricingNote from "../../components/RegionalPricingNote.astro";
@@ -48,10 +53,11 @@ const faqItems = [
   />
 
   <!-- 1. Tool hero -->
-  <section class="tool-hero">
+  <section class="tool-hero variant-teal">
     <div class="hero-inner">
+      <KnitPhoto image={getToolSwatch("teal")} variant="swatch" />
       <p class="eyebrow">
-        <a href="/tools/" class="eyebrow-back">← All tools</a>
+        <PillLink href="/tools/" label="All tools" />
       </p>
       <h1 data-reveal="heading" aria-label="Needle Size Chart">
         Needle Size Chart
@@ -128,6 +134,8 @@ const faqItems = [
   </section>
 
   <!-- 2. SEO content -->
+  <AppCta />
+
   <section class="seo-content">
     <div class="content-inner">
       <h2 data-reveal="clip">Why there are four different systems</h2>
@@ -242,7 +250,7 @@ const faqItems = [
   </section>
 
   <!-- 3. FAQ -->
-  <section class="tool-faq">
+  <section class="tool-faq faq-block">
     <div class="faq-inner">
       <h2 data-reveal="clip">Frequently asked questions</h2>
       <div class="faq">
@@ -265,8 +273,8 @@ const faqItems = [
 
   <ResponsiveTableControls />
   <p class="tool-release-note">
-    <strong>KnitTools for Android.</strong>
-    <LaunchPriceCopy />
+    <strong>KnitTools for Android.</strong>{" "}
+    <LaunchPriceCopy />{" "}
     <RegionalPricingNote />
   </p>
 </PageLayout>
@@ -341,78 +349,6 @@ const faqItems = [
 </script>
 
 <style>
-  /* ---- Shared section rhythm (v11 editorial) ---- */
-  .tool-hero,
-  .seo-content,
-  .tool-faq {
-    background: var(--paper);
-    color: var(--ink);
-    padding: 80px 40px;
-  }
-
-  .tool-hero {
-    padding-top: 60px;
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .seo-content {
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .hero-inner,
-  .content-inner,
-  .faq-inner {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  .content-inner,
-  .faq-inner {
-    max-width: 720px;
-  }
-
-  /* ---- 1. Tool hero ---- */
-  .eyebrow {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    margin: 0 0 24px;
-  }
-  .eyebrow-back {
-    color: var(--ink-soft);
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-  .eyebrow-back:hover {
-    color: var(--terracotta);
-  }
-
-  .tool-hero h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    text-transform: none;
-    margin: 0 0 20px;
-    padding-bottom: 0.08em;
-  }
-
-  .hero-intro {
-    font-family: var(--body-ed);
-    font-size: clamp(17px, 1.5vw, 20px);
-    line-height: 1.55;
-    color: var(--ink);
-    max-width: 560px;
-    margin: 0 0 40px;
-  }
-
   /* ---- Search input ---- */
   .table-wrapper {
     max-width: 760px;
@@ -425,10 +361,10 @@ const faqItems = [
     font-size: 16px;
     font-family: var(--body-ed);
     background: var(--paper-2);
-    border: 1.5px solid var(--ink);
+    border: 2px solid var(--rule);
     color: var(--ink);
     outline: none;
-    border-radius: 0;
+    border-radius: 0.9rem;
     margin-bottom: 24px;
     box-sizing: border-box;
     transition: outline-color 0.15s ease;
@@ -455,17 +391,14 @@ const faqItems = [
   }
 
   .needle-table thead th {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--terracotta);
+    font-family: var(--font-label);
+    font-size: 1rem;
+    color: var(--th-ink);
     padding: 16px 12px;
     text-align: left;
     white-space: nowrap;
-    border-bottom: 1.5px solid var(--ink);
-    font-weight: 500;
-    background: var(--paper);
+    font-weight: 700;
+    background: var(--row-bg);
   }
 
   .needle-table tbody td {
@@ -474,16 +407,7 @@ const faqItems = [
     font-size: 16px;
     color: var(--ink);
     padding: 14px 12px;
-    border-bottom: 1px solid rgba(244, 234, 217, 0.15);
-    background: var(--paper);
-  }
-
-  .needle-table tbody tr:hover td {
-    background-color: color-mix(
-      in srgb,
-      var(--paper) 92%,
-      var(--terracotta) 8%
-    );
+    background: var(--row-bg, var(--paper));
   }
 
   /* Sticky first column (mm size) stays visible when scrolling horizontally */
@@ -507,135 +431,8 @@ const faqItems = [
     padding: 16px 0;
     margin: 0;
   }
-
-  /* ---- 2. SEO content ---- */
-  .seo-content h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    color: var(--ink);
-    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-    line-height: 1.2;
-    padding-bottom: 0.08em;
-    letter-spacing: -0.02em;
-    margin-top: 56px;
-    margin-bottom: 16px;
-    text-transform: none;
-  }
-  .seo-content h2:first-child {
-    margin-top: 0;
-  }
-
-  .seo-content p {
-    font-family: var(--body-ed);
-    color: var(--ink);
-    font-size: 17px;
-    line-height: 1.65;
-    margin-bottom: 0;
-  }
-  .seo-content p + p {
-    margin-top: 1rem;
-  }
-  .seo-content p strong {
-    font-weight: 600;
-    color: var(--terracotta);
-  }
-  .seo-content a {
-    color: var(--terracotta);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .seo-content a:hover {
-    opacity: 0.8;
-  }
-
-  /* ---- 3. FAQ ---- */
-  .tool-faq h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    color: var(--ink);
-    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-    line-height: 1.2;
-    padding-bottom: 0.08em;
-    letter-spacing: -0.02em;
-    margin-bottom: 32px;
-    text-transform: none;
-  }
-
-  .faq {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .faq details {
-    border-top: 1px solid rgba(42, 30, 23, 0.2);
-  }
-  .faq details:last-child {
-    border-bottom: 1px solid rgba(42, 30, 23, 0.2);
-  }
-
-  .faq summary {
-    padding: 18px 0;
-    cursor: pointer;
-    color: var(--ink);
-    font-family: var(--body-ed);
-    font-weight: 500;
-    font-size: 17px;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: color 200ms ease;
-  }
-  .faq summary::-webkit-details-marker {
-    display: none;
-  }
-  .faq summary:hover {
-    color: var(--terracotta);
-  }
-
-  .faq summary .faq-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-    margin-left: 1rem;
-    font-family: var(--mono);
-    font-size: 22px;
-    font-weight: 300;
-    color: var(--terracotta);
-    line-height: 1;
-    transition:
-      transform 300ms ease,
-      color 200ms ease;
-  }
-  .faq summary:hover .faq-icon {
-    color: var(--ink);
-  }
-  .faq details[open] summary .faq-icon {
-    transform: rotate(45deg);
-  }
-
-  .faq details p {
-    max-width: 440px;
-    padding-bottom: 18px;
-    font-family: var(--body-ed);
-    font-size: 16px;
-    color: var(--ink-soft);
-    line-height: 1.65;
-  }
   /* ---- Mobile ---- */
   @media (max-width: 768px) {
-    .tool-hero,
-    .seo-content,
-    .tool-faq {
-      padding: 60px 20px;
-    }
-    .tool-hero {
-      padding-top: 48px;
-    }
-
     .needle-table thead th,
     .needle-table tbody td {
       padding: 12px 10px;
@@ -644,7 +441,6 @@ const faqItems = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .eyebrow-back,
     .search-input {
       transition: none;
     }

@@ -1,0 +1,190 @@
+---
+// Oikea neulekuva otsikko-osiossa tai artikkelikortissa.
+// "swatch": nuppineulalla kiinnitetty mallitilkku otsikko-osion reunassa.
+// "piece": valmis työ läpinäkyvällä taustalla otsikko-osion reunassa.
+// "tape": artikkelikortin yläreunan yli teipattu pieni tilkku.
+// Ohjeen nimi ja suunnittelija näkyvät kuvan alla, kun ne ovat tiedossa.
+import type { KnitImage } from "../lib/knitwork";
+import { useTranslations } from "../i18n/ui";
+import type { Lang } from "../i18n/config";
+
+interface Props {
+  image: KnitImage;
+  variant: "swatch" | "piece" | "tape";
+  lang?: Lang;
+}
+
+const { image, variant, lang = "en" } = Astro.props;
+const pattern = image.pattern;
+// Pystykuva saa kapeamman leveyden, jottei se veny otsikkoa korkeammaksi
+const isTall = image.height > image.width;
+const t = useTranslations(lang);
+---
+
+{
+  variant === "tape" ? (
+    <span class="knit-tape" aria-hidden="true">
+      <img
+        src={image.src}
+        width={image.width}
+        height={image.height}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+  ) : (
+    <figure
+      class:list={["knit-figure", `is-${variant}`, { "is-tall": isTall }]}
+    >
+      <span class="knit-frame">
+        <img
+          src={image.src}
+          width={image.width}
+          height={image.height}
+          alt={image.title}
+          decoding="async"
+        />
+      </span>
+      {pattern && (
+        <figcaption>
+          {pattern.name && (
+            <span>
+              {t("knitPattern")}:{" "}
+              {pattern.url ? (
+                <a href={pattern.url} rel="noopener">
+                  {pattern.name}
+                </a>
+              ) : (
+                pattern.name
+              )}
+            </span>
+          )}
+          <span>
+            {t("knitDesignedBy")}{" "}
+            {pattern.url && !pattern.name ? (
+              <a href={pattern.url} rel="noopener">
+                {pattern.designer}
+              </a>
+            ) : (
+              pattern.designer
+            )}
+          </span>
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
+<style>
+  /* Kuva kelluu otsikko-osion oikeaan reunaan, ja otsikko kiertää sen */
+  .knit-figure {
+    float: right;
+    margin: 0 0 1rem clamp(1rem, 3vw, 2.2rem);
+  }
+
+  .is-swatch {
+    width: clamp(5.6rem, 12vw, 9rem);
+  }
+
+  .is-piece {
+    width: clamp(8rem, 22vw, 15rem);
+  }
+
+  .is-piece.is-tall {
+    width: clamp(6.5rem, 15vw, 11rem);
+  }
+
+  .knit-frame {
+    position: relative;
+    display: block;
+  }
+
+  .knit-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .is-swatch .knit-frame {
+    aspect-ratio: 1;
+    rotate: 3deg;
+    box-shadow: 0 0.6rem 1.1rem rgb(40 26 8 / 0.32);
+  }
+
+  .is-swatch .knit-frame img {
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  /* Nuppineula tilkun vasemmassa yläkulmassa */
+  .is-swatch .knit-frame::after {
+    content: "";
+    position: absolute;
+    top: -12%;
+    left: 6%;
+    width: 11%;
+    aspect-ratio: 114 / 506;
+    background: url("/media/knits/props/pin-a.webp") center / contain no-repeat;
+    rotate: -42deg;
+    filter: drop-shadow(0 2px 2px rgb(40 26 8 / 0.3));
+  }
+
+  .is-piece .knit-frame img {
+    filter: drop-shadow(0 0.7rem 0.9rem rgb(30 20 6 / 0.35));
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin-top: 0.8rem;
+    font: 700 0.82rem / 1.25 var(--font-label);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  figcaption a {
+    color: inherit;
+  }
+
+  /* Teipattu tilkku artikkelikortin yläreunan yli: suurin osa on kortin
+     yläpuolella, joten otsikko ei jää sen alle */
+  .knit-tape {
+    position: absolute;
+    top: -2.1rem;
+    right: 1.6rem;
+    width: 4.4rem;
+    aspect-ratio: 1;
+    rotate: 4deg;
+    box-shadow: 0 0.35rem 0.7rem rgb(40 26 8 / 0.3);
+  }
+
+  .knit-tape img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .knit-tape::after {
+    content: "";
+    position: absolute;
+    top: -0.6rem;
+    left: 50%;
+    width: 3.4rem;
+    height: 1.3rem;
+    translate: -50% 0;
+    rotate: -7deg;
+    background: url("/media/knits/props/tape-short.webp") center / 100% 100%
+      no-repeat;
+  }
+
+  @media (max-width: 768px) {
+    .knit-tape {
+      right: 1.2rem;
+    }
+  }
+</style>

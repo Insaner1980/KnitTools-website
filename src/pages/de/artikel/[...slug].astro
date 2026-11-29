@@ -8,6 +8,7 @@ import {
   getGermanArticleRouteSlug,
   isArticleVisibleForLang,
   isArticleVisibleInCurrentBuild,
+  getArticleTranslationKey,
 } from "../../../i18n/articles";
 
 export async function getStaticPaths() {
@@ -33,6 +34,7 @@ const { Content } = await render(article);
 ---
 
 <ArticleLayout
+  articleKey={getArticleTranslationKey(article)}
   title={article.data.title}
   description={article.data.description}
   category={article.data.category}

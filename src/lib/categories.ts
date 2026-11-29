@@ -74,11 +74,11 @@ export const CATEGORY_LABELS_DA: Record<CategorySlug, string> = {
 };
 
 export const CATEGORY_COLORS: Record<CategorySlug, string> = {
-  "gauge-calculations": "card-terracotta",
-  yarn: "card-rust",
-  needles: "card-teal",
-  techniques: "card-sand",
-  "app-tools": "card-brown",
+  "gauge-calculations": "variant-rust",
+  yarn: "variant-ochre",
+  needles: "variant-teal",
+  techniques: "variant-olive",
+  "app-tools": "variant-brown",
 };
 
 export const CATEGORY_DESCRIPTIONS: Record<CategorySlug, string> = {

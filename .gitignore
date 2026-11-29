@@ -20,3 +20,6 @@ youtube-icon/
 # Python
 __pycache__/
 *.pyc
+
+# Google Play -merkkien lähdepaketti (käytössä olevat kopiot: public/images/badges/)
+Google Play Badges/

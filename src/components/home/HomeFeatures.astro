@@ -1,0 +1,188 @@
+---
+import HomeDevice from "./HomeDevice.astro";
+import PillLink from "../PillLink.astro";
+
+// Aukeavat värinauhat: jokainen nauha vaihtaa puhelimen videon (media/home/feat-<clip>).
+const features = [
+  {
+    id: "counter",
+    clip: "row-counter",
+    button: "Counter",
+    title: "Saved row and round counter",
+    text: "Count rows, rounds, repeats, or anything else your pattern calls for. Miscount? Undo. Your count stays with the project.",
+    tier: "Free",
+    label:
+      "The saved row counter counting rows, with buttons to add a row, subtract one or undo.",
+  },
+  {
+    id: "pattern",
+    clip: "pdf-reading-line",
+    button: "Pattern viewer",
+    title: "Pattern viewer that keeps your place",
+    text: "Open a PDF or bring in a pattern from Ravelry. Use the reading line, mark your place, and return to the spot you saved.",
+    tier: "Free",
+    label:
+      "A PDF pattern with a reading line that moves down a row as the counter goes up.",
+  },
+  {
+    id: "yarn",
+    clip: "yarn-library",
+    button: "Yarn",
+    title: "Keep track of your yarn",
+    text: "Record yarn amounts in Free. With Pro, keep colours, dye lots and skein counts in your yarn library and link each yarn to a project.",
+    tier: "Free and Pro",
+    label:
+      "My Yarn, showing each yarn's colour, dye lot, skein count and linked project.",
+  },
+  {
+    id: "calculators",
+    clip: "cast-on-calculator",
+    button: "Calculators",
+    title: "Four calculators",
+    text: "Cast on, gauge, increases, yardage. The math your project already asked you to do.",
+    tier: "Free",
+    label:
+      "The cast-on calculator working out how many stitches to cast on from width and gauge.",
+  },
+  {
+    id: "stats",
+    clip: "project-insights",
+    button: "Stats",
+    title: "Project stats without the pressure",
+    text: "Time spent, project pace, and streaks. No leaderboards, no nudges, no comparing.",
+    tier: "Pro",
+    label: "Insights showing daily making time and a breakdown by project.",
+  },
+];
+
+// Muistilaput: paperi, nuppineula ja kuvake ovat kuvassa, teksti kirjoitetaan päälle.
+const notes = [
+  {
+    title: "Ravelry, the way it should feel",
+    text: "Search, save, start a project in one tap. Log in through Ravelry itself. Your password never touches this app.",
+  },
+  {
+    title: "Reference library",
+    text: "Needles, sizes, chart symbols, and abbreviations, ready when you need them.",
+  },
+  {
+    title: "Progress photos, just for you",
+    text: "One folder per project. Full resolution, on your device, nothing uploaded anywhere.",
+    pro: true,
+  },
+  {
+    title: "A counter widget on your home screen",
+    text: "Tap to count without opening the app. Your project stays close whenever you need it.",
+    pro: true,
+  },
+];
+
+const [first] = features;
+---
+
+<section
+  class="block block-olive features"
+  id="inside"
+  aria-labelledby="inside-title"
+>
+  <div class="wrap">
+    <div class="feature-layout">
+      <div class="feature-intro">
+        <h2 id="inside-title">
+          Your projects, <span class="ital">in one home.</span>
+        </h2>
+        <p class="lead">
+          Start with knitting or crochet, and keep your counter, pattern, yarn
+          and notes together.
+        </p>
+        <div class="stripes-menu">
+          {
+            features.map((feature, index) => (
+              <div
+                class:list={["stripe", { "is-open": index === 0 }]}
+                data-clip={feature.clip}
+                data-label={feature.label}
+              >
+                <button
+                  class="stripe-btn"
+                  type="button"
+                  id={`stripe-${feature.id}`}
+                  aria-expanded={index === 0 ? "true" : "false"}
+                  aria-controls={`panel-${feature.id}`}
+                >
+                  <span class="stripe-label">{feature.button}</span>
+                </button>
+                <div
+                  class="stripe-panel"
+                  id={`panel-${feature.id}`}
+                  role="region"
+                  aria-labelledby={`stripe-${feature.id}`}
+                  inert={index !== 0}
+                >
+                  <div>
+                    <div class="stripe-body">
+                      <h3>{feature.title}</h3>
+                      <p>{feature.text}</p>
+                      <div class="stripe-foot">
+                        <span class="stripe-tier">{feature.tier}</span>
+                        <PillLink
+                          href="/screens/"
+                          label="See all 13 app screens"
+                          direction="forward"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="feature-photo">
+        <div class="feature-stage">
+          <HomeDevice
+            videoId="feature-video"
+            src={`/media/home/feat-${first.clip}.mp4`}
+            poster={`/media/home/feat-${first.clip}.webp`}
+            label={first.label}
+          />
+          <button
+            class="play-toggle stage-toggle"
+            type="button"
+            data-video="feature-video"
+            aria-label="Pause demo"
+            ><svg viewBox="0 0 16 16"
+              ><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"></path></svg
+            ></button
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="more-features">
+      <h3>Also in KnitTools</h3>
+      <div class="more-grid">
+        {
+          notes.map((note) =>
+            note.pro ? (
+              <article class="info-card">
+                <div class="card-heading">
+                  <h4>{note.title}</h4>
+                  <span class="pill pro-pill">Pro</span>
+                </div>
+                <p>{note.text}</p>
+              </article>
+            ) : (
+              <article class="info-card">
+                <h4>{note.title}</h4>
+                <p>{note.text}</p>
+              </article>
+            ),
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

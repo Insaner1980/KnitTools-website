@@ -3,6 +3,10 @@ import { SITE_URL } from "../config/brand";
 import type { Lang } from "../i18n/config";
 import type { LocalizedPath } from "../i18n/routes";
 import PageLayout from "../layouts/PageLayout.astro";
+import "../styles/listing.css";
+import "../styles/pattern-card.css";
+import type { ToolKey } from "../i18n/tools";
+import { TOOL_CARDS } from "../lib/toolCards";
 
 interface ToolIndexCard {
   tag: string;
@@ -20,11 +24,9 @@ interface Props {
   lang?: Lang;
   collectionName: string;
   collectionDescription: string;
-  eyebrow: string;
   heading: string;
   intro: string;
   tools: ToolIndexCard[];
-  variant?: "english" | "localized";
 }
 
 const {
@@ -35,12 +37,28 @@ const {
   lang = "en",
   collectionName,
   collectionDescription,
-  eyebrow,
   heading,
   intro,
   tools,
-  variant = "localized",
 } = Astro.props;
+
+// Korttien paikkaluokka kertoo työkalun kaikilla kielillä samalla tavalla
+const POSITION_TO_TOOL: Record<string, ToolKey> = {
+  "card-top-left": "castOnCalculator",
+  "card-top-right": "yarnEstimator",
+  "card-bl1": "yarnWeightChart",
+  "card-br1": "needleSizeChart",
+  "card-bl2": "knittingSizeCharts",
+  "card-br2": "knittingAbbreviations",
+};
+const cards = tools.map((tool) => {
+  const position = Object.keys(POSITION_TO_TOOL).find((key) =>
+    tool.className.split(" ").includes(key),
+  );
+  if (!position)
+    throw new Error(`Unknown tool card position: ${tool.className}`);
+  return { ...tool, ...TOOL_CARDS[POSITION_TO_TOOL[position]] };
+});
 ---
 
 <PageLayout
@@ -72,28 +90,26 @@ const {
     })}
   />
 
-  <section class:list={["tools-header", `tools-header--${variant}`]}>
+  <section class="tools-header">
     <div class="tools-header-inner">
-      <p class="eyebrow" data-reveal>{eyebrow}</p>
       <h1 data-reveal="heading">{heading}</h1>
       <p class="tools-intro" data-reveal>{intro}</p>
     </div>
   </section>
 
-  <section
-    class:list={["tools-grid-section", `tools-grid-section--${variant}`]}
-  >
+  <section class="tools-grid-section">
     <div class="tools-grid">
       {
-        tools.map((tool) => (
+        cards.map((tool) => (
           <a
             href={tool.href}
-            class:list={["tool-card", `tool-card--${variant}`, tool.className]}
+            class:list={["pattern-card", tool.className]}
+            style={`--card: url('${tool.image}'); --line: ${tool.line}`}
             data-reveal="scale"
           >
-            <span class="tag">{tool.tag}</span>
-            <h2 class="card-title">{tool.title}</h2>
-            <p class="card-desc">{tool.description}</p>
+            <span class="pc-tag">{tool.tag}</span>
+            <h2 class="pc-title">{tool.title}</h2>
+            <p class="pc-text">{tool.description}</p>
           </a>
         ))
       }
@@ -102,253 +118,60 @@ const {
 </PageLayout>
 
 <style>
-  .tools-header {
-    color: var(--ink);
-    padding: 80px 40px 48px;
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .tools-header-inner,
-  .tools-grid {
-    max-width: 1280px;
-    margin: 0 auto;
-  }
-
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    margin: 0 0 20px;
-  }
-
-  .tools-header--english .eyebrow {
-    font-weight: 500;
-    letter-spacing: 0.18em;
-  }
-
-  .tools-header--localized .eyebrow {
-    font-weight: 600;
-    letter-spacing: 0.14em;
-  }
-
-  .tools-header h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    margin: 0 0 20px;
-  }
-
-  .tools-header--english h1 {
-    text-transform: none;
-    padding-bottom: 0.08em;
-  }
-
-  .tools-intro {
-    font-family: var(--body-ed);
-    font-weight: 400;
-    font-size: clamp(17px, 1.5vw, 20px);
-    color: var(--ink);
-    line-height: 1.55;
-    margin: 0;
-  }
-
-  .tools-header--english .tools-intro {
-    max-width: 560px;
-  }
-
-  .tools-header--localized .tools-intro {
-    max-width: 620px;
-  }
-
+  /* Kortit ovat etusivun ohjekortteja (pattern-card.css) kahdessa sarakkeessa,
+     jotta pidemmätkin kuvaukset mahtuvat kortille */
   .tools-grid-section {
-    padding: 48px 40px 100px;
+    padding: 0 var(--gutter) clamp(3.5rem, 7vw, 6rem);
   }
 
   .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.6rem, 3vw, 2.6rem);
   }
 
-  .card-top-left {
-    grid-column: 1 / 7;
-    min-height: 220px;
-  }
-  .card-top-right {
-    grid-column: 7 / 13;
-    min-height: 220px;
-  }
-  .card-bl1 {
-    grid-column: 1 / 4;
-  }
-  .card-br1 {
-    grid-column: 4 / 7;
-  }
-  .card-bl2 {
-    grid-column: 7 / 10;
-  }
-  .card-br2 {
-    grid-column: 10 / 13;
+  .tools-grid .pattern-card {
+    --pc-title-size: 5.2cqi;
+    --pc-text-size: 3.3cqi;
   }
 
-  .card-terracotta {
-    --card-bg: var(--stripe-terracotta);
-    --card-bg-hover: var(--stripe-terracotta);
-    --card-fg: var(--paper);
-  }
-  .card-rust {
-    --card-bg: var(--stripe-rust-accessible);
-    --card-bg-hover: var(--stripe-rust-accessible);
-    --card-fg: var(--paper);
-  }
-  .card-sand {
-    --card-bg: var(--stripe-sand);
-    --card-bg-hover: var(--stripe-sand);
-    --card-fg: var(--ink);
-  }
-  .card-teal {
-    --card-bg: var(--stripe-teal-accessible);
-    --card-bg-hover: var(--stripe-teal-accessible);
-    --card-fg: var(--paper);
-  }
-  .card-brown {
-    --card-bg: var(--stripe-brown);
-    --card-bg-hover: var(--stripe-brown);
-    --card-fg: var(--paper);
+  .tools-grid .pattern-card:nth-child(odd) {
+    --tilt: -1deg;
   }
 
-  .tool-card {
-    background-color: var(--card-bg);
-    border-radius: 0;
-    padding: 28px 28px 32px;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    transition: background-color 0.2s ease;
+  .tools-grid .pattern-card:nth-child(even) {
+    --tilt: 1.1deg;
   }
 
-  .tool-card--english {
-    position: relative;
-    overflow: hidden;
-    justify-content: flex-start;
-    transition:
-      background-color 0.2s ease,
-      transform 0.3s ease;
+  /* Aihetunniste painettuna värinauhaan kuin arkistokortin otsikkoliuskaan.
+     Nauha on kuvissa noin 4–17 %:n korkeudella, joten teksti keskitetään 10,5 %:iin.
+     Vähintään 18,7 px lihavoituna, jotta vaalea teksti nauhalla on suurta
+     tekstiä kontrastivaatimuksissa. */
+  .pc-tag {
+    position: absolute;
+    left: 7%;
+    top: 10.5%;
+    translate: 0 -50%;
+    color: var(--tool-block-ink);
+    font: 700 max(1.17rem, 4.4cqi) / 1 var(--font-label);
   }
 
-  .tool-card:hover {
-    background-color: var(--card-bg-hover);
-  }
-
-  .tool-card--english:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
-  }
-
-  .tag {
-    align-self: flex-start;
-    font-family: var(--font-body);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink);
-    background: var(--paper);
-    padding: 4px 12px;
-    border-radius: 9999px;
-  }
-
-  .card-title {
+  .tools-grid .pc-title {
+    margin: 0;
     overflow-wrap: anywhere;
     hyphens: auto;
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(1.5rem, 1.9vw, 1.9rem);
-    color: var(--card-fg);
-    line-height: 1.05;
-    margin: 0 0 8px;
   }
 
-  .tool-card--english .card-title {
-    letter-spacing: -0.01em;
-    padding-bottom: 0.04em;
-    text-transform: none;
-  }
-
-  .card-desc {
-    font-family: var(--body-ed);
-    font-weight: 400;
-    font-size: 14px;
-    color: var(--card-fg);
-    line-height: 1.5;
+  .tools-grid .pc-text {
     margin: 0;
   }
 
-  .tool-card--english.card-top-left .card-desc,
-  .tool-card--english.card-top-right .card-desc {
-    font-size: 16px;
-    max-width: 380px;
-  }
-
-  @media (max-width: 1024px) {
+  @media (max-width: 700px) {
     .tools-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .card-top-left,
-    .card-top-right,
-    .card-bl1,
-    .card-br1,
-    .card-bl2,
-    .card-br2 {
-      grid-column: span 1;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .tools-header--english {
-      padding: 60px 20px 36px;
-    }
-
-    .tools-grid-section--english {
-      padding: 36px 20px 72px;
-    }
-
-    .tools-header--localized,
-    .tools-grid-section--localized {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
-
-    .tools-grid {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .card-top-left,
-    .card-top-right,
-    .card-bl1,
-    .card-br1,
-    .card-bl2,
-    .card-br2 {
-      grid-column: span 1;
-    }
-
-    .tool-card--english.card-top-left,
-    .tool-card--english.card-top-right {
-      min-height: auto;
-      padding: 28px 24px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .tool-card--english {
-      transition: none;
+    .tools-grid .pattern-card {
+      --pc-text-size: 3.6cqi;
     }
   }
 </style>

@@ -1,0 +1,63 @@
+---
+import type { LaunchPhase } from "../../config/pricing";
+
+interface Props {
+  phase: LaunchPhase;
+}
+
+const { phase } = Astro.props;
+
+const faqItems = [
+  {
+    q: "What is KnitTools?",
+    a: "KnitTools is an Android project app for knitting and crochet. It keeps your counter, patterns, yarn, notes, progress photos, and project tools together in one place.",
+  },
+  {
+    q: "What does KnitTools include?",
+    a: "KnitTools includes a saved row and round counter, pattern viewer, yarn tools, project notes, progress photos, calculators, reference charts, and project stats.",
+  },
+  {
+    q: "Does KnitTools support crochet?",
+    a: "Yes. Choose crochet when you create a project, then count rounds, rows, repeats, or use your own counter label. Your pattern, yarn, notes, photos, and progress stay with the project.",
+  },
+  {
+    q: "Is KnitTools available yet?",
+    a:
+      phase === "prelaunch"
+        ? "The release date has not been announced yet."
+        : "KnitTools is available on Google Play.",
+    availability: true,
+  },
+  {
+    q: "Does KnitTools have ads or accounts?",
+    a: "No ads. No account required. Your project data stays on your device. Basic crash reports may be used to help find and fix bugs.",
+  },
+];
+---
+
+<section class="block block-teal questions" aria-labelledby="questions-title">
+  <div class="wrap questions-grid">
+    <h2 id="questions-title">Frequently asked questions</h2>
+    <div class="faq">
+      {
+        faqItems.map((faq) => (
+          <details>
+            <summary>{faq.q}</summary>
+            <p data-release-availability={faq.availability || undefined}>
+              {faq.a}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+  <div class="faq-ball" aria-hidden="true">
+    <img
+      src="/media/home/ball-russet.webp"
+      width="520"
+      height="467"
+      alt=""
+      loading="lazy"
+    />
+  </div>
+</section>

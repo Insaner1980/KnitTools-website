@@ -1,0 +1,83 @@
+---
+// Latauskehotus työkalusivuille (laskimen jälkeen) ja artikkelien loppuun kaikilla
+// kielillä.
+import type { Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+import GooglePlayBadge from "./GooglePlayBadge.astro";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<aside class="app-cta" aria-label={t("appCtaTitle")}>
+  <div class="app-cta-card">
+    <img
+      class="app-cta-logo"
+      src="/logo.webp"
+      width="440"
+      height="440"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="app-cta-copy">
+      <p class="app-cta-title">{t("appCtaTitle")}</p>
+      <p class="app-cta-text">{t("appCtaText")}</p>
+    </div>
+    <GooglePlayBadge lang={lang} />
+  </div>
+</aside>
+
+<style>
+  .app-cta {
+    padding-inline: var(--gutter);
+    margin-block: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* Paperinen kortti lukupalstan levyisenä: kuvake, teksti ja merkki rivissä */
+  .app-cta-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 1.6rem);
+    max-width: 47.5rem;
+    margin-inline: auto;
+    padding: clamp(1.2rem, 3vw, 1.8rem);
+    border-radius: var(--radius-lg);
+    background: var(--grain), var(--paper-deep);
+    color: var(--ink);
+  }
+
+  /* KnitTools-leimalogo: isompi kuin pelkkä KT-kuvake, jotta ympärysteksti erottuu */
+  .app-cta-logo {
+    width: clamp(4.6rem, 9vw, 6rem);
+    height: auto;
+  }
+
+  .app-cta-title {
+    margin: 0;
+    font: 400 clamp(1.35rem, 2.2vw, 1.7rem) / 1.1 var(--font-display);
+  }
+
+  .app-cta-text {
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 640px) {
+    .app-cta-card {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .app-cta-card :global(.play-badge) {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+</style>

@@ -1,22 +1,26 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
+import "../styles/listing.css";
 
 const recoveryLinks = [
   {
     label: "Home",
     href: "/",
+    variant: "variant-rust",
     title: "KnitTools home",
     text: "Return to the app landing page.",
   },
   {
     label: "Tools",
     href: "/tools/",
+    variant: "variant-ochre",
     title: "Free knitting tools",
     text: "Open calculators, size charts, abbreviations, and yarn references.",
   },
   {
     label: "Articles",
     href: "/articles/",
+    variant: "variant-teal",
     title: "Knitting articles",
     text: "Browse guides for gauge, yarn, needles, techniques, and app tools.",
   },
@@ -29,9 +33,17 @@ const recoveryLinks = [
   canonicalPath="/404"
   bodyClass="not-found-page"
 >
-  <section class="not-found-hero" aria-labelledby="not-found-heading">
+  <section class="not-found" aria-labelledby="not-found-heading">
     <div class="not-found-copy">
-      <p class="eyebrow">404</p>
+      <!-- Iso 404, jonka nollana on etusivun lankakerä -->
+      <p class="big-404" role="img" aria-label="404">
+        <span aria-hidden="true">4</span><img
+          src="/media/home/ball-russet.webp"
+          width="520"
+          height="467"
+          alt=""
+        /><span aria-hidden="true">4</span>
+      </p>
       <h1 id="not-found-heading">This page is off the needles.</h1>
       <p class="lede">
         The page you were looking for is not available at this address. You can
@@ -41,20 +53,16 @@ const recoveryLinks = [
       <a href="/" class="primary-link">Back to KnitTools</a>
     </div>
 
-    <nav class="recovery-panel" aria-label="Helpful links">
+    <nav class="recovery" aria-label="Helpful links">
       <p class="panel-label">Try one of these instead</p>
       <div class="recovery-links">
         {
           recoveryLinks.map((link) => (
-            <a href={link.href} class="recovery-link">
-              <span class="link-content">
-                <span class="link-label">{link.label}</span>
-                <span class="link-title">{link.title}</span>
-                <span class="link-text">{link.text}</span>
-              </span>
-              <span class="link-arrow" aria-hidden="true">
-                →
-              </span>
+            <a href={link.href} class:list={["stitched-card", link.variant]}>
+              <span class="tag">{link.label}</span>
+              <span class="card-title">{link.title}</span>
+              <span class="card-desc">{link.text}</span>
+              <span class="card-arrow" aria-hidden="true" />
             </a>
           ))
         }
@@ -64,199 +72,149 @@ const recoveryLinks = [
 </PageLayout>
 
 <style>
-  :global(body.not-found-page) {
-    background-color: var(--paper);
-  }
-
-  .not-found-hero {
-    position: relative;
-    min-height: calc(100vh - 80px);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(360px, 560px);
-    align-items: center;
-    gap: clamp(48px, 7vw, 120px);
-    padding: 116px 48px 96px;
+  .not-found {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4rem) var(--gutter) clamp(4rem, 8vw, 6rem);
     color: var(--ink);
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .not-found-copy,
-  .recovery-panel {
-    position: relative;
-    z-index: 1;
+    /* Sisään vierivä lankakerä ei saa venyttää sivua sivusuunnassa */
+    overflow-x: clip;
   }
 
   .not-found-copy {
-    max-width: 820px;
+    max-width: 44rem;
   }
 
-  .eyebrow {
-    margin-bottom: 18px;
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--terracotta);
+  /* Iso numero kuten etusivun KNITTOOLS-sana; nolla on lankakerä */
+  .big-404 {
+    display: flex;
+    align-items: center;
+    gap: 0.04em;
+    margin: 0 0 1rem;
+    font: 400 clamp(7rem, 22vw, 14rem) / 0.9 var(--font-display);
+    color: var(--rust);
+  }
+
+  .big-404 img {
+    width: 0.92em;
+    height: auto;
+    margin-top: 0.06em;
+    rotate: -10deg;
+    filter: drop-shadow(0 0.08em 0.1em rgb(70 48 16 / 0.28));
+  }
+
+  /* Sisääntulo: ensimmäinen nelonen nousee, lankakerä vierii oikealta
+     nollan paikalle pyörien ja pomppaa kevyesti, ja lopuksi nousee
+     jälkimmäinen nelonen (kerä ei vieri sen yli).
+     Vähennetyn liikkeen asetuksella numero on heti paikallaan. */
+  @media (prefers-reduced-motion: no-preference) {
+    .big-404 span {
+      animation: four-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .big-404 span:last-child {
+      animation-delay: 1.25s;
+    }
+
+    .big-404 img {
+      animation: ball-roll-in 1.25s cubic-bezier(0.22, 0.9, 0.3, 1) 0.35s both;
+    }
+
+    @keyframes four-rise {
+      from {
+        opacity: 0;
+        translate: 0 0.35em;
+      }
+    }
+
+    @keyframes ball-roll-in {
+      0% {
+        translate: 5em 0;
+        rotate: 700deg;
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      78% {
+        translate: -0.06em 0;
+        rotate: -18deg;
+      }
+      90% {
+        translate: 0 -0.05em;
+        rotate: -8deg;
+      }
+      100% {
+        translate: 0 0;
+        rotate: -10deg;
+      }
+    }
   }
 
   h1 {
-    max-width: 760px;
-    font-family: var(--serif);
-    font-size: clamp(3.25rem, 8vw, 7.5rem);
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
     font-weight: 400;
-    line-height: 0.9;
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: normal;
+    text-wrap: balance;
     color: var(--ink);
-    text-transform: none;
   }
 
   .lede {
-    max-width: 560px;
-    margin-top: 26px;
-    font-family: var(--body-ed);
-    font-size: clamp(17px, 1.5vw, 20px);
+    max-width: 36rem;
+    margin: 0;
+    font-size: clamp(1.1rem, 1.35vw, 1.25rem);
     line-height: 1.55;
-    color: var(--ink-soft);
+    color: var(--muted);
   }
 
+  /* Sama painike kuin etusivulla */
   .primary-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 48px;
-    margin-top: 34px;
-    border: 1.5px solid var(--ink);
-    padding: 12px 22px;
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease;
+    display: inline-block;
+    margin-top: 1.8rem;
+    padding: 0.9rem 1.7rem;
+    border-radius: 0.5rem;
+    background: var(--rust);
+    color: var(--on-dark);
+    font: 700 1.2rem/1.35 var(--font-label);
+    transition: background-color 0.2s ease;
   }
 
-  .primary-link:hover,
+  .primary-link:hover {
+    background: var(--accent-hover);
+  }
+
   .primary-link:focus-visible {
-    background-color: var(--ink);
-    color: var(--paper);
+    outline: 3px solid var(--rust);
+    outline-offset: 3px;
   }
 
-  .recovery-panel {
-    align-self: stretch;
-    display: grid;
-    align-content: center;
-    gap: 26px;
-    border: 2px solid var(--ink);
-    padding: clamp(30px, 4vw, 48px);
-    background-color: transparent;
+  .recovery {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
   }
 
   .panel-label {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    margin: 0 0 1.2rem;
+    font: 400 clamp(1.5rem, 2.4vw, 2rem) / 1.1 var(--font-display);
     color: var(--ink);
   }
 
   .recovery-links {
     display: grid;
-    border-top: 1.5px solid var(--ink);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.2rem, 2vw, 1.8rem);
   }
 
-  .recovery-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    min-height: 104px;
-    padding: 20px 0;
-    border-bottom: 1.5px solid var(--ink);
-    color: var(--ink);
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease;
+  .recovery-links .card-arrow {
+    align-self: flex-end;
+    margin-top: auto;
   }
 
-  .link-content {
-    display: grid;
-    gap: 8px;
-  }
-
-  .recovery-link:hover,
-  .recovery-link:focus-visible {
-    background-color: var(--ink);
-    color: var(--paper);
-    padding-inline: 16px;
-  }
-
-  .link-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-  }
-
-  .recovery-link:hover .link-label,
-  .recovery-link:focus-visible .link-label {
-    color: inherit;
-  }
-
-  .link-title {
-    font-family: var(--serif);
-    font-size: clamp(1.8rem, 3vw, 2.6rem);
-    line-height: 0.95;
-    color: inherit;
-  }
-
-  .link-arrow {
-    flex: 0 0 auto;
-    font-family: var(--serif);
-    font-size: clamp(2rem, 4vw, 3.6rem);
-    line-height: 1;
-  }
-
-  .link-text {
-    max-width: 300px;
-    font-family: var(--body-ed);
-    font-size: 15px;
-    line-height: 1.45;
-    color: inherit;
-  }
-
-  @media (max-width: 980px) {
-    .not-found-hero {
-      grid-template-columns: 1fr;
-      gap: 48px;
-      padding: 72px 24px 80px;
-    }
-
-    .recovery-panel {
-      max-width: 680px;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .not-found-hero {
-      min-height: auto;
-      padding: 56px 20px 72px;
-    }
-
-    h1 {
-      font-size: clamp(2.8rem, 16vw, 5rem);
-    }
-
-    .recovery-link {
-      min-height: 108px;
-    }
-
-    .link-arrow {
-      display: none;
+  @media (max-width: 900px) {
+    .recovery-links {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
