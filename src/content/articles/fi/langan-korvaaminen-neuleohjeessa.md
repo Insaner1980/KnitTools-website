@@ -93,8 +93,8 @@ Ennen ostamista:
 Näytelangan ostamisen jälkeen:
 
 6. Neulo mallitilkku ohjeen mallineuleessa, työn tapaan tasona tai suljettuna. Aloita suositelluilla puikoilla.
-7. Jos ohje antaa tiheyden viimeistelemättömälle neuleelle, mittaa tilkku ennen pesua. Pese ja viimeistele tilkku langalle sallitulla, valmiille työlle tarkoitetulla tavalla. Anna tilkun kuivua kokonaan ennen neulepinnan arviointia.
-8. Mittaa silmukka- ja kerrostiheys siinä tilassa, jonka ohje määrittää, ja arvioi neulepinta. Jos tiheys poikkeaa ohjeesta, kokeile toista puikkokokoa ja neulo uusi mallitilkku. Tarkista tiheys ja neulepinta uudelleen. Valitse toinen lanka, jos jompikumpi on edelleen sopimaton.
+7. Jos ohje antaa tiheyden pesemättömälle neuleelle, mittaa ja kirjaa silmukka- ja kerrostiheys ennen pesua. Pese ja viimeistele tilkku langalle sallitulla, valmiille työlle tarkoitetulla tavalla. Anna tilkun kuivua kokonaan ennen neulepinnan arviointia.
+8. Jos ohje antaa tiheyden pesemättömälle neuleelle, käytä ennen pesua kirjattua tiheyttä. Muussa tapauksessa mittaa pesty ja kuivunut tilkku. Vertaa tiheyttä ohjeeseen ja arvioi viimeistelty neulepinta. Jos tiheys poikkeaa ohjeesta, kokeile toista puikkokokoa ja neulo uusi mallitilkku. Tarkista tiheys ja neulepinta uudelleen. Valitse toinen lanka, jos jompikumpi on edelleen sopimaton.
 
 ## FAQ
 

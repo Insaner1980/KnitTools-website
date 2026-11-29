@@ -94,8 +94,8 @@ Före köp:
 Efter köp av provgarn:
 
 6. Sticka provlapp i angivet maskmönster, fram och tillbaka eller runt som projektet. Börja med rekommenderade stickor.
-7. Om mönstret anger stickfasthet före tvätt, mät provlappen först. Tvätta och blocka den enligt garnets råd och den avsedda skötseln. Låt den torka helt innan du bedömer materialet.
-8. Mät mask- och varvfastheten i det skick som mönstret anger och bedöm materialet. Om stickfastheten avviker, prova en annan stickstorlek och sticka en ny provlapp. Kontrollera både stickfastheten och materialet igen. Välj ett annat garn om något fortfarande inte fungerar.
+7. Om mönstret anger stickfasthet före tvätt, mät provlappen och anteckna värdena innan du tvättar den. Tvätta och blocka den enligt garnets råd och den avsedda skötseln. Låt den torka helt innan du bedömer materialet.
+8. Använd värdena du antecknade före tvätt om mönstret anger stickfasthet före tvätt. Mät annars den tvättade och torra provlappen. Jämför stickfastheten med mönstret och bedöm det färdiga materialet. Om stickfastheten avviker, prova en annan stickstorlek och sticka en ny provlapp. Kontrollera både stickfastheten och materialet igen. Välj ett annat garn om något fortfarande inte fungerar.
 
 ## FAQ
 

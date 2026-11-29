@@ -94,8 +94,8 @@ Voor het kopen:
 Na aankoop van garen voor een proeflapje:
 
 6. Brei het opgegeven steekpatroon, heen en weer of in het rond zoals het project. Begin met de aanbevolen naalden.
-7. Als het patroon een ongewassen stekenverhouding opgeeft, meet het proeflapje dan vóór het wassen. Was en block het volgens het wasvoorschrift en het geplande onderhoud. Laat het volledig drogen voordat je het breiwerk beoordeelt.
-8. Meet de steken- en toerenverhouding in de toestand die het patroon aangeeft en beoordeel het breiwerk. Wijkt de verhouding af, probeer dan een andere naalddikte en brei een nieuw proeflapje. Controleer de verhouding en het breiwerk opnieuw. Kies ander garen als een van beide nog niet voldoet.
+7. Als het patroon een ongewassen stekenverhouding opgeeft, meet het proeflapje dan vóór het wassen en noteer de waarden. Was en block het volgens het wasvoorschrift en het geplande onderhoud. Laat het volledig drogen voordat je het breiwerk beoordeelt.
+8. Gebruik de waarden van vóór het wassen als het patroon die vraagt. Meet anders het gewassen, droge proeflapje. Vergelijk de steken- en toerenverhouding met het patroon en beoordeel het afgewerkte breiwerk. Wijkt de verhouding af, probeer dan een andere naalddikte en brei een nieuw proeflapje. Controleer de verhouding en het breiwerk opnieuw. Kies ander garen als een van beide nog niet voldoet.
 
 ## FAQ
 

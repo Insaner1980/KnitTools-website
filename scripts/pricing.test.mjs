@@ -74,8 +74,14 @@ test("built landing page renders the configured phase and matching structured pr
   const schema = nodes.find(
     (node) => attribute(node, "data-pricing-schema") !== undefined,
   );
-  const phase = attribute(schema, "data-pricing-schema");
-  assert.ok(["prelaunch", "launch", "regular"].includes(phase));
+  const renderedAtMs = Number(attribute(schema, "data-pricing-rendered-at"));
+  assert.ok(Number.isSafeInteger(renderedAtMs) && renderedAtMs > 0);
+  const phase = pricing.getLaunchPhase(
+    renderedAtMs,
+    pricing.PRICING.launchStartMs,
+    pricing.PRICING.launchEndMs,
+  );
+  assert.equal(attribute(schema, "data-pricing-schema"), phase);
   const pricePhase = pricing.getPricePhase(phase);
   const currentPrice = nodes.find(
     (node) => attribute(node, "data-current-price") !== undefined,

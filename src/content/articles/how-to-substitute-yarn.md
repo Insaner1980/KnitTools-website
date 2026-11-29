@@ -90,8 +90,8 @@ Before buying:
 After buying a sample:
 
 6. Swatch in the specified stitch pattern, flat or in the round as appropriate; start with the suggested needles.
-7. If the pattern gives unwashed gauge, measure before washing. Wash and finish the swatch as permitted for that yarn and intended for the project. Let it dry fully before checking the finished fabric.
-8. Compare stitch and row gauge in the condition the pattern specifies, and assess the fabric. If the gauge differs, try another needle size and knit a new swatch. Recheck both gauge and fabric, and choose another yarn if either is still unsuitable.
+7. If the pattern gives unwashed gauge, record stitch and row gauge before washing. Wash and finish the swatch as permitted for that yarn and intended for the project. Let it dry fully before checking the finished fabric.
+8. Use the recorded pre-wash gauge if the pattern specifies it. Otherwise, measure the washed, dry swatch. Compare the gauge with the pattern and assess the finished fabric. If the gauge differs, try another needle size and knit a new swatch. Recheck both gauge and fabric, and choose another yarn if either is still unsuitable.
 
 ## FAQ
 
