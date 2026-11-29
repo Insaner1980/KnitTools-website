@@ -104,6 +104,19 @@ test("article category pages use the shared back link", () => {
   }
 });
 
+test("article category headings inherit the category palette", () => {
+  const listing = read("src/styles/listing.css");
+
+  assert.match(
+    listing,
+    /\.cat-header-section\s*\{[^}]*color: var\(--tool-block-ink\)/,
+  );
+  assert.doesNotMatch(
+    extractRule(listing, ".cat-header-section h1"),
+    /\bcolor:\s*var\(--ink\)/,
+  );
+});
+
 test("homepage hero uses one descriptive visible h1", () => {
   const hero = read("src/components/home/HomeHero.astro");
   const wordmark = read("src/components/home/HomeWordmark.astro");
@@ -117,6 +130,14 @@ test("homepage hero uses one descriptive visible h1", () => {
   // Sanamerkki on kuva, jonka nimi on KnitTools; kirjaimet eivät ole otsikkoa.
   assert.match(wordmark, /role="img" aria-label="KnitTools"/);
   assert.doesNotMatch(wordmark, /<h1\b/);
+});
+
+test("the autoplay demo caption stays outside live regions", () => {
+  const hero = read("src/components/home/HomeHero.astro");
+  const caption = hero.match(/<div class="caption"[^>]*>/)?.[0];
+
+  assert.ok(caption);
+  assert.doesNotMatch(caption, /\baria-live=|\brole="(?:alert|log|status)"/);
 });
 
 test("homepage features copy and FAQ stay specific", () => {
