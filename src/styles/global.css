@@ -140,6 +140,8 @@
   --ochre: #d6ae42;
   --olive: #4b5122;
   --teal: #4a7172;
+  /* Tumma petrooli: etusivun puhelinikkuna, erottuu turkoosista nauhasta */
+  --petrol: #3a5c5e;
   --rose: #a9706b;
   --peach: #f3c58f;
   --night: #2a2a1b;
@@ -154,6 +156,10 @@
   --inset: clamp(0.5rem, 1.6vw, 1.4rem);
   --radius-lg: clamp(1.4rem, 3vw, 2.6rem);
   --content-max: 88rem;
+  /* Leikekuvien varjo: kuva nousee hieman irti sivusta (etusivun kuvat,
+     paperireunuksiset valmiit työt ja About-kuva) */
+  --cutout-shadow: drop-shadow(0 0.9rem 1.1rem rgb(70 48 16 / 0.26))
+    drop-shadow(0 0.15rem 0.25rem rgb(70 48 16 / 0.22));
   /* Suora nuoli vasemmalle maskina (pillerilinkit ja artikkelikortit) */
   --arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7.5 3 2.5 8l5 5M3 8h10.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   /* Katkoviiva (työkalukortit ja kupongit) ja sakset (etusivun kupongit ja hintakuponki) */

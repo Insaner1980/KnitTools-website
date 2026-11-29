@@ -103,9 +103,9 @@ const aboutJsonLd = {
       </div>
       <figure class="about-portrait">
         <img
-          src="/images/about/emma.webp"
-          width="685"
-          height="900"
+          src="/images/about/emma-cut.webp"
+          width="755"
+          height="929"
           alt="Emma Hotakainen"
           decoding="async"
         />
@@ -179,10 +179,12 @@ const aboutJsonLd = {
     margin: 0 0 calc(var(--header-pad-bottom) * -1);
   }
 
+  /* Paperista leikattu kuva nousee hieman irti värialueesta */
   .about-portrait img {
     display: block;
     width: 100%;
     height: auto;
+    filter: var(--cutout-shadow);
   }
 
   h1 {
