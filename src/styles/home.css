@@ -638,9 +638,8 @@ body.home {
 .stripe::after {
   background: var(--motif-hatch);
   mask:
-    var(--motif-capsule)
-      right calc(var(--band-h) * -0.6) / calc(var(--band-h) * 2.2)
-      calc(var(--band-h) * 3.1) repeat,
+    var(--motif-capsule) right calc(var(--band-h) * -0.6) /
+      calc(var(--band-h) * 2.2) calc(var(--band-h) * 3.1) repeat,
     var(--motif-lines);
   mask-composite: intersect;
   opacity: 0;

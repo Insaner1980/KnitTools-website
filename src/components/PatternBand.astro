@@ -24,13 +24,30 @@ const pick = <V,>(list: V[]): V => list[Math.floor(rand() * list.length)];
 
 // Painotettu paletti: turkoosi ja kerma kantavat, ruoste ja petrooli rytmittävät
 const BASE = [
-  "teal", "teal", "teal",
-  "card", "card", "card",
-  "petrol", "petrol",
-  "rust", "rust",
-  "rose", "peach", "ochre",
+  "teal",
+  "teal",
+  "teal",
+  "card",
+  "card",
+  "card",
+  "petrol",
+  "petrol",
+  "rust",
+  "rust",
+  "rose",
+  "peach",
+  "ochre",
 ];
-const MOTIF_COLORS = ["card", "petrol", "rust", "rust-deep", "teal", "ochre", "peach", "rose"];
+const MOTIF_COLORS = [
+  "card",
+  "petrol",
+  "rust",
+  "rust-deep",
+  "teal",
+  "ochre",
+  "peach",
+  "rose",
+];
 const MOTIFS = ["quarter", "half", "leaf", "arch", "circle"] as const;
 type Motif = (typeof MOTIFS)[number];
 
@@ -64,7 +81,8 @@ for (let r = 0; r < ROWS; r++) {
   grid[r] = [];
   for (let c = 0; c < COLS; c++) {
     let base = pick(BASE);
-    while (base === grid[r][c - 1] || base === grid[r - 1]?.[c]) base = pick(BASE);
+    while (base === grid[r][c - 1] || base === grid[r - 1]?.[c])
+      base = pick(BASE);
     grid[r][c] = base;
     let motifColor = pick(MOTIF_COLORS);
     while (motifColor === base) motifColor = pick(MOTIF_COLORS);
@@ -155,12 +173,28 @@ const capsulePath = (x: number, y: number) =>
     width: 100%;
     height: 100%;
   }
-  .c-teal { fill: var(--teal); }
-  .c-petrol { fill: var(--petrol); }
-  .c-card { fill: var(--card); }
-  .c-rust { fill: var(--rust); }
-  .c-rust-deep { fill: var(--rust-deep); }
-  .c-rose { fill: var(--rose); }
-  .c-peach { fill: var(--peach); }
-  .c-ochre { fill: var(--ochre); }
+  .c-teal {
+    fill: var(--teal);
+  }
+  .c-petrol {
+    fill: var(--petrol);
+  }
+  .c-card {
+    fill: var(--card);
+  }
+  .c-rust {
+    fill: var(--rust);
+  }
+  .c-rust-deep {
+    fill: var(--rust-deep);
+  }
+  .c-rose {
+    fill: var(--rose);
+  }
+  .c-peach {
+    fill: var(--peach);
+  }
+  .c-ochre {
+    fill: var(--ochre);
+  }
 </style>
