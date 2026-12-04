@@ -1,5 +1,6 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
+import PatternBand from "../components/PatternBand.astro";
 import "../styles/listing.css";
 
 const recoveryLinks = [
@@ -33,6 +34,7 @@ const recoveryLinks = [
   canonicalPath="/404"
   bodyClass="not-found-page"
 >
+  <PatternBand />
   <section class="not-found" aria-labelledby="not-found-heading">
     <div class="not-found-copy">
       <!-- Iso 404, jonka nollana on etusivun lankakerä -->

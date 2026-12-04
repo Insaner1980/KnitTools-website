@@ -1,0 +1,166 @@
+---
+// 70-luvun monivärinen laattanauha (neljännesympyrät, puolikaaret, lehdet
+// ja viivoitetut kapselit päällekkäin) sivuston omilla väreillä. Käytössä
+// 404-sivun yläreunassa. Kuvio arvotaan buildissa kiinteällä siemenellä,
+// joten se pysyy samana.
+
+const T = 100; // laatan koko viewBox-yksiköissä
+const COLS = 26;
+const ROWS = 2;
+const W = COLS * T;
+const H = ROWS * T;
+
+function mulberry32(seed: number) {
+  return () => {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rand = mulberry32(1974);
+const pick = <V,>(list: V[]): V => list[Math.floor(rand() * list.length)];
+
+// Painotettu paletti: turkoosi ja kerma kantavat, ruoste ja petrooli rytmittävät
+const BASE = [
+  "teal", "teal", "teal",
+  "card", "card", "card",
+  "petrol", "petrol",
+  "rust", "rust",
+  "rose", "peach", "ochre",
+];
+const MOTIF_COLORS = ["card", "petrol", "rust", "rust-deep", "teal", "ochre", "peach", "rose"];
+const MOTIFS = ["quarter", "half", "leaf", "arch", "circle"] as const;
+type Motif = (typeof MOTIFS)[number];
+
+function motifPath(m: Motif): string {
+  switch (m) {
+    case "quarter": // neljännesympyrä vasemmasta alakulmasta
+      return `M0 ${T} L0 0 A${T} ${T} 0 0 1 ${T} ${T} Z`;
+    case "half": // puolikaari alareunalta
+      return `M0 ${T} A${T / 2} ${T / 2} 0 0 1 ${T} ${T} Z`;
+    case "leaf": // lehti kulmasta kulmaan
+      return `M0 ${T} A${T} ${T} 0 0 1 ${T} 0 A${T} ${T} 0 0 1 0 ${T} Z`;
+    case "arch": // U-muoto: pyöreä pohja, suora yläreuna
+      return `M0 0 L${T} 0 L${T} ${T / 2} A${T / 2} ${T / 2} 0 0 1 0 ${T / 2} Z`;
+    case "circle":
+      return `M${T / 2} ${T * 0.08} A${T * 0.42} ${T * 0.42} 0 1 1 ${T / 2 - 0.01} ${T * 0.08} Z`;
+  }
+}
+
+interface Tile {
+  x: number;
+  y: number;
+  base: string;
+  motif: Motif;
+  motifColor: string;
+  rotate: number;
+}
+
+const grid: string[][] = [];
+const tiles: Tile[] = [];
+for (let r = 0; r < ROWS; r++) {
+  grid[r] = [];
+  for (let c = 0; c < COLS; c++) {
+    let base = pick(BASE);
+    while (base === grid[r][c - 1] || base === grid[r - 1]?.[c]) base = pick(BASE);
+    grid[r][c] = base;
+    let motifColor = pick(MOTIF_COLORS);
+    while (motifColor === base) motifColor = pick(MOTIF_COLORS);
+    tiles.push({
+      x: c * T,
+      y: r * T,
+      base,
+      motif: pick([...MOTIFS]),
+      motifColor,
+      rotate: Math.floor(rand() * 4) * 90,
+    });
+  }
+}
+
+// Päällekkäinen kerros: viivoitetut pystykapselit puolen laatan siirrolla.
+// Alla oleva laatta näkyy viivojen välistä, joten sävyt eivät samene.
+const HATCHES = ["rust", "rust-deep", "petrol", "card"];
+interface Capsule {
+  x: number;
+  y: number;
+  hatch: string;
+}
+const capsules: Capsule[] = [];
+for (let c = 0; c < COLS; c++) {
+  if (rand() < 0.55) {
+    capsules.push({
+      x: c * T,
+      y: rand() < 0.5 ? -T / 2 : T / 2,
+      hatch: pick(HATCHES),
+    });
+    c++; // ei kahta kapselia vierekkäin
+  }
+}
+const capsulePath = (x: number, y: number) =>
+  `M${x} ${y + T / 2} A${T / 2} ${T / 2} 0 0 1 ${x + T} ${y + T / 2} L${x + T} ${y + T * 1.5} A${T / 2} ${T / 2} 0 0 1 ${x} ${y + T * 1.5} Z`;
+---
+
+<div class="pattern-band" aria-hidden="true">
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    preserveAspectRatio="xMidYMid slice"
+    focusable="false"
+  >
+    <defs>
+      {
+        HATCHES.map((color) => (
+          <pattern
+            id={`pb-hatch-${color}`}
+            width="7"
+            height="10"
+            patternUnits="userSpaceOnUse"
+          >
+            <rect width="3.2" height="10" class={`c-${color}`} />
+          </pattern>
+        ))
+      }
+    </defs>
+    {
+      tiles.map((t) => (
+        <g transform={`translate(${t.x} ${t.y})`}>
+          <rect width={T + 1} height={T + 1} class={`c-${t.base}`} />
+          <path
+            d={motifPath(t.motif)}
+            class={`c-${t.motifColor}`}
+            transform={`rotate(${t.rotate} ${T / 2} ${T / 2})`}
+          />
+        </g>
+      ))
+    }
+    {
+      capsules.map((k) => (
+        <path d={capsulePath(k.x, k.y)} fill={`url(#pb-hatch-${k.hatch})`} />
+      ))
+    }
+  </svg>
+</div>
+
+<style>
+  .pattern-band {
+    margin: 0.4rem var(--inset) 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    height: clamp(9rem, 16vw, 15rem);
+    background: var(--paper-deep);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .c-teal { fill: var(--teal); }
+  .c-petrol { fill: var(--petrol); }
+  .c-card { fill: var(--card); }
+  .c-rust { fill: var(--rust); }
+  .c-rust-deep { fill: var(--rust-deep); }
+  .c-rose { fill: var(--rose); }
+  .c-peach { fill: var(--peach); }
+  .c-ochre { fill: var(--ochre); }
+</style>

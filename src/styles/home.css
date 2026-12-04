@@ -608,36 +608,82 @@ body.home {
   /* Säiliö on sarake + vuoto, joten 82 % sarakkeesta = 82 % säiliöstä + 18 % vuodosta */
   width: calc(82% + 0.18 * var(--bleed));
   border-radius: 0 calc(var(--band-h) / 2) calc(var(--band-h) / 2) 0;
-  /* Koko nauha on oikeaa sileää neuletta pehmeänä valona ja varjona.
-     Pinta toistuu saumatta; sen korkeus vastaa 3460 kuvariviä, ja
-     620 kuvariviä on yhden nauhan korkuinen. */
-  background:
-    var(--grain),
-    url("/media/knits/textures/stockinette.webp") left top / auto
-      calc(var(--band-h) * 5.58) repeat,
-    var(--band);
-  background-blend-mode: normal, soft-light, normal;
+  /* Nauhan oma kuvio on samaa väriä tummempana (::before). Avatun nauhan
+     päälle tulee lisäksi viivoitettuja kapseleita (::after), jolloin kuviot
+     menevät päällekkäin. Muodot ovat maskeja, sävyt lasketaan --bandista. */
+  --motif-tone: color-mix(in oklab, var(--band), var(--night) 16%);
+  --motif-hatch: color-mix(in oklab, var(--band), var(--on-dark) 45%);
+  --motif-size: calc(var(--band-h) / 2);
+  position: relative;
+  isolation: isolate;
+  background: var(--grain), var(--band);
   color: var(--band-ink);
   transition:
     width 0.45s var(--ease-out),
     border-radius 0.45s var(--ease-out);
 }
+.stripe::before,
+.stripe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.stripe::before {
+  background: var(--motif-tone);
+  mask: var(--motif) var(--motif-pos, left top) / var(--motif-size) repeat;
+}
+.stripe::after {
+  background: var(--motif-hatch);
+  mask:
+    var(--motif-capsule)
+      right calc(var(--band-h) * -0.6) / calc(var(--band-h) * 2.2)
+      calc(var(--band-h) * 3.1) repeat,
+    var(--motif-lines);
+  mask-composite: intersect;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out);
+}
+.stripe.is-open::after {
+  opacity: 1;
+}
+/* Counter: ympyrät kuin laskurin napit */
 .stripe:nth-child(1) {
   --band: var(--rust);
+  --motif: var(--motif-dots);
 }
+/* Pattern viewer: shakkiruudukko kuin kirjoneuleen ruutupiirros */
 .stripe:nth-child(2) {
   --band: var(--ochre);
   --band-ink: var(--ink);
+  --motif-hatch: color-mix(in oklab, var(--band), var(--night) 32%);
+  --motif: var(--motif-checker);
 }
+/* Yarn: sisäkkäiset kaaret kuin kerälle kiertyvä lanka */
 .stripe:nth-child(3) {
   --band: #efe2c2;
   --band-ink: var(--ink);
+  --motif-tone: color-mix(in oklab, var(--band), var(--night) 12%);
+  --motif-hatch: color-mix(in oklab, var(--band), var(--rust) 40%);
+  --motif-size: calc(var(--band-h) * 0.8);
+  --motif-pos: left bottom;
+  --motif: var(--motif-arches);
 }
+/* Calculators: neljännesympyräparit kuin harpin kaaret */
 .stripe:nth-child(4) {
   --band: var(--teal);
+  --motif-tone: color-mix(in oklab, var(--band), var(--night) 22%);
+  --motif-size: var(--band-h);
+  --motif: var(--motif-quarters);
 }
+/* Stats: eri korkuiset pylväät kuin kaavio */
 .stripe:nth-child(5) {
   --band: var(--rose);
+  --motif-size: calc(var(--band-h) * 1.2) var(--band-h);
+  --motif-pos: left bottom;
+  --motif: var(--motif-bars);
 }
 /* Avattu nauha jatkuu hieman kehyksen alle, jottei väliin jää rakoa */
 .stripe.is-open {
