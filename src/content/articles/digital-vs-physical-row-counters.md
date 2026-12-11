@@ -1,6 +1,6 @@
 ---
 title: "Digital vs physical row counters: which is better?"
-browserTitle: "Digital vs Physical Row Counters Compared"
+browserTitle: "Which Knitting Row Counter Should You Use?"
 description: "Compare mechanical row counters, electronic counters and apps: manual input, corrections, project records and practical selection criteria."
 category: "app-tools"
 categoryOrder: 4
