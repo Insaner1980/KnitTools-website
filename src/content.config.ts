@@ -22,7 +22,22 @@ const articles = defineCollection({
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     lang: z
-      .enum(["en", "fi", "de", "sv", "no", "fr", "nl", "da"])
+      .enum([
+        "en",
+        "fi",
+        "de",
+        "sv",
+        "no",
+        "fr",
+        "nl",
+        "da",
+        "ja",
+        "ko",
+        "es",
+        "it",
+        "pt-BR",
+        "pt",
+      ])
       .default("en"),
     translationKey: z.string().optional(),
   }),

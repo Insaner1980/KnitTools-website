@@ -2,7 +2,7 @@
 title: "Hold styr på pinde og omgange, når du strikker"
 description: "Syv måder at holde styr på pinde og omgange. Følg færdige pinde, mønsterrapporter og indtagninger, og find tilbage, når du mister tællingen."
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 category: app-tools
 categoryOrder: 2
 tags:
@@ -74,7 +74,7 @@ Antag, at du skal tage ind på pind 15, 25, 35 og 45: først på 15 og derefter 
 
 En historik over arbejdsperioder kan supplere tælleren, men viser appbrug og registreret fremgang. Den beviser ikke, at hver pind er strikket, eller at hvert tryk er korrekt.
 
-KnitTools udvikles til Android med manuel tælling ved tryk, fortrydelse af understøttede nylige ændringer i hovedtælleren, ekstra projekttællere og registrering af arbejdsperioder. Fortryd ændrer tallet, ikke strikketøjet. Det betyder ikke, at uafhængige tællere følges ad, eller at påmindelser er inkluderet.
+I KnitTools til Android tæller du pinde eller omgange ved at trykke på tælleren. I gratisversionen kan du fortryde det seneste tryk, se tællerens historik og tage tid på en session. Med Pro kan du tilføje flere tællere og få påmindelser i appen ved bestemte pinde.
 
 ## 7. Kombinerede metoder
 

@@ -16,10 +16,10 @@ import {
   getCategoryLabel,
   type CategorySlug,
 } from "../lib/categories";
-import { routes } from "../i18n/routes";
+import { pathFor, routes } from "../i18n/routes";
 import { getArticlesIndexPath } from "../i18n/articles";
 import { useTranslations } from "../i18n/ui";
-import { getHtmlLang, type Lang } from "../i18n/config";
+import { getHtmlLang, getLocale, type Lang } from "../i18n/config";
 
 interface Props {
   title: string;
@@ -86,22 +86,7 @@ const articleSchema = {
   inLanguage: getHtmlLang(lang),
   url: canonicalUrl,
 };
-const dateLocale =
-  lang === "fi"
-    ? "fi-FI"
-    : lang === "de"
-      ? "de-DE"
-      : lang === "sv"
-        ? "sv-SE"
-        : lang === "no"
-          ? "nb-NO"
-          : lang === "fr"
-            ? "fr-FR"
-            : lang === "nl"
-              ? "nl-NL"
-              : lang === "da"
-                ? "da-DK"
-                : "en-US";
+const dateLocale = getLocale(lang).replace("_", "-");
 const formattedUpdated = updatedDate?.toLocaleDateString(dateLocale, {
   year: "numeric",
   month: "long",
@@ -152,7 +137,7 @@ const articlesPath = getArticlesIndexPath(lang);
           <div class="article-nav">
             <PillLink href={articlesPath} label={t("allArticles")} />
             <PillLink
-              href={routes.category[category][lang]}
+              href={pathFor(routes.category[category], lang)}
               label={categoryLabel}
               direction="forward"
             />

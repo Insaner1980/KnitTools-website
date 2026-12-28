@@ -9,7 +9,7 @@ import {
 import KnitPhoto from "./KnitPhoto.astro";
 import { getArticlePath, getArticleTranslationKey } from "../i18n/articles";
 import { getArticleSwatch } from "../lib/knitwork";
-import type { Lang } from "../i18n/config";
+import { getLocale, type Lang } from "../i18n/config";
 
 interface Props {
   article: CollectionEntry<"articles">;
@@ -32,22 +32,7 @@ const label = getCategoryLabel(category, lang);
 const articlePath = getArticlePath(article, lang);
 const HeadingTag = `h${headingLevel}` as const;
 const swatch = getArticleSwatch(getArticleTranslationKey(article), category);
-const dateLocale =
-  lang === "fi"
-    ? "fi-FI"
-    : lang === "de"
-      ? "de-DE"
-      : lang === "sv"
-        ? "sv-SE"
-        : lang === "no"
-          ? "nb-NO"
-          : lang === "fr"
-            ? "fr-FR"
-            : lang === "nl"
-              ? "nl-NL"
-              : lang === "da"
-                ? "da-DK"
-                : "en-US";
+const dateLocale = getLocale(lang).replace("_", "-");
 ---
 
 <a

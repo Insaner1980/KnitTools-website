@@ -154,8 +154,6 @@ const initScrollReveal = () => {
 
     initFadeReveal(element);
   });
-
-  ScrollTrigger.refresh();
 };
 
 const resetAnimatedBody = (body: HTMLElement) => {

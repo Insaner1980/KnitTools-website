@@ -13,7 +13,7 @@
 // jäävät listan alle näkyviin.
 
 const FAQ_HEADING =
-  /^(faq|(a few )?common questions|quelques questions courantes)$/i;
+  /^(faq|(a few )?common questions|quelques questions courantes|よくある質問|자주 묻는 질문|preguntas frecuentes|domande frequenti|perguntas frequentes)$/i;
 
 const isElement = (node, tagName) =>
   node?.type === "element" && (!tagName || node.tagName === tagName);
@@ -43,7 +43,7 @@ const splitQuestion = (node) => {
   const restText = rest.map(textOf).join("");
   const onNextLine = restText.trim() === "" || /^\s*\n/.test(restText);
   const isQuestion =
-    question.endsWith("?") || (question.endsWith(".") && onNextLine);
+    /[?？]$/.test(question) || (question.endsWith(".") && onNextLine);
   if (!isQuestion) return null;
 
   // Vastauksen alussa oleva rivinvaihto tai välilyönti pois

@@ -2,7 +2,7 @@
 title: "Strickzeit und Tempo verfolgen"
 description: "Erfasse Strickzeit mit Stoppuhr, Notizen oder einer Projekt-App. Berechne vergleichbares Tempo und trenne gemessene Arbeitszeit von Fertigstellungsschätzungen."
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 category: app-tools
 categoryOrder: 7
 tags:
@@ -58,7 +58,9 @@ Eine Projekt-App kann Zeitmessung und Reihenzähler zusammenführen. Prüfe, was
 
 Die KnitTools-App wird mit Arbeitssitzungen beim [Reihenzähler](/de/artikel/reihen-beim-stricken-zaehlen/) entwickelt. In der aktuellen Umsetzung startest du selbst eine Sitzung, erfasst beim Arbeiten die Zähleränderungen und stoppst anschließend, um die Zusammenfassung zu speichern oder zu verwerfen. Der Verlauf hält Datum, Dauer sowie Anfangs- und Endstand beim Projekt fest. Zählertipps starten keine Zeitmessung und erkennen kein aktives Stricken.
 
-Um eine Pause auszuschließen, beendest und speicherst du die Sitzung und startest danach eine neue. Gespeicherte Sitzungen lassen sich aus dem Verlauf löschen; der Verlauf ist aber kein allgemeiner Editor für Zeiteinträge. Halte korrigierte Zeit separat fest, wenn du Start oder Stopp vergessen hast. Insights nutzt gespeicherte Sitzungen für Gesamtzeit und Minuten pro Reihe oder Runde. Die Werte beruhen auf Einträgen, nicht auf unabhängig erkanntem Stricken. Gehe nicht davon aus, dass alle Diagramme zur kostenlosen Stufe gehören.
+Wenn du eine Pause nicht mitzählen möchtest, beende und speichere die Sitzung. Starte danach eine neue. Gespeicherte Sitzungen kannst du aus dem Verlauf löschen. Falls du vergessen hast, die Zeitmessung zu starten oder zu stoppen, notiere die korrigierte Zeit separat.
+
+In der kostenlosen Version und in Pro siehst du die erfasste Zeit pro Projekt. Insights zeigt auch die Minuten pro Reihe an, wenn du in allen ausgewählten Sitzungen Reihen gezählt hast und die Reihenzahl insgesamt gestiegen ist. Sind Runden, Wiederholungen oder ältere Sitzungen ohne gespeicherte Einheit dabei, grenze die Auswahl nach Projekt oder Zeitraum ein. Aktivitätsdiagramme und die Anzeige aufeinanderfolgender Stricktage gehören zu Pro.
 
 ## Was die Daten wirklich sagen
 

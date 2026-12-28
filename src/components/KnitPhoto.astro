@@ -42,7 +42,7 @@ const t = useTranslations(lang);
           src={image.src}
           width={image.width}
           height={image.height}
-          alt={image.title}
+          alt={image.localizedTitles?.[lang] ?? image.title}
           decoding="async"
         />
       </span>

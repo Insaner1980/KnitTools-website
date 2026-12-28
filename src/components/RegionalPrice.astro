@@ -1,5 +1,5 @@
 ---
-import { PRICING_TIERS, getPrice, type PricePhase } from "../config/pricing";
+import { getPrice, type PricePhase } from "../config/pricing";
 
 interface Props {
   phase: PricePhase;
@@ -7,16 +7,8 @@ interface Props {
 }
 
 const { phase, current = false } = Astro.props;
-const priceDataAttributes = Object.fromEntries(
-  Object.entries(PRICING_TIERS).flatMap(([tier, prices]) => [
-    [`data-${tier.toLowerCase()}-launch`, prices.launch],
-    [`data-${tier.toLowerCase()}-permanent`, prices.permanent],
-  ]),
-);
 ---
 
-<span
-  data-regional-price={phase}
-  data-current-price={current || undefined}
-  {...priceDataAttributes}>{getPrice(phase)}</span
+<span data-regional-price={phase} data-current-price={current || undefined}
+  >{getPrice(phase)}</span
 >

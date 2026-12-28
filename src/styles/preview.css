@@ -1,0 +1,20 @@
+html:lang(ko) {
+  --font-display: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --serif: var(--font-display);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html:lang(ko) main :is(h1, h2, h3, summary) {
+  line-height: 1.4;
+  text-wrap: balance;
+}
+html:lang(ko) main h1,
+html:lang(ko) .article .article-header h1 {
+  font-size: clamp(1.875rem, 5vw, 3.5rem);
+}
+html:is(:lang(ko), :lang(es), :lang(it), :lang(pt)) .tool-hero h1 {
+  clear: both;
+}
+html:is(:lang(ko), :lang(es), :lang(it), :lang(pt)) .article-table-scroll td {
+  min-width: 6.25em;
+}

@@ -65,6 +65,16 @@ const toIsoDateTime = (value?: Date | string): string | undefined => {
 
 const articlePublishedIso = toIsoDateTime(articlePublishedTime);
 const articleModifiedIso = toIsoDateTime(articleModifiedTime);
+
+// Reveal the content even if the animation module fails to load.
+const revealSnippet = `
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    document.documentElement.classList.add("reveal-animations");
+  document.addEventListener("DOMContentLoaded", () => {
+    const root = document.documentElement;
+    if (!root.hasAttribute("data-reveal-ready")) root.classList.remove("reveal-animations");
+  });
+`;
 ---
 
 <!doctype html>
@@ -170,7 +180,7 @@ const articleModifiedIso = toIsoDateTime(articleModifiedTime);
 
     <!-- Preload critical fonts -->
     {
-      preloadDisplayFont && (
+      preloadDisplayFont && lang !== "ja" && lang !== "ko" && (
         <link
           rel="preload"
           href="/fonts/lalezar-latin.woff2"
@@ -195,12 +205,14 @@ const articleModifiedIso = toIsoDateTime(articleModifiedTime);
       crossorigin
     />
 
-    <!-- Global styles imported via frontmatter -->
     {
       enableRevealAnimations && (
-        <script is:inline data-csp-hash>
-          document.documentElement.classList.add("reveal-animations");
-        </script>
+        <script is:inline data-csp-hash set:html={revealSnippet} />
+      )
+    }
+    {
+      enableRevealAnimations && (
+        <script>import "../scripts/loadRevealAnimations";</script>
       )
     }
   </head>
@@ -209,26 +221,18 @@ const articleModifiedIso = toIsoDateTime(articleModifiedTime);
     <div class="page-wrapper">
       <slot />
     </div>
-    <script></script>
-    {
-      enableRevealAnimations && (
-        <script>
-          import {initRevealAnimations} from "../scripts/revealAnimations";
-          initRevealAnimations();
-        </script>
-      )
-    }
     <script>
       import {
-        COUNTRY_TO_TIER,
-        FALLBACK_PRICING_TIER,
         PRICING,
         getLaunchPhase,
+        getPrice,
         getPricePhase,
+        getPricingTier,
+        getStructuredOffers,
       } from "../config/pricing";
 
       const countryStorageKey = "knittools-pricing-country";
-      let currentTier = "US";
+      let currentTier = getPricingTier();
       let boundaryTimer: number | undefined;
 
       const refreshPricing = () => {
@@ -245,10 +249,8 @@ const articleModifiedIso = toIsoDateTime(articleModifiedTime);
             const selectedPhase = el.hasAttribute("data-current-price")
               ? pricePhase
               : el.dataset.regionalPrice;
-            const value = el.getAttribute(
-              `data-${currentTier.toLowerCase()}-${selectedPhase}`,
-            );
-            if (value) el.textContent = value;
+            if (selectedPhase === "launch" || selectedPhase === "permanent")
+              el.textContent = getPrice(selectedPhase, currentTier);
           });
         document
           .querySelectorAll<HTMLElement>("[data-campaign-phase]")
@@ -274,17 +276,15 @@ const articleModifiedIso = toIsoDateTime(articleModifiedTime);
         const schema = document.querySelector<HTMLScriptElement>(
           "script[data-pricing-schema]",
         );
-        if (schema?.textContent) {
+        if (schema?.textContent && schema.dataset.pricingSchema !== phase) {
           const data = JSON.parse(schema.textContent);
           const app = data["@graph"].find(
             (item: { "@type": string }) =>
               item["@type"] === "SoftwareApplication",
           );
-          if (app)
-            app.offers = JSON.parse(
-              schema.getAttribute(`data-${pricePhase}-offers`) || "[]",
-            );
+          if (app) app.offers = getStructuredOffers(pricePhase);
           schema.textContent = JSON.stringify(data);
+          schema.dataset.pricingSchema = phase;
         }
         window.clearTimeout(boundaryTimer);
         const validWindow =
@@ -344,12 +344,12 @@ const articleModifiedIso = toIsoDateTime(articleModifiedTime);
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible") refreshPricing();
       });
-      getCountry().then((country) => {
-        currentTier = country
-          ? COUNTRY_TO_TIER[country.toUpperCase()] || FALLBACK_PRICING_TIER
-          : "US";
-        refreshPricing();
-      });
+      if (document.querySelector("[data-regional-price]")) {
+        getCountry().then((country) => {
+          currentTier = getPricingTier(country);
+          refreshPricing();
+        });
+      }
     </script>
     <!-- Cloudflare Web Analytics -->
     <script

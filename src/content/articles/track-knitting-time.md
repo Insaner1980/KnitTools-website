@@ -5,7 +5,7 @@ description: "Track knitting time with a stopwatch, notes, or a project app. Cal
 category: "app-tools"
 categoryOrder: 7
 publishDate: "2026-05-01"
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 tags:
   - "track knitting time"
   - "knitting session tracker"
@@ -52,9 +52,11 @@ Manual entry takes a little attention after each session. Approximate entries su
 
 A project app can keep timing and counting in one place, but the controls and correction options depend on the app. Check what is saved and what you must enter yourself.
 
-The [KnitTools app](/) is being built with explicit work sessions alongside its [row counter](/articles/track-rows-knitting/). In the current implementation, start a session yourself, record counter changes as you work, then stop and choose whether to save or discard the session summary. Saved history keeps the date, duration, and counter range with the project. Counter taps do not start timing or detect active knitting. The website link is for launch information, not an app download.
+In the [KnitTools app](/), start a session beside the [row counter](/articles/track-rows-knitting/), count as you work, then stop and choose whether to save the session. The history shows the date, duration and starting and ending counts. Tapping the counter alone won’t start the timer.
 
-To exclude a break in this workflow, stop and save, then start a new session when you return. A saved session can be deleted from history; it is not a general time-entry editor. Keep a separate corrected note if you forgot a start or stop. Insights uses saved sessions for time totals and minutes per row; those figures reflect recorded time and counts, not independently observed knitting. Do not assume every chart is included in the free tier.
+To leave a break out of your time, stop and save the session. Start another when you return. You can delete a saved session from your history. If you forgot to start or stop the timer, keep a separate note of the corrected time.
+
+Free and Pro both show your recorded time by project. Insights also shows minutes per row when every session in the selection used the Rows setting and the total number of rows increased. If the selection includes rounds, repeats or a session with no recorded unit, try filtering by project or date. Activity charts and streaks require Pro.
 
 ## What the data actually tells you
 

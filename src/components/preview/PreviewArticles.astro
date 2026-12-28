@@ -1,0 +1,143 @@
+---
+import "../../styles/listing.css";
+
+import { render } from "astro:content";
+import ArticleCard from "../../components/ArticleCard.astro";
+import PillLink from "../../components/PillLink.astro";
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import PageLayout from "../../layouts/PageLayout.astro";
+import {
+  CATEGORY_COLORS,
+  getCategoryDescription,
+  getCategoryLabel,
+  getCategoryPageTitle,
+} from "../../lib/categories";
+import {
+  getArticlePath,
+  getArticleTranslationKey,
+  type LocalizedArticleRouteProps,
+} from "../../i18n/articles";
+import { pathFor, routes } from "../../i18n/routes";
+import { useTranslations } from "../../i18n/ui";
+
+import { previewCopy, type PreviewLang } from "../../i18n/preview";
+type Props = { page: LocalizedArticleRouteProps; lang: PreviewLang };
+const { page: props, lang } = Astro.props;
+const t = useTranslations(lang);
+const index = pathFor(routes.articlesIndex, lang);
+const { title, intro, category } = previewCopy[lang].index;
+const more = (count: number) =>
+  lang === "ko"
+    ? `${count}개 더 보기`
+    : `${t("viewMore")} ${count} ${t("more")}`;
+const rendered =
+  props.view === "article" ? await render(props.article) : undefined;
+const Content = rendered?.Content;
+---
+
+{
+  props.view === "article" && Content && (
+    <ArticleLayout
+      {...props.article.data}
+      articleKey={getArticleTranslationKey(props.article)}
+      canonicalPath={getArticlePath(props.article, lang)}
+      alternates={props.article.data.draft ? undefined : props.alternates}
+      lang={lang}
+    >
+      <Content />
+    </ArticleLayout>
+  )
+}
+{
+  props.view === "category" && (
+    <PageLayout
+      title={getCategoryPageTitle(props.category, lang)}
+      description={getCategoryDescription(props.category, lang)}
+      canonicalPath={pathFor(routes.category[props.category], lang)}
+      alternates={routes.category[props.category]}
+      contentPage
+      lang={lang}
+    >
+      <section
+        class:list={["cat-header-section", CATEGORY_COLORS[props.category]]}
+      >
+        <div class="cat-header-inner">
+          <p class="back">
+            <PillLink href={index} label={t("allArticles")} />
+          </p>
+          <h1>{getCategoryLabel(props.category, lang)}</h1>
+          <p class="cat-intro">
+            {getCategoryDescription(props.category, lang)}
+          </p>
+        </div>
+      </section>
+      <section class="cat-grid-section">
+        <div class="articles-grid">
+          {props.articles.length === 0 && <p>{t("noArticlesInCategory")}</p>}
+          {props.articles.map((article) => (
+            <ArticleCard
+              article={article}
+              lang={lang}
+              showCategory={false}
+              headingLevel={2}
+            />
+          ))}
+        </div>
+      </section>
+    </PageLayout>
+  )
+}
+{
+  props.view === "index" && (
+    <PageLayout
+      title={title}
+      description={intro}
+      canonicalPath={index}
+      alternates={routes.articlesIndex}
+      contentPage
+      lang={lang}
+    >
+      <section class="articles-header">
+        <div class="articles-header-inner">
+          <h1>{title}</h1>
+          <p class="articles-intro">{intro}</p>
+          <nav class="cat-nav" aria-label={category}>
+            {props.sections.map((section) => (
+              <a href={`#${section.slug}`} class="cat-nav-link">
+                {section.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </section>
+      {props.sections.map((section) => (
+        <section class="cat-section" id={section.slug}>
+          <div class="cat-section-inner">
+            <header class="cat-header">
+              <div class="cat-header-text">
+                <h2 class="cat-eyebrow">{section.label}</h2>
+                <p class="cat-description">{section.description}</p>
+              </div>
+              {section.remainingCount > 0 && (
+                <PillLink
+                  href={pathFor(routes.category[section.slug], lang)}
+                  label={more(section.remainingCount)}
+                  direction="forward"
+                />
+              )}
+            </header>
+            <div class="articles-grid">
+              {section.articles.map((article) => (
+                <ArticleCard
+                  article={article}
+                  lang={lang}
+                  showCategory={false}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+    </PageLayout>
+  )
+}

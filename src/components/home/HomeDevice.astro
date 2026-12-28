@@ -5,19 +5,12 @@ interface Props {
   videoId: string;
   src: string;
   poster: string;
-  preload?: "auto" | "metadata";
   label?: string;
-  aspect?: string;
 }
 
-const {
-  videoId,
-  src,
-  poster,
-  preload = "metadata",
-  label,
-  aspect,
-} = Astro.props;
+const { videoId, src, poster: preview, label } = Astro.props;
+const deferred = videoId === "feature-video";
+const poster = deferred ? undefined : preview;
 ---
 
 <div class="device">
@@ -44,10 +37,12 @@ const {
       muted
       loop
       playsinline
-      preload={preload}
+      preload="none"
       poster={poster}
+      data-poster={deferred ? preview : undefined}
       src={src}
-      style={aspect ? `aspect-ratio: ${aspect}` : undefined}
+      width="720"
+      height="1468"
       aria-label={label}></video>
     <div class="gesture" aria-hidden="true"></div>
   </div>

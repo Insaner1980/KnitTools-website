@@ -1,0 +1,49 @@
+---
+import { getCollection } from "astro:content";
+import { previewLanguages, type PreviewLang } from "../../i18n/preview";
+import {
+  buildLocalizedArticleStaticPaths,
+  type LocalizedArticleRouteProps,
+} from "../../i18n/articles";
+import { getToolLinks, type ToolKey } from "../../i18n/tools";
+import { pathFor, routes } from "../../i18n/routes";
+import PreviewArticles from "../../components/preview/PreviewArticles.astro";
+import PreviewTools from "../../components/preview/PreviewTools.astro";
+import "../../styles/preview.css";
+
+type Props = {
+  lang: PreviewLang;
+  page: LocalizedArticleRouteProps | ToolKey | "tools";
+};
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles");
+  return previewLanguages.flatMap((lang) => {
+    const entry = (href: string, page: Props["page"]) => ({
+      params: {
+        lang: lang.toLowerCase(),
+        path: href.split("/").slice(2, -1).join("/"),
+      },
+      props: { lang, page },
+    });
+    const index = pathFor(routes.articlesIndex, lang);
+    return [
+      entry(pathFor(routes.toolsIndex, lang), "tools"),
+      ...getToolLinks(lang).map(({ key, href }) => entry(href, key)),
+      ...buildLocalizedArticleStaticPaths({ articles, lang }).map(
+        ({ params, props }) =>
+          entry(params.slug ? index + params.slug + "/" : index, props),
+      ),
+    ];
+  });
+}
+const { lang, page } = Astro.props;
+---
+
+{
+  typeof page === "string" ? (
+    <PreviewTools lang={lang} page={page} />
+  ) : (
+    <PreviewArticles lang={lang} page={page} />
+  )
+}

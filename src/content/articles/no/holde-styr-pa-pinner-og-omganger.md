@@ -2,7 +2,7 @@
 title: "Holde styr på pinner og omganger når du strikker"
 description: "Sju måter å holde styr på pinner og omganger. Skill ferdige pinner fra neste mønsterpinne, følg rapporter og finn tilbake når du mister tellingen."
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 category: app-tools
 categoryOrder: 2
 tags:
@@ -75,7 +75,7 @@ Anta at du skal felle på pinne 15, 25, 35 og 45: først på 15, deretter tre ga
 
 Økthistorikk kan utfylle telleren, men viser appbruk og registrert fremgang. Den beviser ikke at hver pinne er strikket eller hvert trykk er riktig.
 
-KnitTools utvikles for Android med manuell telling ved trykk, mulighet til å angre nylige endringer i hovedtelleren som funksjonen støtter, ekstra prosjekttellere og øktregistrering. Angrefunksjonen endrer tallet, ikke strikketøyet. Dette innebærer ikke at uavhengige tellere følger hverandre eller at påminnelser er inkludert.
+I KnitTools for Android teller du pinner eller omganger ved å trykke på telleren. I gratisversjonen kan du angre det siste trykket, se tellerhistorikken og ta tiden på en økt. Med Pro kan du legge til flere tellere og få påminnelser i appen ved bestemte pinnetall.
 
 ## 7. Kombinasjoner
 

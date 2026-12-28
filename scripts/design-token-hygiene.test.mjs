@@ -297,6 +297,21 @@ describe("accessibility hygiene", () => {
     assert.deepEqual(missingNames, []);
   });
 
+  it("keeps every English abbreviation and its filters in the Japanese lookup", () => {
+    const entries = (path) =>
+      [
+        ...read(path).matchAll(
+          /abbr: "([^"]+)",[^}]*?categories: (\[[^\]]+\])/g,
+        ),
+      ].map(([, label, categories]) => [label, JSON.parse(categories)]);
+    const reference = entries("src/pages/tools/knitting-abbreviations.astro");
+    const japanese = entries(
+      "src/components/japanese-tools/JapaneseKnittingAbbreviationsPage.astro",
+    );
+    assert.equal(reference.length, 54);
+    assert.deepEqual(japanese, reference);
+  });
+
   it("uses one keyboard-complete size-chart controller", () => {
     const baseLayout = read("src/layouts/BaseLayout.astro");
     const sizeChartControls = read("src/components/SizeChartControls.astro");
@@ -367,8 +382,8 @@ describe("performance hygiene", () => {
     assert.match(baseLayout, /knittools-pricing-country/);
   });
 
-  it("keeps raised launch pricing tiers aligned with current Google Play prices", () => {
-    const pricing = read("src/config/pricing.ts");
+  it("keeps raised launch pricing tiers aligned with current Google Play prices", async () => {
+    const { getPrice } = await import("../src/config/pricing.ts");
 
     for (const [tier, launch, permanent] of [
       ["US", "$9.99", "$14.99"],
@@ -383,14 +398,8 @@ describe("performance hygiene", () => {
       ["DK", "DKK 69", "DKK 99"],
       ["JP", "JPY 1500", "JPY 2200"],
     ]) {
-      assert.match(
-        pricing,
-        new RegExp(
-          `${tier}: \\{ launch: "${escapeRegExp(launch)}", permanent: "${escapeRegExp(
-            permanent,
-          )}" \\}`,
-        ),
-      );
+      assert.equal(getPrice("launch", tier), launch);
+      assert.equal(getPrice("permanent", tier), permanent);
     }
   });
 
@@ -566,6 +575,7 @@ describe("performance hygiene", () => {
       "src/pages/de/werkzeuge/nadelstaerken-tabelle.astro",
       "src/components/dutch-tools/DutchNeedleSizeChartPage.astro",
       "src/components/danish-tools/DanishNeedleSizeChartPage.astro",
+      "src/components/japanese-tools/JapaneseNeedleSizeChartPage.astro",
     ];
     for (const path of responsiveTablePages) {
       assert.match(read(path), /data-mobile-table="cards"/, path);

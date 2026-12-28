@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
+import { matchesJapaneseNeedleSize } from "../src/lib/toolSearch.ts";
 
 import {
   NEEDLE_SIZE_BASE_ROWS,
@@ -56,6 +57,45 @@ test("shared Needle Size data maps JP 6 only to 3.9 mm", () => {
 
   assert.equal(row39?.[3], "6");
   assert.equal(row40?.[3], "-");
+});
+
+test("Japanese searches distinguish needle numbers from metric diameters", () => {
+  const search = (query) =>
+    getNeedleSizeRows()
+      .filter(([mm, us, uk, jp]) =>
+        matchesJapaneseNeedleSize({ mm, us, uk, jp }, query),
+      )
+      .map(([mm]) => mm);
+  assert.deepEqual(
+    search("　"),
+    getNeedleSizeRows().map(([mm]) => mm),
+  );
+  for (const [query, expected] of [
+    ["６号", ["3.9"]],
+    ["ＵＳ　６", ["4.0"]],
+    ["uk6", ["5.0"]],
+    ["6mm", ["6.0"]],
+    ["JP 8", ["4.5"]],
+    ["日本8号", ["4.5"]],
+    ["일본 8호", ["4.5"]],
+    ["６호", ["3.9"]],
+    ["US 6호", []],
+    ["４．５㎜", ["4.5"]],
+    ["4,5", ["4.5"]],
+    ["0号", ["2.1"]],
+    ["US 00", ["1.75"]],
+    ["UK 000", ["10.0"]],
+    ["US 2.5", ["3.0"]],
+    ["US 17", ["12.0", "12.75"]],
+    ["US 19", ["15.0", "16.0"]],
+    ["16号", []],
+    ["8/0号", []],
+    ["US 6mm", []],
+    ["号", []],
+    ["-", []],
+  ]) {
+    assert.deepEqual(search(query), expected, query);
+  }
 });
 
 test("Japanese numbered sizes follow Clover's shaft diameters, not crochet sizes", () => {

@@ -1,0 +1,204 @@
+---
+import LocalizedToolPage from "../LocalizedToolPage.astro";
+import { pathFor, routes } from "../../i18n/routes";
+import { getNeedleSizeRows } from "../../lib/toolReferenceData";
+
+const rows = getNeedleSizeRows();
+const title = "棒針の号数と太さの対応表";
+const description =
+  "日本の棒針の号数と直径（mm）、アメリカのUSサイズ、イギリスとカナダの旧サイズを検索できます。輪針や5本針のサイズの読み方も紹介します。";
+const faqs = [
+  {
+    q: "指定の太さの針がありません。近い号数でも編めますか？",
+    a: "まずは手元の近い太さの針で試し編みをしてみましょう。直径が0.5mm違うだけでもゲージが変わることがあります。セーターなど寸法を合わせたいものは、針を替えるたびに試し編みをして、ゲージを測り直しましょう。",
+  },
+  {
+    q: "同じUSサイズで太さが2つ出てくるのはなぜですか？",
+    a: "メーカーや換算表によって対応が違うためです。KnitProの表ではUS 17は12〜12.75mm、US 19は15〜16mmです。ChiaoGooのカタログではそれぞれ12.75mmと15mmです。針に刻まれた直径を確かめ、試し編みでゲージを確認しましょう。",
+  },
+  {
+    q: "輪針の「8号 60cm」はどこを測った長さですか？",
+    a: "8号は針の太さで、直径は4.5mmです。60cmはコードを含めた輪針の全長です。2本針でも輪針でも、同じ8号なら針の太さは同じです。",
+  },
+  {
+    q: "最初からすべての号数をそろえたほうがいいですか？",
+    a: "編みたい作品で指定された太さから始めれば十分です。たとえばDKやWorstedの糸をよく使うなら、3.75〜5.5mmあたりの針を使う機会が多くなります。試し編みをして、必要に応じて少し太い針や細い針を足していきましょう。",
+  },
+];
+---
+
+<LocalizedToolPage
+  lang="ja"
+  variant="teal"
+  title={title}
+  description={description}
+  canonicalPath={pathFor(routes.tool.needleSizeChart, "ja")}
+  alternates={routes.tool.needleSizeChart}
+  intro="「US 7」は日本の何号？ 針の直径は4.5mmで、日本の8号に当たります。編み方にあるサイズや、手元の針に書かれた号数で調べてみましょう。"
+  schemaName={title}
+  schemaDescription={description}
+  faqs={faqs}
+  enableResponsiveTableControls
+>
+  <div slot="tool">
+    <div class="table-wrapper">
+      <label for="needle-search">棒針のサイズを検索</label>
+      <p id="needle-help">
+        日本の号数は「8号」、海外のサイズは「US 7」「UK
+        7」、直径は「4.5mm」のように入力します。数字だけなら、どの列のサイズも検索できます。
+      </p>
+      <input
+        type="search"
+        id="needle-search"
+        class="search-input"
+        aria-describedby="needle-help"
+        aria-controls="needle-table"
+        placeholder="例　8号、US 7"
+        autocomplete="off"
+      />
+      <p>
+        USはアメリカのサイズ、UKはイギリスとカナダの旧サイズです。UKでは数字が大きいほど針は細くなります。「—」はこの表に対応する番号がないことを示します。かぎ針には別の号数を使います。
+      </p>
+      <p>
+        US 17とUS
+        19はメーカーによって太さが違います。針の直径をmmで確かめましょう。
+      </p>
+      <div class="table-scroll">
+        <table
+          class="needle-table"
+          id="needle-table"
+          aria-label={title}
+          data-mobile-table="cards"
+        >
+          <thead>
+            <tr>
+              <th scope="col">直径</th>
+              <th scope="col">US</th>
+              <th scope="col">UK／カナダ</th>
+              <th scope="col">日本</th>
+              <th scope="col">糸の太さの目安</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map(([mm, us, uk, jp, weight]) => (
+                <tr data-mm={mm} data-us={us} data-uk={uk} data-jp={jp}>
+                  <td class="col-mm">{mm}mm</td>
+                  <td>{us === "-" ? "—" : us}</td>
+                  <td>{uk === "-" ? "—" : uk}</td>
+                  <td>{jp === "-" ? "—" : `${jp}号`}</td>
+                  <td>
+                    <span lang="en">{weight}</span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="sr-only" id="needle-status" role="status"></p>
+    </div>
+  </div>
+
+  <div slot="content">
+    <h2>日本の6号、US 6、UK 6はどれも同じ太さ？</h2>
+    <p>
+      日本の6号は3.9mm、US 6は4.0mm、UK 6は5.0mmです。古い英語の編み方に「size
+      6」としか書かれていないときは、どの国で出版されたものか、巻頭に針のサイズ表があるかを確かめます。直径も書いてあれば、そのmm表示を頼りに針を選びましょう。
+    </p>
+    <p>
+      日本の号数はクロバーの規格に合わせています。0号が2.1mmで、1号上がるごとに0.3mmずつ太くなり、15号が6.6mmです。それより太いジャンボ針は、直径をmmで表します。
+    </p>
+    <p>
+      アメリカでは太い針ほど番号が大きくなります。イギリスとカナダの旧サイズは逆で、太くなるにつれて番号が小さくなり、さらに太くなると0、00、000と続きます。
+    </p>
+
+    <h2>ぴったり同じ太さの針が見つからないとき</h2>
+    <p>
+      日本の5号は3.6mmで、この表には同じ太さのUSサイズがありません。反対に、US
+      8は5.0mmで、日本の9号（4.8mm）と10号（5.1mm）の間です。番号を一つずらせばいつも合う、というわけではありません。
+    </p>
+    <p>
+      USサイズのうち、番号に小数点が付くものはKnitProの表に合わせています。2.5mmはUS
+      1.5、3.0mmはUS 2.5、6.5mmはUS 10.5です。3.0mmをUS 2とUS
+      3の間に置き、番号を付けない表もあります。つけ替え式の輪針セットに入っていない太さもあるので、針先の表示を確かめてください。
+    </p>
+
+    <h2>号数が消えた棒針の測り方</h2>
+    <p>
+      棒針ゲージの穴に針を差し込み、先端の細くなっている部分を通して、太さが一定のところまで入れます。無理に押し込まなくても通り、すき間のない穴の表示を読みましょう。輪針もコードを避けて、針の軸で測ります。
+    </p>
+    <p>
+      靴下の編み方に「5本針
+      6号」とあれば、5本は針の本数、6号は1本の太さです。靴下や手袋を輪に編むときに使う4本針や5本針は、どちらの端からでも編める両先針です。英文パターンではDPNsと書かれます。ほかの表記も、<a
+        href={pathFor(routes.tool.knittingAbbreviations, "ja")}
+        >棒針編みの略語</a
+      >で調べられます。
+    </p>
+    <p>
+      靴下のような小さな輪を編むときは、<a
+        href="/ja/articles/boubari-no-shurui/">両先針と輪針の使い分け</a
+      >を参考に、目を何本の針に分けるか、どのくらいの長さの針を使うかを決めましょう。
+    </p>
+
+    <h2>糸に合う針を選ぶには</h2>
+    <p>
+      糸の太さの欄には、海外のラベルと照らし合わせられるように英語の分類名を載せています。日本の糸で編むときは、<a
+        href={pathFor(routes.tool.yarnWeightChart, "ja")}>毛糸の太さの比較表</a
+      >で近い太さの糸を探せます。練習用の糸と針を一緒にそろえるなら、<a
+        href="/ja/articles/hajimete-no-keito-erabi/">初めての毛糸選び</a
+      >と、<a href="/ja/articles/hajimete-no-boubari-no-gousuu/"
+        >最初の棒針の号数の決め方</a
+      >も参考にしてください。
+    </p>
+    <p>
+      たとえば4.5mmはLightとMediumの両方に出てきます。同じDKの糸でも、帽子をしっかり編むなら細めの針、ショールをふんわり編むなら太めの針を試してみましょう。透かし編みでは、模様をきれいに開かせるために太めの針を使うこともあります。
+    </p>
+    <p>
+      この表はCraft Yarn
+      Councilの従来の8区分で、12.75mm以上をJumboの目安としています。<a
+        href="https://www.craftyarncouncil.com/standards/yarn-weight-system"
+        >現在の9区分の表</a
+      >では、Jumboは12〜15mm、Giantは15mm以上が目安です。
+    </p>
+    <p>
+      針の太さが同じでも、<a href="/ja/articles/boubari-no-sozai/"
+        >針の素材や仕上げ</a
+      >で糸の滑り方が違います。編む人の手加減によっても仕上がり寸法は変わります。作品と同じ糸と編み方で試し編みをしたら、<a
+        href="/ja/articles/gauge-no-hakarikata/">ゲージの測り方</a
+      >を参考に、指定の目数と段数に合うか確かめましょう。次にどの太さを試すか迷ったら、<a
+        href="/ja/articles/gauge-ga-awanai/">ゲージが合わないときの針の選び方</a
+      >をご覧ください。
+    </p>
+    <p>
+      針を替えてゲージが変わったら、<a href="/ja/articles/amimono-no-keisan/"
+        >作り目の数を計算して模様に合わせる方法</a
+      >も参考にしてください。
+    </p>
+  </div>
+</LocalizedToolPage>
+
+<script>
+  import { matchesJapaneseNeedleSize } from "../../lib/toolSearch";
+
+  const search = document.querySelector<HTMLInputElement>("#needle-search");
+  const rows = document.querySelectorAll<HTMLTableRowElement>(
+    "#needle-table tbody tr",
+  );
+  const status = document.getElementById("needle-status");
+
+  if (search && status) {
+    search.addEventListener("input", () => {
+      let count = 0;
+      for (const row of rows) {
+        const match = matchesJapaneseNeedleSize(row.dataset, search.value);
+        row.style.display = match ? "" : "none";
+        if (match) count++;
+      }
+      status.className = count ? "sr-only" : "no-results";
+      status.textContent = count
+        ? `${count}件のサイズを表示しています。`
+        : "該当するサイズがありません。号数や単位を確かめるか、入力を消して一覧に戻ってください。";
+    });
+  }
+</script>

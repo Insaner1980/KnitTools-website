@@ -1,0 +1,1090 @@
+---
+import LocalizedToolPage from "../LocalizedToolPage.astro";
+import { pathFor, routes } from "../../i18n/routes";
+
+const title = "編み物のサイズ表";
+const description =
+  "ベビーから大人までの胸囲や肩幅、頭囲、足長、手のひらの周囲をcmとインチで確認できます。セーターのゆとりを考えたサイズの選び方や、帽子、靴下、手袋を編むときの測り方も紹介します。";
+
+interface Cell {
+  cm: string | null;
+  inch: string | null;
+}
+
+interface Row {
+  label: string;
+  cells: Cell[];
+}
+
+interface Table {
+  caption?: string;
+  sizeHeader?: string;
+  sizes: string[];
+  rows: Row[];
+}
+
+interface Panel {
+  id: string;
+  label: string;
+  intro?: string;
+  tables: Table[];
+}
+
+const c = (cm: string | null, inch: string | null): Cell => ({ cm, inch });
+const unavailableValue = "数値未確認";
+
+const panels: Panel[] = [
+  {
+    id: "baby",
+    label: "ベビー",
+    tables: [
+      {
+        sizes: ["3か月", "6か月", "12か月", "18か月", "24か月"],
+        rows: [
+          {
+            label: "胸囲",
+            cells: [
+              c("40.5cm", "16インチ"),
+              c("43cm", "17インチ"),
+              c("45.5cm", "18インチ"),
+              c("48cm", "19インチ"),
+              c("50.5cm", "20インチ"),
+            ],
+          },
+          {
+            label: "背丈（首の付け根からウエスト）",
+            cells: [
+              c("15.5cm", "6インチ"),
+              c("17.5cm", "7インチ"),
+              c("19cm", "7.5インチ"),
+              c("20.5cm", "8インチ"),
+              c("21.5cm", "8.5インチ"),
+            ],
+          },
+          {
+            label: "肩幅",
+            cells: [
+              c("18.5cm", "7.25インチ"),
+              c("19.5cm", "7.75インチ"),
+              c("21cm", "8.25インチ"),
+              c("21.5cm", "8.5インチ"),
+              c("22cm", "8.75インチ"),
+            ],
+          },
+          {
+            label: "脇下から手首",
+            cells: [
+              c("15.5cm", "6インチ"),
+              c("16.5cm", "6.5インチ"),
+              c("19cm", "7.5インチ"),
+              c("20.5cm", "8インチ"),
+              c("21.5cm", "8.5インチ"),
+            ],
+          },
+          {
+            label: "二の腕の周囲",
+            cells: [
+              c("14cm", "5.5インチ"),
+              c("15.5cm", "6インチ"),
+              c("16.5cm", "6.5インチ"),
+              c("17.5cm", "7インチ"),
+              c("19cm", "7.5インチ"),
+            ],
+          },
+          {
+            label: "袖ぐりの深さ",
+            cells: [
+              c("8.5cm", "3.25インチ"),
+              c("9cm", "3.5インチ"),
+              c("9.5cm", "3.75インチ"),
+              c("10cm", "4インチ"),
+              c("10.5cm", "4.25インチ"),
+            ],
+          },
+          {
+            label: "ウエスト",
+            cells: [
+              c("45.5cm", "18インチ"),
+              c("48cm", "19インチ"),
+              c("50.5cm", "20インチ"),
+              c("52cm", "20.5インチ"),
+              c("53.5cm", "21インチ"),
+            ],
+          },
+          {
+            label: "ヒップ",
+            cells: [
+              c("48cm", "19インチ"),
+              c("50.5cm", "20インチ"),
+              c("50.5cm", "20インチ"),
+              c("53.5cm", "21インチ"),
+              c("56cm", "22インチ"),
+            ],
+          },
+          {
+            label: "ゆき丈",
+            cells: [
+              c("26.5cm", "10.5インチ"),
+              c("29cm", "11.5インチ"),
+              c("31.5cm", "12.5インチ"),
+              c("35.5cm", "14インチ"),
+              c("45.5cm", "18インチ"),
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "child",
+    label: "子ども",
+    tables: [
+      {
+        sizes: ["US 2", "US 4", "US 6", "US 8", "US 10"],
+        rows: [
+          {
+            label: "胸囲",
+            cells: [
+              c("53cm", "21インチ"),
+              c("58.5cm", "23インチ"),
+              c("63.5cm", "25インチ"),
+              c("67cm", "26.5インチ"),
+              c("71cm", "28インチ"),
+            ],
+          },
+          {
+            label: "背丈（首の付け根からウエスト）",
+            cells: [
+              c("21.5cm", "8.5インチ"),
+              c("24cm", "9.5インチ"),
+              c("26.5cm", "10.5インチ"),
+              c("31.5cm", "12.5インチ"),
+              c("35.5cm", "14インチ"),
+            ],
+          },
+          {
+            label: "肩幅",
+            cells: [
+              c("23.5cm", "9.25インチ"),
+              c("25cm", "9.75インチ"),
+              c("26cm", "10.25インチ"),
+              c("27cm", "10.75インチ"),
+              c("28.5cm", "11.25インチ"),
+            ],
+          },
+          {
+            label: "脇下から手首",
+            cells: [
+              c("21.5cm", "8.5インチ"),
+              c("26.5cm", "10.5インチ"),
+              c("29cm", "11.5インチ"),
+              c("31.5cm", "12.5インチ"),
+              c("34.5cm", "13.5インチ"),
+            ],
+          },
+          {
+            label: "二の腕の周囲",
+            cells: [
+              c("17.5cm", "7インチ"),
+              c("19cm", "7.5インチ"),
+              c("20.5cm", "8インチ"),
+              c("21.5cm", "8.5インチ"),
+              c("22cm", "8.75インチ"),
+            ],
+          },
+          {
+            label: "袖ぐりの深さ",
+            cells: [
+              c("10.5cm", "4.25インチ"),
+              c("12cm", "4.75インチ"),
+              c("12.5cm", "5インチ"),
+              c("14cm", "5.5インチ"),
+              c("15.5cm", "6インチ"),
+            ],
+          },
+          {
+            label: "ウエスト",
+            cells: [
+              c("53.5cm", "21インチ"),
+              c("54.5cm", "21.5インチ"),
+              c("57cm", "22.5インチ"),
+              c("59.5cm", "23.5インチ"),
+              c("62cm", "24.5インチ"),
+            ],
+          },
+          {
+            label: "ヒップ",
+            cells: [
+              c("56cm", "22インチ"),
+              c("59.5cm", "23.5インチ"),
+              c("63.5cm", "25インチ"),
+              c("71cm", "28インチ"),
+              c("75cm", "29.5インチ"),
+            ],
+          },
+          {
+            label: "ゆき丈",
+            cells: [
+              c("45.5cm", "18インチ"),
+              c("49.5cm", "19.5インチ"),
+              c("52cm", "20.5インチ"),
+              c("56cm", "22インチ"),
+              c("61cm", "24インチ"),
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "youth",
+    label: "ジュニア",
+    tables: [
+      {
+        sizes: ["US 12", "US 14", "US 16"],
+        rows: [
+          {
+            label: "胸囲",
+            cells: [
+              c("76cm", "30インチ"),
+              c("80cm", "31.5インチ"),
+              c("82.5cm", "32.5インチ"),
+            ],
+          },
+          {
+            label: "背丈（首の付け根からウエスト）",
+            cells: [
+              c("38cm", "15インチ"),
+              c("39.5cm", "15.5インチ"),
+              c("40.5cm", "16インチ"),
+            ],
+          },
+          {
+            label: "肩幅",
+            cells: [
+              c("30.5cm", "12インチ"),
+              c("31cm", "12.25インチ"),
+              c("33cm", "13インチ"),
+            ],
+          },
+          {
+            label: "脇下から手首",
+            cells: [
+              c("38cm", "15インチ"),
+              c("40.5cm", "16インチ"),
+              c("42cm", "16.5インチ"),
+            ],
+          },
+          {
+            label: "二の腕の周囲",
+            cells: [
+              c("23cm", "9インチ"),
+              c("23.5cm", "9.25インチ"),
+              c("24cm", "9.5インチ"),
+            ],
+          },
+          {
+            label: "袖ぐりの深さ",
+            cells: [
+              c("16.5cm", "6.5インチ"),
+              c("17.5cm", "7インチ"),
+              c("19cm", "7.5インチ"),
+            ],
+          },
+          {
+            label: "ウエスト",
+            cells: [
+              c("63.5cm", "25インチ"),
+              c("67.5cm", "26.5インチ"),
+              c("69.5cm", "27.5インチ"),
+            ],
+          },
+          {
+            label: "ヒップ",
+            cells: [
+              c("80cm", "31.5インチ"),
+              c("83.5cm", "33インチ"),
+              c("90cm", "35.5インチ"),
+            ],
+          },
+          {
+            label: "ゆき丈",
+            cells: [
+              c("66cm", "26インチ"),
+              c("68.5cm", "27インチ"),
+              c("71cm", "28インチ"),
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "women",
+    label: "女性",
+    tables: [
+      {
+        caption: "女性 XS〜XL",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        rows: [
+          {
+            label: "胸囲",
+            cells: [
+              c("71〜76cm", "28〜30インチ"),
+              c("81〜86cm", "32〜34インチ"),
+              c("91.5〜96.5cm", "36〜38インチ"),
+              c("101.5〜106.5cm", "40〜42インチ"),
+              c("111.5〜117cm", "44〜46インチ"),
+            ],
+          },
+          {
+            label: "背丈（首の付け根からウエスト）",
+            cells: [
+              c("42cm", "16.5インチ"),
+              c("43cm", "17インチ"),
+              c("43.5cm", "17.25インチ"),
+              c("44.5cm", "17.5インチ"),
+              c("45cm", "17.75インチ"),
+            ],
+          },
+          {
+            label: "肩幅",
+            cells: [
+              c("35.5〜37cm", "14〜14.5インチ"),
+              c("37〜38cm", "14.5〜15インチ"),
+              c("39.5〜40.5cm", "15.5〜16インチ"),
+              c("42〜43cm", "16.5〜17インチ"),
+              c("44.5cm", "17.5インチ"),
+            ],
+          },
+          {
+            label: "脇下から手首",
+            cells: [
+              c("42cm", "16.5インチ"),
+              c("43cm", "17インチ"),
+              c("43cm", "17インチ"),
+              c("44.5cm", "17.5インチ"),
+              c("44.5cm", "17.5インチ"),
+            ],
+          },
+          {
+            label: "二の腕の周囲",
+            cells: [
+              c("25cm", "9.75インチ"),
+              c("26cm", "10.25インチ"),
+              c("28cm", "11インチ"),
+              c("30.5cm", "12インチ"),
+              c("34.5cm", "13.5インチ"),
+            ],
+          },
+          {
+            label: "袖ぐりの深さ",
+            cells: [
+              c("15.5〜16.5cm", "6〜6.5インチ"),
+              c("16.5〜17.5cm", "6.5〜7インチ"),
+              c("17.5〜19cm", "7〜7.5インチ"),
+              c("19〜20.5cm", "7.5〜8インチ"),
+              c("20.5〜21.5cm", "8〜8.5インチ"),
+            ],
+          },
+          {
+            label: "ウエスト",
+            cells: [
+              c("58.5〜61cm", "23〜24インチ"),
+              c("63.5〜67.5cm", "25〜26.5インチ"),
+              c("71〜76cm", "28〜30インチ"),
+              c("81.5〜86.5cm", "32〜34インチ"),
+              c("91.5〜96.5cm", "36〜38インチ"),
+            ],
+          },
+          {
+            label: "ヒップ",
+            cells: [
+              c("83.5〜86cm", "33〜34インチ"),
+              c("89〜91.5cm", "35〜36インチ"),
+              c("96.5〜101.5cm", "38〜40インチ"),
+              c("106.5〜111.5cm", "42〜44インチ"),
+              c("116.5〜122cm", "46〜48インチ"),
+            ],
+          },
+          {
+            label: "ゆき丈",
+            cells: [
+              c(null, null),
+              c("68.5〜70cm", "27〜27.5インチ"),
+              c("71〜72.5cm", "28〜28.5インチ"),
+              c("73.5〜75cm", "29〜29.5インチ"),
+              c("73.5〜75cm", "29〜29.5インチ"),
+            ],
+          },
+        ],
+      },
+      {
+        caption: "女性 2XL〜5XL",
+        sizes: ["2XL", "3XL", "4XL", "5XL"],
+        rows: [
+          {
+            label: "胸囲",
+            cells: [
+              c("122〜127cm", "48〜50インチ"),
+              c("132〜137cm", "52〜54インチ"),
+              c("142〜147cm", "56〜58インチ"),
+              c("152〜158cm", "60〜62インチ"),
+            ],
+          },
+          {
+            label: "背丈（首の付け根からウエスト）",
+            cells: [
+              c("45.5cm", "18インチ"),
+              c("45.5cm", "18インチ"),
+              c("47cm", "18.5インチ"),
+              c("47cm", "18.5インチ"),
+            ],
+          },
+          {
+            label: "肩幅",
+            cells: [
+              c("45.5cm", "18インチ"),
+              c("45.5cm", "18インチ"),
+              c("47cm", "18.5インチ"),
+              c("47cm", "18.5インチ"),
+            ],
+          },
+          {
+            label: "脇下から手首",
+            cells: [
+              c("45.5cm", "18インチ"),
+              c("45.5cm", "18インチ"),
+              c("47cm", "18.5インチ"),
+              c("47cm", "18.5インチ"),
+            ],
+          },
+          {
+            label: "二の腕の周囲",
+            cells: [
+              c("39.5cm", "15.5インチ"),
+              c("43cm", "17インチ"),
+              c("47cm", "18.5インチ"),
+              c("49.5cm", "19.5インチ"),
+            ],
+          },
+          {
+            label: "袖ぐりの深さ",
+            cells: [
+              c("21.5〜23cm", "8.5〜9インチ"),
+              c("23〜24cm", "9〜9.5インチ"),
+              c("24〜25.5cm", "9.5〜10インチ"),
+              c("25.5〜26.5cm", "10〜10.5インチ"),
+            ],
+          },
+          {
+            label: "ウエスト",
+            cells: [
+              c("101.5〜106.5cm", "40〜42インチ"),
+              c("111.5〜114cm", "44〜45インチ"),
+              c("116.5〜119cm", "46〜47インチ"),
+              c("124〜127cm", "49〜50インチ"),
+            ],
+          },
+          {
+            label: "ヒップ",
+            cells: [
+              c("132〜134.5cm", "52〜53インチ"),
+              c("137〜139.5cm", "54〜55インチ"),
+              c("142〜144.5cm", "56〜57インチ"),
+              c("155〜157cm", "61〜62インチ"),
+            ],
+          },
+          {
+            label: "ゆき丈",
+            cells: [
+              c("76.5〜77.5cm", "30〜30.5インチ"),
+              c("77.5〜79cm", "30.5〜31インチ"),
+              c("80〜81.5cm", "31.5〜32インチ"),
+              c("80〜81.5cm", "31.5〜32インチ"),
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "men",
+    label: "男性",
+    tables: [
+      {
+        caption: "男性 S〜XL",
+        sizes: ["S", "M", "L", "XL"],
+        rows: [
+          {
+            label: "胸囲",
+            cells: [
+              c("86〜91.5cm", "34〜36インチ"),
+              c("96.5〜101.5cm", "38〜40インチ"),
+              c("106.5〜111.5cm", "42〜44インチ"),
+              c("116.5〜122cm", "46〜48インチ"),
+            ],
+          },
+          {
+            label: "首の付け根からヒップ",
+            cells: [
+              c("58.5〜61cm", "23〜24インチ"),
+              c("63.5〜66cm", "25〜26インチ"),
+              c("66〜68.5cm", "26〜27インチ"),
+              c("71cm", "28インチ"),
+            ],
+          },
+          {
+            label: "肩幅",
+            cells: [
+              c("39.5〜40.5cm", "15.5〜16インチ"),
+              c("42〜43cm", "16.5〜17インチ"),
+              c("44.5〜45.5cm", "17.5〜18インチ"),
+              c("45.5〜47cm", "18〜18.5インチ"),
+            ],
+          },
+          {
+            label: "脇下から手首",
+            cells: [
+              c("45.5cm", "18インチ"),
+              c("47cm", "18.5インチ"),
+              c("49.5cm", "19.5インチ"),
+              c("50.5cm", "20インチ"),
+            ],
+          },
+          {
+            label: "二の腕の周囲",
+            cells: [
+              c("30.5cm", "12インチ"),
+              c("33cm", "13インチ"),
+              c("38cm", "15インチ"),
+              c("39.5cm", "15.5インチ"),
+            ],
+          },
+          {
+            label: "袖ぐりの深さ",
+            cells: [
+              c("21.5〜23cm", "8.5〜9インチ"),
+              c("23〜24cm", "9〜9.5インチ"),
+              c("24〜25.5cm", "9.5〜10インチ"),
+              c("25.5〜26cm", "10〜10.5インチ"),
+            ],
+          },
+          {
+            label: "ウエスト",
+            cells: [
+              c("71〜76cm", "28〜30インチ"),
+              c("81.5〜86.5cm", "32〜34インチ"),
+              c("91.5〜96.5cm", "36〜38インチ"),
+              c("106.5〜112cm", "42〜44インチ"),
+            ],
+          },
+          {
+            label: "ヒップ",
+            cells: [
+              c("89〜94cm", "35〜37インチ"),
+              c("99〜104cm", "39〜41インチ"),
+              c("109〜114cm", "43〜45インチ"),
+              c("119〜124.5cm", "47〜49インチ"),
+            ],
+          },
+          {
+            label: "ゆき丈",
+            cells: [
+              c("81〜82.5cm", "32〜32.5インチ"),
+              c("83.5〜85cm", "33〜33.5インチ"),
+              c("86.5〜87.5cm", "34〜34.5インチ"),
+              c("89〜90cm", "35〜35.5インチ"),
+            ],
+          },
+        ],
+      },
+      {
+        caption: "男性 2XL〜5XL",
+        sizes: ["2XL", "3XL", "4XL", "5XL"],
+        rows: [
+          {
+            label: "胸囲",
+            cells: [
+              c("127〜132cm", "50〜52インチ"),
+              c("137〜142cm", "54〜56インチ"),
+              c("147.5〜152cm", "58〜60インチ"),
+              c("157.5〜162.5cm", "62〜64インチ"),
+            ],
+          },
+          {
+            label: "首の付け根からヒップ",
+            cells: [
+              c("73.5cm", "29インチ"),
+              c("76cm", "30インチ"),
+              c("76cm", "30インチ"),
+              c("79cm", "31インチ"),
+            ],
+          },
+          {
+            label: "肩幅",
+            cells: [
+              c("48〜51cm", "19〜20インチ"),
+              c(null, null),
+              c(null, null),
+              c("56〜57cm", "22〜22.5インチ"),
+            ],
+          },
+          {
+            label: "脇下から手首",
+            cells: [
+              c("52cm", "20.5インチ"),
+              c("52cm", "20.5インチ"),
+              c(null, null),
+              c(null, null),
+            ],
+          },
+          {
+            label: "二の腕の周囲",
+            cells: [
+              c("42cm", "16.5インチ"),
+              c("44.5cm", "17.5インチ"),
+              c("47cm", "18.5インチ"),
+              c(null, null),
+            ],
+          },
+          {
+            label: "袖ぐりの深さ",
+            cells: [
+              c("28cm", "11インチ"),
+              c("29cm", "11.5インチ"),
+              c("30.5cm", "12インチ"),
+              c("32cm", "12.5インチ"),
+            ],
+          },
+          {
+            label: "ウエスト",
+            cells: [
+              c("117〜122cm", "46〜48インチ"),
+              c("127〜132cm", "50〜52インチ"),
+              c("137〜142cm", "54〜56インチ"),
+              c("147.5〜152.5cm", "58〜60インチ"),
+            ],
+          },
+          {
+            label: "ヒップ",
+            cells: [
+              c("129〜134cm", "51〜53インチ"),
+              c("137〜142cm", "54〜56インチ"),
+              c("142〜147.5cm", "56〜58インチ"),
+              c("147.5〜152.5cm", "58〜60インチ"),
+            ],
+          },
+          {
+            label: "ゆき丈",
+            cells: [
+              c("91.5〜92.5cm", "36〜36.5インチ"),
+              c("94〜95cm", "37〜37.5インチ"),
+              c("96.5〜97.5cm", "38〜38.5インチ"),
+              c("99〜100.5cm", "39〜39.5インチ"),
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "accessories",
+    label: "小物",
+    intro:
+      "帽子は頭囲、靴下は足の長さ、ミトンや手袋は手のひらの周囲を測ります。年齢や靴のサイズは目安です。",
+    tables: [
+      {
+        caption: "帽子を編むときの頭囲",
+        sizeHeader: "対象",
+        sizes: ["周囲"],
+        rows: [
+          { label: "早産児", cells: [c("23〜30.5cm", "9〜12インチ")] },
+          { label: "乳児", cells: [c("35.5〜40.5cm", "14〜16インチ")] },
+          { label: "幼児", cells: [c("40.5〜46cm", "16〜18インチ")] },
+          { label: "子ども", cells: [c("45.5〜51cm", "18〜20インチ")] },
+          { label: "小学校高学年ごろ", cells: [c("51〜56cm", "20〜22インチ")] },
+          { label: "女性", cells: [c("53〜58.5cm", "21〜23インチ")] },
+          { label: "男性", cells: [c("56〜61cm", "22〜24インチ")] },
+        ],
+      },
+      {
+        caption: "靴下を編むときの足の長さ",
+        sizeHeader: "米国の靴のサイズ（US）と年齢の目安",
+        sizes: ["足長"],
+        rows: [
+          {
+            label: "乳児 US 0–4（6〜18か月）",
+            cells: [c("7.75〜11.5cm", "3〜4.5インチ")],
+          },
+          {
+            label: "幼児 US 5–9（2〜3歳）",
+            cells: [c("12〜15.25cm", "4.75〜6インチ")],
+          },
+          {
+            label: "子ども US 10–13（4〜5歳）",
+            cells: [c("16.5〜19cm", "6.5〜7.5インチ")],
+          },
+          {
+            label: "ジュニア US 1–3（6〜9歳）",
+            cells: [c("19.75〜21.5cm", "7.75〜8.5インチ")],
+          },
+          {
+            label: "ジュニア US 4–6（10〜13歳）",
+            cells: [c("22.25〜24cm", "8.75〜9.5インチ")],
+          },
+          { label: "女性 US 4–6.5", cells: [c("20.25〜23cm", "8〜9インチ")] },
+          {
+            label: "女性 US 7–9.5",
+            cells: [c("23.5〜25.5cm", "9.25〜10インチ")],
+          },
+          {
+            label: "女性 US 10–12.5",
+            cells: [c("26〜28cm", "10.25〜11インチ")],
+          },
+          {
+            label: "男性 US 6–8.5",
+            cells: [c("23.5〜25.5cm", "9.25〜10インチ")],
+          },
+          {
+            label: "男性 US 9–11.5",
+            cells: [c("26〜28cm", "10.25〜11インチ")],
+          },
+          {
+            label: "男性 US 12–14",
+            cells: [c("28.5〜30.5cm", "11.25〜12インチ")],
+          },
+        ],
+      },
+      {
+        caption: "手袋を編むときの手のひらの周囲",
+        sizeHeader: "対象とサイズ",
+        sizes: ["周囲"],
+        rows: [
+          { label: "子ども 2–4歳", cells: [c("13cm", "5インチ")] },
+          { label: "子ども 4–6歳", cells: [c("15cm", "6インチ")] },
+          { label: "子ども 6–8歳", cells: [c("16.5cm", "6.5インチ")] },
+          { label: "女性 S", cells: [c("18cm", "7インチ")] },
+          { label: "女性 M", cells: [c("19cm", "7.5インチ")] },
+          { label: "女性 L", cells: [c("20.5cm", "8インチ")] },
+          { label: "男性 S", cells: [c("20.5cm", "8インチ")] },
+          { label: "男性 M", cells: [c("21.5cm", "8.5インチ")] },
+          { label: "男性 L", cells: [c("23.5cm", "9インチ")] },
+        ],
+      },
+    ],
+  },
+];
+
+const defaultPanel = "women";
+
+const faqs = [
+  {
+    q: "この表でMなら、どのセーターもMで編めばいいですか？",
+    a: "同じMでも、デザイナーや作品によって寸法が違います。まずは編みたい作品のサイズ表と寸法図を開きましょう。自分の胸囲に対して、編み上がったときにどのくらいゆとりがあるかを確かめます。",
+  },
+  {
+    q: "サイズが1、2、3と数字で書かれていたら、どう選びますか？",
+    a: "数字の下に並ぶ寸法を見ます。着る人の体の寸法なら実際に測った数値と比べ、仕上がり寸法なら着る人の寸法を引いて、好みのゆとりになるかを確かめます。セーターなら胸囲のほか、肩幅や二の腕の周囲も比べましょう。",
+  },
+  {
+    q: "服を着たまま測ってもいいですか？",
+    a: "素肌の上か、体に沿う薄手の肌着の上から測ります。厚手のセーターを着たまま測ると、その厚みの分だけ胸囲などが大きくなります。",
+  },
+  {
+    q: "測る場所によって合うサイズが違うときは？",
+    a: "セーターは胸囲、スカートはヒップ、帽子は頭囲というように、着心地やかぶり心地を左右するところから選びます。着丈や袖丈を変えたいときは、どこで何段増やしたり減らしたりできるか、編み方の説明を見てください。",
+  },
+];
+---
+
+<LocalizedToolPage
+  lang="ja"
+  title={title}
+  description={description}
+  canonicalPath={pathFor(routes.tool.knittingSizeCharts, "ja")}
+  alternates={routes.tool.knittingSizeCharts}
+  intro="セーターなら、まず着る人の胸囲を測りましょう。この表に載っているのは体の寸法です。編みたいセーターの仕上がり寸法と比べると、どのくらいゆとりがあるかわかります。"
+  schemaName={title}
+  schemaDescription={description}
+  faqs={faqs}
+  variant="rose"
+  enableSizeChartControls
+>
+  <div slot="tool" data-size-chart data-mobile-size-label="サイズを選択">
+    <p class="panel-intro">
+      米国のCraft Yarn
+      Council（CYC）が示す体の寸法の目安です。子どもとジュニアのUS番号は米国のサイズで、年齢や身長を表す数字ではありません。ベビーの月齢は目安です。大人の2XL〜5XLはCYCの2X〜5Xに当たります。日本の服と同じサイズ名でも、実際の寸法を比べて選びましょう。
+    </p>
+    <p class="panel-intro" id="size-source-note">
+      CYCはcmとインチの数値を別々に丸めているため、換算すると少しずれることがあります。数値が食い違い、正しい寸法を確認できない6か所は、どちらの単位でも「数値未確認」と表示しています。実際に体を測り、作品のサイズ表と照らし合わせてください。
+    </p>
+    <div class="chart-controls">
+      <div class="tab-scroller">
+        <div class="tabs" role="tablist" aria-label="サイズ表の種類">
+          {
+            panels.map((panel) => (
+              <button
+                type="button"
+                role="tab"
+                class={`tab-btn${panel.id === defaultPanel ? " is-active" : ""}`}
+                data-tab={panel.id}
+                aria-selected={panel.id === defaultPanel ? "true" : "false"}
+                aria-controls={`panel-${panel.id}`}
+                id={`tab-${panel.id}`}
+                tabindex={panel.id === defaultPanel ? 0 : -1}
+              >
+                {panel.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="unit-toggle" role="radiogroup" aria-label="長さの単位">
+        <button
+          type="button"
+          role="radio"
+          class="unit-btn is-active"
+          data-unit="cm"
+          tabindex="0"
+          aria-checked="true">cm</button
+        >
+        <button
+          type="button"
+          role="radio"
+          class="unit-btn"
+          data-unit="inch"
+          tabindex="-1"
+          aria-checked="false">インチ</button
+        >
+      </div>
+    </div>
+
+    <div class="chart-wrap show-cm" id="ja-size-chart-wrap">
+      {
+        panels.map((panel) => (
+          <div
+            class={`panel${panel.id === defaultPanel ? " is-active" : ""}`}
+            data-panel={panel.id}
+            role="tabpanel"
+            tabindex="0"
+            id={`panel-${panel.id}`}
+            aria-labelledby={`tab-${panel.id}`}
+            hidden={panel.id !== defaultPanel}
+          >
+            {panel.intro && <p class="panel-intro">{panel.intro}</p>}
+            {panel.tables.map((table) => (
+              <div class="table-block">
+                {table.caption && (
+                  <h3 class="table-caption">{table.caption}</h3>
+                )}
+                <div class="table-scroll">
+                  <table
+                    class="size-table"
+                    aria-label={table.caption ?? panel.label}
+                  >
+                    <thead>
+                      <tr>
+                        <th scope="col" class="sticky-col">
+                          {table.sizeHeader ?? "測るところ"}
+                        </th>
+                        {table.sizes.map((size) => (
+                          <th scope="col">{size}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {table.rows.map((row) => (
+                        <tr>
+                          <th scope="row" class="sticky-col row-label">
+                            {row.label}
+                          </th>
+                          {row.cells.map((cell) => (
+                            <td
+                              data-unavailable={cell.cm === null || undefined}
+                              aria-describedby={
+                                cell.cm === null
+                                  ? "size-source-note"
+                                  : undefined
+                              }
+                            >
+                              <span class="unit-cm">
+                                {cell.cm ?? unavailableValue}
+                              </span>
+                              <span class="unit-inch">
+                                {cell.inch ?? unavailableValue}
+                              </span>
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div slot="content">
+    <h2>胸囲と身幅はどう違う？</h2>
+    <p>
+      胸囲は、胸のいちばんふくらんでいるところをぐるりと一周測った長さです。身幅は、セーターを平らに置き、片方の脇下から反対側の脇下まで測った幅です。
+    </p>
+    <p>
+      前身頃と後ろ身頃が同じ幅のセーターなら、身幅が50cmで、仕上がりの胸囲は約100cmです。手持ちのセーターで着心地のいいものがあれば、引っ張らずに平らに置いて測ってみましょう。
+    </p>
+
+    <h2>セーターにどのくらいゆとりを持たせる？</h2>
+    <p>
+      仕上がりの胸囲から着る人の胸囲を引いた差が、胸回りのゆとりです。たとえば体の胸囲が91.5cmで、仕上がりの胸囲が101.5cmなら、ゆとりは10cmです。編み方に載っている仕上がり寸法には、すでにゆとりが含まれています。
+    </p>
+    <p>
+      CYCの目安では、体にぴったり沿うセーターは胸囲より5〜10cm小さめに編みます。これがマイナスのゆとりです。体の胸囲と同じ寸法なら、ゆとりはゼロです。
+    </p>
+    <p>
+      仕上がりが体の胸囲より大きければ、プラスのゆとりがあります。標準的なセーターで5〜10cm、ゆったりしたものは10〜15cm、オーバーサイズなら15cm以上が目安です。帽子や靴下、ゴム編みで体に沿わせる部分は、作品ごとの指定を確認してください。
+    </p>
+
+    <h2>体のどこを測る？</h2>
+    <p>
+      肩の力を抜いて立ち、メジャーを体に沿わせます。きつく締めず、胸囲やウエスト、ヒップを測るときは、背中側でもメジャーが水平になっているか確かめます。
+    </p>
+    <h3>ウエストとヒップ</h3>
+    <p>
+      ウエストは胴のいちばん細いところを一周測ります。位置がわかりにくければ、体を少し横に倒したときに折れ曲がるところが目安です。ヒップはお尻のいちばんふくらんでいるところを一周測ります。
+    </p>
+    <h3>肩幅と背中の長さ</h3>
+    <p>
+      肩幅は、背中側で左右の肩先をまっすぐ結んだ長さです。背丈は、首の後ろの付け根にある出っ張った骨から、背中の中央を通ってウエストまで測ります。男性の表だけは、同じところからヒップの位置まで測ります。作品の寸法図でも、どこまでの長さか確認しましょう。
+    </p>
+    <h3>脇下から手首までの長さと、ゆき丈</h3>
+    <p>
+      脇下から手首までは、ひじを少し曲げて腕の内側を測ります。袖丈を決める参考にする体の寸法です。ゆき丈は腕を伸ばし、首の後ろの付け根の中央から肩先を通って手首まで測ります。どちらも手首までですが、測り始める位置が違います。
+    </p>
+    <h3>二の腕の周囲と袖ぐりの深さ</h3>
+    <p>
+      腕を自然に下ろし、二の腕のいちばん太いところを一周測ります。袖ぐりの深さは、肩先から脇の下の高さまで、垂直に測った長さです。
+    </p>
+
+    <h2>帽子、靴下、手袋を編むときの測り方</h2>
+    <p>
+      <strong>帽子</strong
+      >は、額から後頭部にメジャーを回して頭囲を測ります。帽子の仕上がり寸法は、編み地の伸びや好みのかぶり心地に合わせて選びます。
+    </p>
+    <p>
+      <strong>靴下</strong
+      >は、足を床につけ、かかとのいちばん後ろから最も長い指の先までを測ります。これが足長です。表のUSサイズは参考で、日本の靴のサイズへの換算には使えません。靴下は足長だけで決めず、足回りなど編み方で指定された寸法も測りましょう。
+    </p>
+    <p>
+      <strong>ミトンや手袋</strong
+      >は、利き手の指の付け根のすぐ下にメジャーを回し、親指を含めずに手のひらの周囲を測ります。
+    </p>
+
+    <h2>2つのサイズで迷ったら</h2>
+    <p>
+      たとえば胸囲はM、ヒップはLに近いときは、寸法図で裾がどこまで来るかを見ます。腰までの短いセーターと、お尻のいちばんふくらんだところまで届くロングカーディガンでは、必要な裾幅が違います。細めの袖なら、二の腕にゆとりがあるかも確かめましょう。
+    </p>
+    <p>
+      サイズを一つ上げたり下げたりする前に、模様や糸の素材によって編み地がどれくらい伸び、どう体に沿うかも見てみましょう。<a
+        href="/ja/articles/swatch-no-amikata/">スワッチを編んで</a
+      >洗い、乾かしてから<a href="/ja/articles/gauge-no-hakarikata/"
+        >ゲージを測ります</a
+      >。同じ200目の身頃でも、<a href="/ja/articles/gauge-to-wa/"
+        >ゲージによって胸まわりのゆとりがどれくらい変わるか</a
+      >を比べてみましょう。
+    </p>
+    <p>
+      サイズが決まったら、<a href={pathFor(routes.tool.yarnEstimator, "ja")}
+        >毛糸の使用量の目安</a
+      >で、仕上がり寸法が近い作品にどのくらいの糸を使うか比べられます。<a
+        href="/ja/articles/sweater-no-tamasuu/">セーターに必要な毛糸の量</a
+      >では、同じ作品のS、M、XLで仕上がりの胸囲や着丈、玉数がどう変わるかを見てみましょう。
+    </p>
+
+    <p>
+      仕上がりの胸囲から目数を出すには、<a
+        href="/ja/articles/amimono-no-keisan/"
+        >身頃を96cmと112cmで編む場合の計算例</a
+      >を参考にしてください。
+    </p>
+    <h2>サイズ表の出典と数値について</h2>
+    <p>
+      Craft Yarn Councilの<a
+        href="https://www.craftyarncouncil.com/standards/body-sizing"
+        >体の測り方とゆとりの目安</a
+      >と、<a href="https://www.craftyarncouncil.com/standards/baby-size-chart"
+        >ベビー</a
+      >、<a href="https://www.craftyarncouncil.com/standards/child-youth-sizes"
+        >子どもとジュニア</a
+      >、<a href="https://www.craftyarncouncil.com/standards/woman-size">女性</a
+      >、<a href="https://www.craftyarncouncil.com/standards/man-size">男性</a
+      >、<a
+        href="https://www.craftyarncouncil.com/standards/head-circumference-chart"
+        >頭囲</a
+      >、<a href="https://www.craftyarncouncil.com/standards/foot-size-charts"
+        >足</a
+      >、<a href="https://www.craftyarncouncil.com/standards/hand-size-charts"
+        >手</a
+      >の各サイズ表をもとにしています。
+    </p>
+    <p>
+      ウェブ版と記載が異なる2点は、<a
+        href="https://media.craftyarncouncil.com/sites/default/files/images/standards/CYC_YarnStandards-2018-11-06.pdf"
+        >CYCの資料（PDF）</a
+      >の17〜18ページに合わせました。女性の5XLの二の腕の周囲は19.5インチ、男性の背中の長さは首の付け根からヒップまでです。「数値未確認」の6か所は、換算や推測で補っていません。
+    </p>
+  </div>
+</LocalizedToolPage>
+
+<style>
+  .chart-controls .tab-scroller {
+    overflow: visible;
+  }
+
+  .chart-controls .tabs {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  [data-size-chart] .panel-intro {
+    font-style: normal;
+  }
+
+  @media (min-width: 601px) {
+    #ja-size-chart-wrap .size-table {
+      min-width: 0;
+    }
+
+    #ja-size-chart-wrap .sticky-col {
+      min-width: 8em;
+      white-space: normal;
+    }
+
+    #ja-size-chart-wrap td {
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 600px) {
+    #ja-size-chart-wrap .size-table :is(th, td) {
+      padding-inline: 5px;
+    }
+
+    #ja-size-chart-wrap .size-table :is(th, td):first-child {
+      width: 45%;
+    }
+
+    #ja-size-chart-wrap .size-table :is(th, td):not(:first-child) {
+      width: 55%;
+    }
+
+    #ja-size-chart-wrap .unit-inch {
+      word-break: keep-all;
+    }
+  }
+</style>

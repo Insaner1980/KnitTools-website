@@ -18,9 +18,13 @@ describe("article table plugin", () => {
   });
 
   it("maps each status word to its kind", () => {
+    assert.deepEqual(pillOf(statusCellChildren([text("Free")])), [
+      "plan-badge",
+      "is-free",
+    ]);
     assert.deepEqual(pillOf(statusCellChildren([text("Pro")])), [
-      "status-pill",
-      "is-paid",
+      "plan-badge",
+      "is-pro",
     ]);
     assert.deepEqual(pillOf(statusCellChildren([text("Paid, on iOS")])), [
       "status-pill",
@@ -39,6 +43,7 @@ describe("article table plugin", () => {
   it("leaves ordinary words and rich cells alone", () => {
     assert.equal(statusCellChildren([text("Nothing")]), null);
     assert.equal(statusCellChildren([text("Professional")]), null);
+    assert.equal(statusCellChildren([text("Free with ads")]), null);
     assert.equal(statusCellChildren([text("Noted")]), null);
     assert.equal(
       statusCellChildren([

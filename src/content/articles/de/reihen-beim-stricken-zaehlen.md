@@ -2,7 +2,7 @@
 title: "Reihen beim Stricken zählen"
 description: "Sieben Methoden zum Zählen von Reihen und Runden: fertige Reihen, Rapporte und Abnahmen auseinanderhalten und nach einer Pause wieder einsteigen."
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 category: app-tools
 categoryOrder: 2
 tags:
@@ -74,7 +74,7 @@ Angenommen, du nimmst in Reihe 15, 25, 35 und 45 ab: zuerst in 15, dann noch dre
 
 Ein Protokoll der Arbeitszeiten kann die Zählung ergänzen. Es zeigt App-Nutzung und eingegebenen Fortschritt, beweist aber nicht, dass jede Reihe gestrickt und jeder Tastendruck richtig war.
 
-Die KnitTools-App wird für Android entwickelt: mit manuellem Tippen zum Zählen, Rückgängig für unterstützte letzte Änderungen des Hauptzählers, zusätzlichen Projektzählern und Erfassung der Arbeitszeiten. Rückgängig ändert den Zahlenstand, nicht das Gestrick. Daraus folgt weder, dass unabhängige Zähler gemeinsam weiterlaufen, noch, dass Erinnerungen enthalten sind.
+In KnitTools für Android zählst du Reihen oder Runden per Fingertipp. Schon in der kostenlosen Version kannst du den letzten Tipp rückgängig machen, den Zählerverlauf ansehen und die Zeit messen. Mit Pro kannst du weitere Zähler anlegen und Erinnerungen für bestimmte Reihen einrichten, die in der App erscheinen.
 
 ## 7. Kombinationen
 

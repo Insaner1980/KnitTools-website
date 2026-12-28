@@ -6,7 +6,7 @@ import PageLayout from "../layouts/PageLayout.astro";
 import "../styles/listing.css";
 import "../styles/pattern-card.css";
 import type { ToolKey } from "../i18n/tools";
-import { TOOL_CARDS } from "../lib/toolCards";
+import ToolIllustration from "./ToolIllustration.astro";
 
 interface ToolIndexCard {
   tag: string;
@@ -57,7 +57,7 @@ const cards = tools.map((tool) => {
   );
   if (!position)
     throw new Error(`Unknown tool card position: ${tool.className}`);
-  return { ...tool, ...TOOL_CARDS[POSITION_TO_TOOL[position]] };
+  return { ...tool, key: POSITION_TO_TOOL[position] };
 });
 ---
 
@@ -104,9 +104,9 @@ const cards = tools.map((tool) => {
           <a
             href={tool.href}
             class:list={["pattern-card", tool.className]}
-            style={`--card: url('${tool.image}'); --line: ${tool.line}`}
             data-reveal="scale"
           >
+            <ToolIllustration tool={tool.key} />
             <span class="pc-tag">{tool.tag}</span>
             <h2 class="pc-title">{tool.title}</h2>
             <p class="pc-text">{tool.description}</p>
@@ -142,27 +142,32 @@ const cards = tools.map((tool) => {
     --tilt: 1.1deg;
   }
 
-  /* Aihetunniste painettuna värinauhaan kuin arkistokortin otsikkoliuskaan.
-     Nauha on kuvissa noin 4–17 %:n korkeudella, joten teksti keskitetään 10,5 %:iin.
-     Vähintään 18,7 px lihavoituna, jotta vaalea teksti nauhalla on suurta
-     tekstiä kontrastivaatimuksissa. */
+  /* Preserve the final angles previously resolved by GSAP in reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .tools-grid .pattern-card {
+      rotate: none;
+      translate: none;
+    }
+
+    .tools-grid .pattern-card:nth-child(odd) {
+      transform: rotate(-0.99986deg);
+    }
+
+    .tools-grid .pattern-card:nth-child(even) {
+      transform: rotate(1.10014deg);
+    }
+  }
+
   .pc-tag {
     position: absolute;
     left: 7%;
-    top: 10.5%;
-    translate: 0 -50%;
+    top: 2cqi;
     color: var(--tool-block-ink);
-    font: 700 max(1.17rem, 4.4cqi) / 1 var(--font-label);
+    font: 700 max(1rem, 4.4cqi) / 9cqi var(--font-label);
   }
 
   .tools-grid .pc-title {
-    margin: 0;
-    overflow-wrap: anywhere;
     hyphens: auto;
-  }
-
-  .tools-grid .pc-text {
-    margin: 0;
   }
 
   @media (max-width: 700px) {

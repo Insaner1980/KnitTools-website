@@ -2,7 +2,7 @@
 title: "Følge med på strikketid og tempo"
 description: "Følg strikketid med stoppeklokke, notater eller en prosjektapp. Beregn sammenlignbart tempo og skill målt arbeidstid fra anslag for når plagget blir ferdig."
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 category: app-tools
 categoryOrder: 7
 tags:
@@ -58,7 +58,9 @@ En prosjektapp kan samle tidtaking og telling. Sjekk hva den lagrer og hva du m�
 
 KnitTools utvikles med arbeidsøkter ved [pinne- og omgangstelleren](/no/artikler/holde-styr-pa-pinner-og-omganger/). I den nåværende implementasjonen starter du økten selv, registrerer tellerendringer mens du arbeider, og stopper før du velger å lagre eller forkaste oppsummeringen. Historikken beholder dato, varighet og tellerens start- og sluttverdi sammen med prosjektet. Tellertrykk starter ikke tidtaking eller oppdager aktiv strikking.
 
-For å utelate en pause avslutter og lagrer du økten og starter en ny når du fortsetter. En lagret økt kan slettes fra historikken, men historikken er ikke en generell redigerer for tidsoppføringer. Behold en rettet tidsnotis separat hvis start eller stopp ble glemt. Insights bruker lagrede økter til samlet tid og minutter per pinne eller omgang. Tallene bygger på registreringene, ikke uavhengig observert strikking. Ikke anta at alle diagrammer inngår i gratisnivået.
+Vil du holde en pause utenfor tidsmålingen, avslutter og lagrer du økten. Start en ny når du fortsetter. Du kan slette en lagret økt fra historikken. Hvis du glemte å starte eller stoppe klokken, kan du notere den korrigerte tiden separat.
+
+Både gratisversjonen og Pro viser registrert tid per prosjekt. Insights viser også minutter per rad når du har telt rader i alle de valgte øktene og antallet rader har økt totalt. Hvis utvalget omfatter omganger, repetisjoner eller eldre økter uten lagret enhet, kan du filtrere etter prosjekt eller tidsrom. Med Pro får du aktivitetsdiagrammer og ser hvor mange dager på rad du har strikket.
 
 ## Hva dataene faktisk forteller
 

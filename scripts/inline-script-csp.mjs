@@ -95,11 +95,24 @@ export default function inlineScriptCsp() {
     hooks: {
       "astro:build:done": async ({ dir }) => {
         const root = fileURLToPath(dir);
+        // The hashed client module names are only known after bundling.
+        const assets = await readdir(join(root, "_assets"));
+        const motion = assets.find((name) => /^motion\.[\w-]+\.js$/.test(name));
+        const reveal = assets.find((name) =>
+          /^revealAnimations\.[\w-]+\.js$/.test(name),
+        );
         for (const file of await readdir(root, { recursive: true })) {
           if (!file.endsWith(".html")) continue;
           const path = join(root, file);
           const html = await readFile(path, "utf8");
-          const secured = hashInlineScripts(html);
+          let secured = hashInlineScripts(html);
+          const usesReveal = html.includes("data-reveal-ready");
+          if (motion && (usesReveal || file === "index.html")) {
+            let links = `<link rel="modulepreload" href="/_assets/${motion}">`;
+            if (usesReveal && reveal)
+              links += `<link rel="modulepreload" href="/_assets/${reveal}" media="(prefers-reduced-motion: no-preference)">`;
+            secured = secured.replace("</head>", links + "</head>");
+          }
           if (secured !== html) await writeFile(path, secured);
         }
       },

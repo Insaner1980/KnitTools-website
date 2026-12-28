@@ -1,0 +1,33 @@
+html:lang(ja) {
+  --font-display: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --serif: var(--font-display);
+  line-break: strict;
+}
+
+html:lang(ja) main :is(h1, h2, h3, summary) {
+  word-break: auto-phrase;
+  text-wrap: balance;
+  line-height: 1.4;
+}
+
+html:lang(ja) main h1,
+html:lang(ja) .article .article-header h1 {
+  font-size: clamp(1.875rem, 5vw, 3.5rem);
+  font-weight: 700;
+}
+
+html:lang(ja) .article-nav .pill-link {
+  font-size: 1rem;
+}
+
+html:lang(ja) .article-table-scroll td {
+  min-width: 6.25em;
+}
+
+html:lang(ja) .article-faq summary {
+  overflow-wrap: anywhere;
+}
+
+html:lang(ja) .tool-hero h1 {
+  clear: both;
+}

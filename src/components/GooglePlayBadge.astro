@@ -37,8 +37,8 @@ const released =
   >
     <img
       src={`/images/badges/google-play-badge-${lang}.png`}
-      width="478"
-      height="142"
+      width={lang === "ja" ? 270 : 478}
+      height={lang === "ja" ? 80 : 142}
       alt={t("getItOnGooglePlay")}
       loading="lazy"
       decoding="async"

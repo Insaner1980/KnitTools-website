@@ -1,0 +1,300 @@
+---
+import LocalizedToolPage from "../LocalizedToolPage.astro";
+import WpiIdentifier from "../WpiIdentifier.astro";
+import { pathFor, routes } from "../../i18n/routes";
+import { YARN_WEIGHT_BASE_ROWS } from "../../lib/toolReferenceData";
+
+const title = "毛糸の太さの比較表";
+const description =
+  "中細や並太に近い海外の毛糸を探せます。DKやWorstedなどの呼び方、ゲージ、棒針の太さを比較できます。ラベルのない糸は1インチあたりの巻き数（WPI）から太さを調べられます。";
+
+const yarnWeightCopy = [
+  {
+    name: "Lace",
+    regional: "極細",
+    uses: "透かし編みのショール、ドイリー",
+  },
+  {
+    name: "Super Fine",
+    regional: "合細〜中細（Fingering、Sock）",
+    uses: "靴下、ベビー服、薄手のショールやセーター",
+  },
+  {
+    name: "Fine",
+    regional: "合太（Sport）",
+    uses: "軽い羽織りもの、ベビー服、手袋",
+  },
+  {
+    name: "Light",
+    regional: "合太〜並太（DK、8-ply）",
+    uses: "セーター、帽子、マフラー、赤ちゃんのおくるみ",
+  },
+  {
+    name: "Medium",
+    regional: "並太（Worsted、Aran）",
+    uses: "セーター、帽子、ミトン、ブランケット",
+  },
+  {
+    name: "Bulky",
+    regional: "極太（Chunky）",
+    uses: "厚手のセーター、マフラー、ブランケット",
+  },
+  {
+    name: "Super Bulky",
+    regional: "超極太（Super Chunky）",
+    uses: "厚手のブランケット、ネックウォーマー、ざっくり編む小物",
+  },
+  {
+    name: "Jumbo",
+    regional: "超極太の中でも特に太い糸",
+    uses: "腕編みの大判ブランケット、編み目を大きく見せたい作品",
+  },
+] as const;
+
+const rows = YARN_WEIGHT_BASE_ROWS.map((row, index) => ({
+  ...yarnWeightCopy[index],
+  symbol: row.symbol,
+  regionalFull: row.regionalFull,
+  gauge: row.gaugeStitches.startsWith("≤")
+    ? `${row.gaugeStitches.slice(1)}目以下`
+    : `${row.gaugeStitches.replace("-", "〜")}目`,
+  mm: row.needleRangeMm.endsWith("+")
+    ? `${row.needleRangeMm.slice(0, -1)}mm以上`
+    : `${row.needleRangeMm.replace("-", "〜")}mm`,
+  us: row.needleRangeUs.replace("-", "〜").replace("+", "以上"),
+  wpi: row.wpi.replace("-", "〜"),
+}));
+
+const faqs = [
+  {
+    q: "いろいろな作品に使いやすい糸はどの太さですか？",
+    a: "セーターや帽子、マフラー、ブランケットなら、まずはDKやWorstedに近い糸を探してみましょう。編みたい作品が決まっていれば、指定ゲージに合い、好みの風合いに仕上がる糸を選びます。",
+  },
+  {
+    q: "指定糸と太さが違う糸でも編めますか？",
+    a: "編めますが、仕上がり寸法や編み地の落ち感、針の太さ、必要な糸の量が変わることがあります。作品と同じ模様で試し編みをして、作品と同じ方法で洗って乾かし、ゲージと風合いを確かめましょう。糸の量は玉数よりも全長で比べます。元の目数だけでは、替えた糸が何m必要かはわかりません。",
+  },
+  {
+    q: "英語の編み方にある「held double」とは？",
+    a: "糸を2本引き揃えて、1本の糸のように編むことです。たとえばFingeringを2本取りにすると、DKを1本で編んだときに近い厚みになることがあります。素材や撚り、糸のふくらみによっても変わるので、試し編みで確かめてください。",
+  },
+  {
+    q: "同じ並太でも、見た目の太さが違うのはなぜですか？",
+    a: "並太と呼ばれる糸の太さには幅があります。素材や撚り方、糸の構造で見え方が変わり、水通しでふっくらする糸もあります。スワッチを洗って乾かしてから、編み目の大きさや厚みを比べてみましょう。",
+  },
+];
+---
+
+<LocalizedToolPage
+  lang="ja"
+  variant="olive"
+  title={title}
+  description={description}
+  canonicalPath={pathFor(routes.tool.yarnWeightChart, "ja")}
+  alternates={routes.tool.yarnWeightChart}
+  intro="「DK」と書いてあったら、日本の糸ではどのくらいの太さ？ 合太から並太あたりの糸を手に取って、ラベルの標準ゲージと編み方にある指定ゲージを比べてみましょう。"
+  schemaName={title}
+  schemaDescription={description}
+  faqs={faqs}
+>
+  <div slot="tool">
+    <p>
+      日本の呼び方は目安です。同じ並太でもメーカーや糸によって太さが違います。気になる区分を開くと、メリヤス編みのゲージや棒針の太さ、1インチあたりの巻き数（WPI）がわかります。
+    </p>
+    <div id="weight-filter" hidden>
+      <label for="weight-search">糸の太さの名前やCYCの番号で検索</label>
+      <input
+        type="search"
+        id="weight-search"
+        class="search-input"
+        aria-controls="weight-list"
+        placeholder="例　中細、DK、CYC 3"
+        autocomplete="off"
+      />
+      <p class="sr-only" id="weight-status" role="status"></p>
+    </div>
+    <div class="cat-list" id="weight-list">
+      {
+        rows.map((row) => (
+          <details
+            class="cat-card"
+            data-number={row.symbol}
+            data-names={`${row.name} ${row.regional} ${row.regionalFull}`}
+          >
+            <summary class="cat-summary">
+              <span class="cat-heading" lang="en">
+                <span>CYC {row.symbol}</span>
+                <span class="cat-name">{row.name}</span>
+              </span>
+              <span class="cat-regional">{row.regional}</span>
+              <span class="cat-toggle" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <div class="cat-body">
+              <dl class="cat-details">
+                <div class="cat-row">
+                  <dt>海外の表記例</dt>
+                  <dd lang="en">{row.regionalFull}</dd>
+                </div>
+                <div class="cat-row">
+                  <dt>ゲージの目安</dt>
+                  <dd>メリヤス編みで4インチ（約10cm）あたり{row.gauge}</dd>
+                </div>
+                <div class="cat-row">
+                  <dt>棒針の太さの目安</dt>
+                  <dd>
+                    {row.mm}（US {row.us}）
+                  </dd>
+                </div>
+                <div class="cat-row">
+                  <dt>1インチの巻き数</dt>
+                  <dd>{row.wpi}WPI</dd>
+                </div>
+                <div class="cat-row">
+                  <dt>作品例</dt>
+                  <dd>{row.uses}</dd>
+                </div>
+              </dl>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+    <p>
+      この表と下のWPIの判定には、Craft Yarn
+      Council（CYC）の従来の8区分を使っています。1〜4WPIはすべて7番のJumboです。<a
+        href="https://www.craftyarncouncil.com/standards/yarn-weight-system"
+        >現在の9区分の表</a
+      >では、3〜4WPIが7番のJumbo、2WPI以下が8番のGiantです。
+    </p>
+    <WpiIdentifier lang="ja" />
+  </div>
+
+  <div slot="content">
+    <h2>海外の毛糸のラベルの読み方</h2>
+    <p>
+      「Yarn
+      weight」は糸の太さを表します。たとえば同じ50gの毛糸でも、中細と極太では糸の長さが違います。1玉の重さや長さのどちらか一方だけで、太さは決められません。SockやBabyも用途を示すことがあるので、ゲージの欄も見てみましょう。数字や記号の意味は<a
+        href="/ja/articles/keito-no-raberu-no-yomikata/">毛糸のラベルの読み方</a
+      >で確認できます。
+    </p>
+
+    <h3>4-plyは4本撚りのこと？</h3>
+    <p>
+      plyは撚り合わせた糸の本数を指す言葉ですが、イギリスやオーストラリアの編み方では、4-plyがFingeringに近い太さを指すこともあります。細い糸の4本撚りより、太い糸の2本撚りのほうが太くなることもあります。古い編み方なら、当時の指定糸とゲージを手がかりにしましょう。
+    </p>
+
+    <h3>DK、Light Worsted、8-plyはどれも同じ太さ？</h3>
+    <p>
+      イギリスのDK（Double Knitting）に近い太さを、アメリカではLight
+      Worsted、オーストラリアやニュージーランドでは8-plyと呼ぶことがあります。どれも表の3番が目安です。Sportと5-plyも近い太さです。Chunkyはイギリスでは5番を指すことが多く、アメリカではもっと太い糸にも使われます。
+    </p>
+
+    <h3>WorstedとAranを選ぶとき</h3>
+    <p>
+      どちらも4番ですが、Aranのほうが少し太めのことがあります。Aran指定のセーターを細めのWorstedで編むと、指定のゲージに合わせても編み地がゆるくなるかもしれません。試し編みをしたら、編み地を手に取って、透け具合や落ち感も確かめましょう。
+    </p>
+    <p>
+      <a href="/ja/articles/daiyou-ito-no-erabikata/">代用糸の選び方</a
+      >では、スワッチのどこを見ればよいかを紹介しています。指定と違うゲージで編むなら、<a
+        href="/ja/articles/futosa-no-chigau-keito/"
+        >目数と段数を計算し直します</a
+      >。
+    </p>
+
+    <h2>1インチに12回巻けたら、どの糸に近い？</h2>
+    <p>
+      <a
+        href="https://www.craftyarncouncil.com/standards/how-measure-wraps-inch-wpi"
+        >CYCの測り方</a
+      >で12回なら、12WPIです。Fine、Light、Mediumの3つが候補に残ります。巻き数の範囲が重なっているためです。WPIは編む前の糸の巻き数で、ゲージは編んだ後の目数や段数です。
+    </p>
+    <p>
+      毛足の長いモヘアや平たいテープヤーンは、巻き方で数字が変わりやすい糸です。ふんわりした糸は巻くとつぶれやすく、撚りのしっかりした綿糸は同じ巻き数でも重みのある編み地になることがあります。太さにむらのある手紡ぎ糸は、場所を変えて何度か測り、平均を取ります。
+    </p>
+    <p>
+      太さの見当がついたら、<a href="/ja/articles/raberu-no-nai-keito/"
+        >ラベルのない毛糸の調べ方</a
+      >を参考に、試し編みで手ざわりや洗った後の変化を確かめましょう。
+    </p>
+
+    <h2>編みたいものに合わせて棒針を選ぶ</h2>
+    <p>
+      表目や裏目の練習には、針にかかった目を見分けやすい糸が向いています。<a
+        href="/ja/articles/hajimete-no-keito-erabi/">初めての毛糸選び</a
+      >では、太さのほかに色や毛足、糸のまとまりにも注目します。
+    </p>
+    <p>
+      細い糸は靴下や細かな編み込み模様に向き、太い糸なら大きなブランケットも早く編み進められます。暖かさや重さ、模様の見え方は、素材や撚り、編み方、ゲージによっても変わります。
+    </p>
+    <p>
+      同じWorstedの糸でも、ミトンを目の詰まった編み地にしたいなら4.5mm、マフラーをやわらかく仕上げたいなら5.5mmの針で試してみましょう。透かし編みでは、模様を開かせるために太めの針を使うこともあります。手元の針に号数しか書いていないときは、<a
+        href={pathFor(routes.tool.needleSizeChart, "ja")}
+        >棒針の号数と太さの対応表</a
+      >で直径を調べられます。
+    </p>
+    <p>
+      海外の編み方でよく使う4インチは、正確には10.16cmです。<a
+        href="/ja/articles/gauge-no-hakarikata/">ゲージを測る</a
+      >ときは、編み方の説明で指定された幅に何目入るかを数えます。糸や針を替えたら、<a
+        href={pathFor(routes.tool.castOnCalculator, "ja")}>作り目の計算</a
+      >で必要な目数を求め、買い足す前に<a
+        href={pathFor(routes.tool.yarnEstimator, "ja")}>毛糸の使用量の目安</a
+      >で同じ種類の作品にどれくらいの糸を使うか比べてみましょう。必要な長さがわかれば、使いたい糸の長さに合わせて<a
+        href="/ja/articles/keito-no-tamasuu/">買う玉数を計算</a
+      >できます。
+    </p>
+    <p>
+      同じ100gでも糸の長さが違うときは、<a
+        href="/ja/articles/amimono-no-keisan/">600mに必要な玉数の違い</a
+      >を見てみましょう。
+    </p>
+  </div>
+</LocalizedToolPage>
+
+<script>
+  const filter = document.getElementById("weight-filter");
+  const search = document.querySelector<HTMLInputElement>("#weight-search");
+  const rows = document.querySelectorAll<HTMLDetailsElement>(
+    "#weight-list details",
+  );
+  const status = document.getElementById("weight-status");
+
+  if (filter && search && status) {
+    filter.hidden = false;
+    search.addEventListener("input", () => {
+      const query = search.value
+        .normalize("NFKC")
+        .trim()
+        .toLowerCase()
+        .replace(/(\d)\s*ply$/, "$1-ply");
+      const number = /^(?:cyc\s*)?(\d+)$/.exec(query);
+      let count = 0;
+      for (const row of rows) {
+        row.hidden = number
+          ? row.dataset.number !== number[1]
+          : !row.dataset.names?.toLowerCase().includes(query);
+        if (!row.hidden) count++;
+      }
+      status.className = count ? "sr-only" : "no-results";
+      status.textContent = count
+        ? `${count}区分を表示しています。`
+        : "該当する区分がありません。別の名前で探すか、入力を消して一覧に戻ってください。";
+    });
+  }
+</script>
+
+<style>
+  #weight-list .cat-summary {
+    padding-inline-end: 8px;
+    justify-content: space-between;
+    row-gap: 4px;
+  }
+
+  @media (max-width: 768px) {
+    .cat-regional {
+      order: 1;
+    }
+  }
+</style>

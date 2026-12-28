@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
 import test from "node:test";
+import { SITE_URL } from "../src/i18n/config.ts";
+import { routes } from "../src/i18n/routes.ts";
 
 import {
   buildReleaseGate,
@@ -124,4 +127,78 @@ test("buildReleaseGateMarkdown summarizes pass state and pending live warnings",
   assert.match(markdown, /Status: pass/);
   assert.match(markdown, /Ready for batch deploy: yes/);
   assert.match(markdown, /Deploy-pending live issues: 1/);
+});
+
+test("only the explicit localization release accepts the 306 planned URLs", () => {
+  const langs = ["ja", "ko", "es", "it", "pt-BR", "pt"];
+  const groups = [
+    routes.toolsIndex,
+    routes.articlesIndex,
+    ...Object.values(routes.tool),
+    ...Object.values(routes.category),
+  ];
+  const additions = langs
+    .flatMap((lang) => [
+      ...groups.map((group) => group[lang]),
+      ...readdirSync(`src/content/articles/${lang}`)
+        .filter((name) => name.endsWith(".md"))
+        .map((name) => routes.articlesIndex[lang] + name.slice(0, -3) + "/"),
+    ])
+    .map((route) => SITE_URL + route);
+  const input = {
+    localSeo: {
+      summary: { errors: 0, warnings: 0, pagesScanned: 718, sitemapUrls: 717 },
+    },
+    liveSeo: {
+      summary: { errors: 0, warnings: 0, pagesScanned: 411, sitemapUrls: 411 },
+    },
+    urlParity: {
+      addedLocally: additions,
+      removedFromLocal: [],
+      errors: 0,
+      warnings: 0,
+      siteUrl: SITE_URL,
+      liveCount: 411,
+      localCount: 717,
+      shared: 411,
+    },
+  };
+  assert.equal(buildReleaseGate(input).status, "block");
+  const release = { ...input, localizationRelease: true };
+  const passed = buildReleaseGate(release);
+  assert.equal(passed.status, "pass");
+  assert.equal(passed.summary.urlParity.addedLocally, 306);
+  assert.match(buildReleaseGateMarkdown(passed), /Localization release/);
+
+  const other = SITE_URL + "/ja/articles/unplanned/";
+  for (const change of [
+    { addedLocally: [] },
+    { addedLocally: additions.slice(1) },
+    { addedLocally: [...additions, other] },
+    { addedLocally: [other, ...additions.slice(1)] },
+    { addedLocally: [additions[1], ...additions.slice(1)] },
+    { removedFromLocal: [SITE_URL + "/about/"] },
+    { shared: 410 },
+    { warnings: 1 },
+  ]) {
+    const result = buildReleaseGate({
+      ...release,
+      urlParity: { ...input.urlParity, ...change },
+    });
+    assert.equal(result.status, "block");
+  }
+  assert.equal(
+    buildReleaseGate({
+      ...release,
+      localSeo: { summary: { ...input.localSeo.summary, warnings: 1 } },
+    }).status,
+    "block",
+  );
+  assert.equal(
+    buildReleaseGate({
+      ...release,
+      liveSeo: { summary: { ...input.liveSeo.summary, errors: 1 } },
+    }).status,
+    "block",
+  );
 });

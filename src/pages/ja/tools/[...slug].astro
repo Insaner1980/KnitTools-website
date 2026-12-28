@@ -1,0 +1,103 @@
+---
+import ToolsIndexPage from "../../../components/ToolsIndexPage.astro";
+import "../../../styles/japanese.css";
+import JapaneseCastOnPage from "../../../components/japanese-tools/JapaneseCastOnPage.astro";
+import JapaneseYarnEstimatorPage from "../../../components/japanese-tools/JapaneseYarnEstimatorPage.astro";
+import JapaneseYarnWeightChartPage from "../../../components/japanese-tools/JapaneseYarnWeightChartPage.astro";
+import JapaneseNeedleSizeChartPage from "../../../components/japanese-tools/JapaneseNeedleSizeChartPage.astro";
+import JapaneseKnittingSizeChartsPage from "../../../components/japanese-tools/JapaneseKnittingSizeChartsPage.astro";
+import JapaneseKnittingAbbreviationsPage from "../../../components/japanese-tools/JapaneseKnittingAbbreviationsPage.astro";
+import { routes, pathFor } from "../../../i18n/routes";
+import { getToolLinks, toolRouteToRestSlug } from "../../../i18n/tools";
+
+export function getStaticPaths() {
+  const index = routes.toolsIndex.ja;
+  return [
+    { params: { slug: undefined }, props: { page: "index" } },
+    ...getToolLinks("ja").map(({ key, href }) => ({
+      params: { slug: toolRouteToRestSlug(index, href) },
+      props: { page: key },
+    })),
+  ];
+}
+
+const pageComponents = {
+  castOnCalculator: JapaneseCastOnPage,
+  yarnEstimator: JapaneseYarnEstimatorPage,
+  yarnWeightChart: JapaneseYarnWeightChartPage,
+  needleSizeChart: JapaneseNeedleSizeChartPage,
+  knittingSizeCharts: JapaneseKnittingSizeChartsPage,
+  knittingAbbreviations: JapaneseKnittingAbbreviationsPage,
+};
+const Page = pageComponents[Astro.props.page as keyof typeof pageComponents];
+const intro =
+  "試し編みで測ったゲージから作り目の数を計算できます。サイズ選びの目安や毛糸の太さと使用量、棒針の号数、英文パターンに出てくる略語も調べられます。";
+const tools = [
+  {
+    tag: "目数",
+    title: "作り目の計算",
+    description: "10cmあたりの目数と仕上がり幅から、何目作るかを計算します。",
+    href: pathFor(routes.tool.castOnCalculator, "ja"),
+    className: "variant-rust card-top-left",
+  },
+  {
+    tag: "糸の長さ",
+    title: "毛糸の使用量の目安",
+    description:
+      "作品とサイズを選ぶと、指定糸が何m必要か、仕上がり寸法やゲージとあわせて確認できます。",
+    href: pathFor(routes.tool.yarnEstimator, "ja"),
+    className: "variant-ochre card-top-right",
+  },
+  {
+    tag: "糸の太さ",
+    title: "毛糸の太さの比較表",
+    description:
+      "海外の毛糸の表記と日本の呼び方を比べられます。ラベルのない糸は、1インチあたりの巻き数から太さの目安がわかります。",
+    href: pathFor(routes.tool.yarnWeightChart, "ja"),
+    className: "variant-olive card-bl1",
+  },
+  {
+    tag: "編み針",
+    title: "棒針の号数と太さの対応表",
+    description:
+      "棒針の直径（mm）をもとに、日本の号数とアメリカやイギリスのサイズを比べられます。",
+    href: pathFor(routes.tool.needleSizeChart, "ja"),
+    className: "variant-teal card-br1",
+  },
+  {
+    tag: "サイズ選び",
+    title: "編み物のサイズ表",
+    description:
+      "赤ちゃんから大人までの体の寸法を調べられます。セーターのゆとりの決め方や、帽子や靴下を編むときの測り方も紹介します。",
+    href: pathFor(routes.tool.knittingSizeCharts, "ja"),
+    className: "variant-rose card-bl2",
+  },
+  {
+    tag: "英文パターン",
+    title: "棒針編みの略語",
+    description:
+      "k2togやsskなどの略語を、英語でも日本語でも検索できます。針の入れ方や目を減らす向きも確認できます。",
+    href: pathFor(routes.tool.knittingAbbreviations, "ja"),
+    className: "variant-brown card-br2",
+  },
+];
+---
+
+{
+  Astro.props.page === "index" ? (
+    <ToolsIndexPage
+      lang="ja"
+      title="編み物ツール｜作り目の計算、毛糸の太さと使用量、棒針の号数、サイズ表、略語"
+      description={intro}
+      canonicalPath={pathFor(routes.toolsIndex, "ja")}
+      alternates={routes.toolsIndex}
+      collectionName="編み物ツール"
+      collectionDescription={intro}
+      heading="編み物ツール"
+      intro={intro}
+      tools={tools}
+    />
+  ) : (
+    <Page />
+  )
+}

@@ -4,7 +4,7 @@ description: "Suis ton temps de tricot avec un chronomètre, des notes ou une ap
 category: "app-tools"
 categoryOrder: 7
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 tags:
   [
     "temps de tricot",
@@ -57,7 +57,9 @@ Une application de projet peut réunir chronométrage et comptage. Vérifie ce q
 
 KnitTools est en cours de développement avec des séances de travail près du [compteur de rangs](/fr/articles/suivre-les-rangs-au-tricot/). Dans l'implémentation actuelle, tu démarres toi-même la séance, modifies le compteur pendant le travail, puis arrêtes la séance pour enregistrer ou abandonner le récapitulatif. L'historique garde la date, la durée et les valeurs initiale et finale du compteur avec le projet. Les appuis ne lancent pas le chronométrage et ne détectent pas le tricot actif.
 
-Pour exclure une pause, termine et enregistre la séance, puis démarre une nouvelle séance à ton retour. Une séance enregistrée peut être supprimée de l'historique ; celui-ci n'est pas un éditeur général de durées. Garde une note corrigée séparée si tu as oublié le démarrage ou l'arrêt. Insights utilise les séances enregistrées pour les totaux de temps et les minutes par rang ou tour. Ces valeurs reposent sur les saisies, pas sur une observation indépendante du tricot. Ne suppose pas que tous les graphiques font partie de l'offre gratuite.
+Pour exclure une pause, termine et enregistre la séance, puis démarre une nouvelle séance à ton retour. Tu peux supprimer une séance enregistrée dans l’historique. Si tu as oublié de démarrer ou d’arrêter le chronomètre, note la durée corrigée à part.
+
+La version gratuite et la version Pro affichent le temps enregistré par projet. Insights indique aussi le nombre de minutes par rang si tu as compté des rangs pendant toutes les séances sélectionnées et que le nombre de rangs a augmenté sur l’ensemble de la période. Si la sélection comprend des tours, des répétitions ou des séances sans unité enregistrée, essaie de filtrer par projet ou par période. Les graphiques d’activité et le suivi des jours consécutifs de tricot font partie de la version Pro.
 
 ## Ce que les données disent vraiment
 

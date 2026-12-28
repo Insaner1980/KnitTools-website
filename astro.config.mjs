@@ -30,7 +30,15 @@ export default defineConfig({
   trailingSlash: "always",
   build: {
     assets: "_assets",
-    inlineStylesheets: "always",
+    inlineStylesheets: "auto",
+  },
+  vite: {
+    build: {
+      // Only the homepage uses this sheet. Keep shared styles cacheable.
+      assetsInlineLimit(file, content) {
+        if (file.endsWith(".css") && content.includes("body.home")) return true;
+      },
+    },
   },
   markdown: {
     // Astron oletuskäsittelijä Sätteri; artikkelien FAQ-osio avautuviksi

@@ -5,7 +5,7 @@ description: "Six knitting apps and Ravelry compared: counters, PDF patterns, Ra
 category: "app-tools"
 categoryOrder: 1
 publishDate: "2026-05-01"
-updatedDate: 2026-11-28
+updatedDate: 2026-12-22
 tags:
   - "best knitting apps"
   - "knitting app comparison"
@@ -16,7 +16,7 @@ tags:
 
 There's no single best knitting app. A counter you can tap with your elbow is all you need for a plain sweater body, and it gets frustrating fast on a lace chart. Below are six apps and Ravelry, each described by what it does well, so you can match one to your projects and the phone in your bag.
 
-A note on who wrote this: knittoolsapp.com is made by Finnvek, the developer of KnitTools, and KnitTools is one of the apps here. Every app is described from its own store listing and website, and where another app does something better, the comparison says so. Details were checked on November 28, 2026. Apps change often, so look at the listing again before you pay.
+Finnvek makes both this website and KnitTools. We updated the KnitTools details on December 22, 2026, while the app was in closed testing. We checked the other apps’ websites and store listings on November 28, 2026. Check the latest listing before you pay.
 
 ## Quick picks
 
@@ -54,13 +54,15 @@ A note on who wrote this: knittoolsapp.com is made by Finnvek, the developer of 
 
 ## KnitTools
 
-[KnitTools](/) is an Android app for knitting and crochet projects. Everything is stored on your phone, so projects, counters and saved patterns keep working in a cabin with no signal.
+[KnitTools](/) is an Android app for knitting and crochet projects. Projects, counters and saved PDFs work offline. You need a connection to browse the Ravelry website inside the app and download pattern PDFs.
 
-The free version has the row and round counter with undo and history, a PDF pattern viewer with a reading line, Ravelry sign-in for saving pattern PDFs, four calculators (gauge, cast-on, increases and decreases, yarn), a reference library of needles, sizes, symbols and abbreviations, one active project, and twelve interface languages.
+Free lets you keep one project active at a time and retain finished projects. You can count rows or rounds, undo a tap, check your history and save your next step. The PDF reader has a reading line, bookmarks and markup. You also get four calculators, a reference library and yarn tracking by project. The next version adds Japanese and Korean, bringing the app to 14 languages.
 
-Pro adds unlimited projects, project notes, extra counters for repeats, shaping and row sections, in-app row reminders, progress photos linked to your count, project stats and streaks, a home-screen counter widget, a yarn library, turning photos of paper patterns into a PDF, and pasting a written instruction into a calculator. It's a one-time purchase with a 14-day free trial that needs no card. See [current pricing](/#pricing).
+Free and Pro both show time by project and completed projects. If all the sessions you select use rows and you made net progress, you can also see [minutes per row](/articles/track-knitting-time/). Pro adds activity charts, a completion timeline and streaks.
 
-The limits are real, too. KnitTools is Android only, and there's no cloud sync between devices: you make a backup file yourself and choose where to keep it. No voice control, no watch app. The instruction paste understands common English phrasings, not every way a pattern can be written.
+Pro also lets you keep multiple projects active, add notes and extra counters, set in-app row reminders and save progress photos with your count. It includes a home-screen counter widget, a yarn library and a way to turn photos of paper patterns into a PDF. You can start a 14-day trial without a card. It ends without a charge. [Pro is a one-time purchase](/#pricing).
+
+KnitTools is Android only. There’s no voice control, watch app or automatic sync between devices. To move your projects, save a backup file and restore it on the new phone. Restoring replaces the project data already there.
 
 ## knitCompanion
 

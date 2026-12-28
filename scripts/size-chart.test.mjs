@@ -26,6 +26,7 @@ const pages = {
   de: "src/pages/de/werkzeuge/groessentabellen-stricken.astro",
   fr: "src/pages/fr/outils/tableaux-tailles-tricot.astro",
   nl: "src/components/dutch-tools/DutchKnittingSizeChartsPage.astro",
+  ja: "src/components/japanese-tools/JapaneseKnittingSizeChartsPage.astro",
 };
 const expected = [
   [
@@ -174,6 +175,7 @@ const unavailableLabels = {
   de: "Kein verifizierter Quellenwert",
   fr: "Aucune valeur de source vérifiée",
   nl: "Geen geverifieerde bronwaarde",
+  ja: "数値未確認",
 };
 const hipLabels = [
   "Back Hip Length",
@@ -184,6 +186,7 @@ const hipLabels = [
   "Rückenlänge bis Hüfte",
   "Longueur dos jusqu’aux hanches",
   "Ruglengte tot heup",
+  "首の付け根からヒップ",
 ];
 const normalize = (s) =>
   s
@@ -250,14 +253,16 @@ for (const [languageIndex, [lang, path]] of Object.entries(pages).entries()) {
         table.rows.forEach((row, ri) => {
           for (const [ui, unit] of ["cm", "inch"].entries()) {
             assert.deepEqual(
-              row.cells.map((c) => normalize(c[unit])),
-              expected[ti][ri][ui]
-                .split(";")
-                .map((value, ci) =>
-                  unavailable.has(ti + "/" + ri + "/" + ci)
-                    ? unavailableLabels[lang]
-                    : normalize(value),
-                ),
+              row.cells.map((c) =>
+                lang === "ja" ? c[unit] : normalize(c[unit]),
+              ),
+              expected[ti][ri][ui].split(";").map((value, ci) => {
+                if (unavailable.has(ti + "/" + ri + "/" + ci))
+                  return unavailableLabels[lang];
+                if (lang === "ja")
+                  return `${value.replace("–", "〜")}${unit === "cm" ? "cm" : "インチ"}`;
+                return normalize(value);
+              }),
               ti + "/" + ri + "/" + unit,
             );
           }
@@ -268,7 +273,7 @@ for (const [languageIndex, [lang, path]] of Object.entries(pages).entries()) {
                 false,
                 "withdrawn values must not retain obsolete warning markers",
               );
-              if (lang !== "en")
+              if (lang !== "en" && lang !== "ja")
                 assert.doesNotMatch(
                   cell[unit],
                   /\d\.\d/,

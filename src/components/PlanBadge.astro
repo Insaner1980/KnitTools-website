@@ -1,0 +1,9 @@
+---
+interface Props {
+  plan: "Free" | "Pro";
+}
+
+const { plan } = Astro.props;
+---
+
+<span class={`plan-badge is-${plan.toLowerCase()}`}>{plan}</span>

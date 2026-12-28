@@ -1,0 +1,84 @@
+---
+import LocalizedToolPage from "../LocalizedToolPage.astro";
+import YarnEstimator from "../YarnEstimator.astro";
+import { pathFor, routes } from "../../i18n/routes";
+import { yarnReferenceCopy } from "../../i18n/yarnReference";
+
+const copy = yarnReferenceCopy.ja;
+const title = "毛糸の使用量の目安";
+const faqs = [
+  { q: copy.methodTitle, a: copy.method },
+  { q: copy.adviceTitle, a: copy.advice },
+];
+---
+
+<LocalizedToolPage
+  lang="ja"
+  wide={false}
+  variant="ochre"
+  title={title}
+  description={copy.description}
+  canonicalPath={pathFor(routes.tool.yarnEstimator, "ja")}
+  alternates={routes.tool.yarnEstimator}
+  intro={copy.intro}
+  schemaName={title}
+  schemaDescription={copy.description}
+  faqs={faqs}
+>
+  <div slot="tool">
+    <YarnEstimator lang="ja" />
+  </div>
+  <div slot="content">
+    <h2>750mの毛糸は何玉分？</h2>
+    <p>
+      たとえば、セーターの「Novice
+      Sweater」でXSを選ぶと、750メートルと表示されます。指定糸のKosは1玉50gで150m。編み方にある250gは5玉分なので、150m
+      × 5で750mです。
+    </p>
+    <p>
+      <a href="/ja/articles/keito-no-sozai/">毛糸の素材</a
+      >や糸の作りによって、同じ重さでも1玉の長さは変わります。750m用意するのに、1玉100gで300mの糸なら、750
+      ÷
+      300で2.5玉分。玉単位で買うなら、切り上げて3玉です。色を替えて編むときは、色ごとに計算しましょう。同じ色番号でも染めたときのロットによって色合いが少し違うことがあるので、<a
+        href="/ja/articles/keito-no-raberu-no-yomikata/">毛糸のラベル</a
+      >を見てロット番号もそろえます。
+    </p>
+    <p>
+      <a href="/ja/articles/daiyou-ito-no-erabikata/">代用糸を選んだ後</a
+      >や、使いかけの糸が何m残っているか知りたいときは、<a
+        href="/ja/articles/keito-no-tamasuu/">必要な玉数の計算方法</a
+      >を参考にしてください。
+    </p>
+    <h2>ほかの作品と比べるときは</h2>
+    <p>
+      セーターなら、まず胸囲と着丈が編みたいものに近いサイズを探します。着る人の胸囲にどのくらいゆとりを足すか迷ったら、<a
+        href={pathFor(routes.tool.knittingSizeCharts, "ja")}>編み物のサイズ表</a
+      >を参考にしてください。着丈は脇下から測る作品と、後ろ衿ぐりから測る作品があるので、寸法の説明も読んでください。手元の糸で<a
+        href="/ja/articles/gauge-no-hakarikata/">ゲージを測る</a
+      >ときは、指定の編み地と同じ編み方で試します。<a
+        href="/ja/articles/gauge-ga-awanai/">指定のゲージと違うとき</a
+      >は、糸を買い足す前に、今の目数で編んだら何cmになるか計算してみましょう。<a
+        href="/ja/articles/futosa-no-chigau-keito/">糸の太さを変える場合</a
+      >は、目数の増減だけで糸の量を決めないようにします。
+    </p>
+    <p>
+      元の編み方と照らし合わせられるように、サイズ名や糸ごとの分量は元の表記で載せています。子ども用の「mo」は月齢、「yrs」は年齢です。「in」はインチ、「yd」はヤードを表します。単位を切り替えると、上に大きく表示される糸の長さだけが変わります。
+    </p>
+    <p>
+      着丈を変えたいときは、<a href="/ja/articles/sweater-no-tamasuu/"
+        >セーターの両袖の分を残して身頃を長くする方法</a
+      >を参考にしてください。ひざ掛けの幅や長さを自分で決めたいときは、<a
+        href="/ja/articles/blanket-no-tamasuu/"
+        >ブランケットの面積から必要な糸の量を見積もる方法</a
+      >が使えます。
+    </p>
+    <p>
+      糸を替えるときは、<a href="/ja/articles/amimono-no-keisan/"
+        >1玉の長さが違う糸で玉数を計算する例</a
+      >も参考になります。手持ちの糸を記録したいときは、<a
+        href="/ja/articles/amimono-apuri-no-erabikata/">糸を管理できるアプリ</a
+      >もあります。
+    </p>
+    <p>{copy.limitations}</p>
+  </div>
+</LocalizedToolPage>

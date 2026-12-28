@@ -5,9 +5,8 @@
 //    vierittyy ilman reunaväliä, jotta paikallaan pysyvä ensimmäinen sarake
 //    pysähtyy aivan reunaan. ArticleLayoutin skripti antaa vierittyvälle
 //    osalle nimen ja näppäimistökohdistuksen.
-// 2. Taulukon solu, joka alkaa tilasanalla ("Yes", "No", "Pro", "Paid",
-//    "Not listed"), saa sanasta tilapillerin. Sanan jälkeinen tarkennus
-//    siirtyy pillerin alle omaksi pieneksi rivikseen:
+// 2. Plan names use the site-wide Free and Pro labels. Other status words
+//    get a status pill. Extra detail goes on the next line.
 //      "Yes, with reading line" → [Yes] / with reading line
 //    Muuten solu pysyy ennallaan. Markdown ei muutu.
 // Käännöksiä varten tilasanat lisätään STATUS_WORDS-listaan.
@@ -16,7 +15,8 @@
 export const STATUS_WORDS = [
   ["Not listed", "unknown"],
   ["Yes", "yes"],
-  ["Pro", "paid"],
+  ["Free", "free"],
+  ["Pro", "pro"],
   ["Paid", "paid"],
   ["No", "no"],
 ];
@@ -53,10 +53,14 @@ export function statusCellChildren(children) {
   if (!match) return null;
 
   const word = match[1];
+  const kind = KIND_BY_WORD.get(word);
   const rest = text.slice(match[0].length).trim();
   const pill = el(
     "span",
-    ["status-pill", `is-${KIND_BY_WORD.get(word)}`],
+    [
+      kind === "free" || kind === "pro" ? "plan-badge" : "status-pill",
+      `is-${kind}`,
+    ],
     [{ type: "text", value: word }],
   );
   return rest

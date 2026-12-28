@@ -20,6 +20,7 @@ const pages = {
   de: "src/pages/de/werkzeuge/garnstaerken-tabelle.astro",
   fr: "src/pages/fr/outils/epaisseurs-de-fil.astro",
   nl: "src/components/dutch-tools/DutchYarnWeightChartPage.astro",
+  ja: "src/components/japanese-tools/JapaneseYarnWeightChartPage.astro",
 };
 const source = readFileSync("src/components/WpiIdentifier.astro", "utf8");
 const scriptBlockPattern =
@@ -165,9 +166,13 @@ const boundaries = [
   [40, [0]],
 ];
 
-for (const [lang, path] of Object.entries(pages)) {
+for (const lang of [...Object.keys(pages), "ko", "es", "it", "pt-BR", "pt"]) {
   test(`${lang}: every WPI boundary, overlap and gap in the actual input handler`, () => {
     const tool = mount(lang);
+    if (["ja", "ko", "es", "it", "pt-BR", "pt"].includes(lang)) {
+      assert.equal(tool.enter("3").match(/Jumbo/g)?.length, 1);
+      assert.match(tool.enter("10"), /Worsted\/Aran/);
+    }
     for (const [value, expected] of boundaries) {
       const text = tool.enter(String(value));
       assert.deepEqual(
@@ -180,7 +185,11 @@ for (const [lang, path] of Object.entries(pages)) {
       );
       assert.equal(tool.attributes.has("aria-invalid"), false);
     }
-    assert.ok(tool.enter("4.5").startsWith(lang === "en" ? "4.5" : "4,5"));
+    assert.ok(
+      tool
+        .enter("4.5")
+        .startsWith(["en", "ja", "ko"].includes(lang) ? "4.5" : "4,5"),
+    );
   });
 
   test(`${lang}: comma and dot decimals keep the same numeric value`, () => {
@@ -221,7 +230,8 @@ for (const [lang, path] of Object.entries(pages)) {
     assert.equal(tool.attributes.has("aria-invalid"), false);
     assert.match(tool.enter("1e1"), /CYC 4/);
   });
-
+}
+for (const [lang, path] of Object.entries(pages)) {
   test(`${lang}: page rows and WPI feedback use consistent category names and units`, () => {
     const page = readFileSync(path, "utf8");
     const pageDeclarations = page.match(
@@ -229,13 +239,17 @@ for (const [lang, path] of Object.entries(pages)) {
     )[0];
     const rows = evaluate(
       `${pageDeclarations}\n${lang === "en" ? "categories" : "rows"};`,
-      { getEnglishYarnWeightCategories, getLocalizedYarnWeightRows },
+      {
+        getEnglishYarnWeightCategories,
+        getLocalizedYarnWeightRows,
+        YARN_WEIGHT_BASE_ROWS,
+      },
     );
     const tool = mount(lang);
     assert.equal(rows.length, 8);
     for (let index = 0; index < 8; index++) {
       assert.equal(
-        lang === "en" ? rows[index].name : rows[index][1],
+        rows[index].name ?? rows[index][1],
         tool.categories[index].name,
       );
     }
@@ -244,13 +258,35 @@ for (const [lang, path] of Object.entries(pages)) {
       page,
       /craftyarncouncil\.com\/standards\/how-measure-wraps-inch-wpi/,
     );
-    if (lang !== "en") {
+    if (lang === "ja") {
+      assert.equal(rows[0].mm, "1.5〜2.25mm");
+      assert.equal(rows[0].us, "000〜1");
+      assert.equal(rows[7].mm, "12.75mm以上");
+      assert.equal(rows[7].gauge, "6目以下");
+      assert.match(page, /4インチ（約10cm）あたり/);
+      assert.match(page, /<WpiIdentifier lang="ja"/);
+    } else if (lang !== "en") {
       assert.match(rows[0][4], /1,5-2,25 mm/);
       assert.ok(!/\d\.\d/.test(rows.map((row) => row[4]).join(" ")));
       assert.match(rows[0][3], /4 (in|tum|tommer|Zoll|pouces|inch)/);
     }
   });
 }
+
+test("ja: full-width counts, overlaps and gap feedback", () => {
+  const tool = mount("ja");
+  assert.match(
+    tool.enter("１０"),
+    /^10WPIなら、太さの目安はMedium（CYC 4、Worsted\/Aran）です。/,
+  );
+  assert.match(
+    tool.enter("１２"),
+    /^12WPIに当てはまるのはFine（CYC 2）、Light（CYC 3）、Medium（CYC 4）です。/,
+  );
+  assert.equal(tool.enter("４．５"), `4.5WPI${tool.copy.between}`);
+  assert.equal(tool.enter("４０．１"), tool.copy.invalid);
+  assert.equal(tool.enter("１２，５"), tool.enter("12.5"));
+});
 
 test("decimal input preserves comma characters for the handler", () => {
   assert.match(source, /type="text"/);
