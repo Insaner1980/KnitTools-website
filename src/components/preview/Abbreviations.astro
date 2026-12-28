@@ -1,0 +1,264 @@
+---
+import { previewCopy, type PreviewLang } from "../../i18n/preview";
+import { getAbbreviationSearchTerms } from "../../lib/toolSearch";
+interface Props {
+  lang: PreviewLang;
+  title: string;
+}
+const { lang, title } = Astro.props;
+const copy = previewCopy[lang].glossary;
+const categoryLabels = copy.categories;
+const terms = [
+  { abbr: "CO", english: "Cast on", categories: ["cast-on-bind-off"] },
+  {
+    abbr: "BO",
+    english: "Bind off (US) / Cast off (UK)",
+    categories: ["cast-on-bind-off"],
+  },
+  { abbr: "k", english: "Knit", categories: ["general"] },
+  { abbr: "p", english: "Purl", categories: ["general"] },
+  { abbr: "st(s)", english: "Stitch / Stitches", categories: ["general"] },
+  { abbr: "RS", english: "Right side", categories: ["general"] },
+  { abbr: "WS", english: "Wrong side", categories: ["general"] },
+  { abbr: "rep", english: "Repeat", categories: ["general"] },
+  { abbr: "beg", english: "Beginning", categories: ["general"] },
+  { abbr: "rem", english: "Remaining", categories: ["general"] },
+  { abbr: "cont", english: "Continue", categories: ["general"] },
+  { abbr: "alt", english: "Alternate", categories: ["general"] },
+  { abbr: "approx", english: "Approximately", categories: ["general"] },
+  { abbr: "tbl", english: "Through back loop", categories: ["general"] },
+  { abbr: "wyif", english: "With yarn in front", categories: ["general"] },
+  { abbr: "wyib", english: "With yarn in back", categories: ["general"] },
+  { abbr: "sl", english: "Slip", categories: ["general"] },
+  { abbr: "sl st", english: "Slip stitch", categories: ["general"] },
+  { abbr: "pm", english: "Place marker", categories: ["general"] },
+  { abbr: "sm", english: "Slip marker", categories: ["general"] },
+  { abbr: "MC", english: "Main color", categories: ["general"] },
+  { abbr: "CC", english: "Contrast color", categories: ["general"] },
+  {
+    abbr: "dpn(s)",
+    english: "Double-pointed needle(s)",
+    categories: ["general"],
+  },
+  { abbr: "cn", english: "Cable needle", categories: ["general"] },
+  { abbr: "rnd(s)", english: "Round / Rounds", categories: ["general"] },
+  { abbr: "M1", english: "Make one", categories: ["increases"] },
+  { abbr: "M1L", english: "Make one left", categories: ["increases"] },
+  { abbr: "M1R", english: "Make one right", categories: ["increases"] },
+  { abbr: "kfb", english: "Knit front and back", categories: ["increases"] },
+  { abbr: "pfb", english: "Purl front and back", categories: ["increases"] },
+  { abbr: "yo", english: "Yarn over", categories: ["increases", "lace"] },
+  { abbr: "inc", english: "Increase", categories: ["increases"] },
+  {
+    abbr: "k2tog",
+    english: "Knit two together",
+    categories: ["decreases", "lace"],
+  },
+  { abbr: "p2tog", english: "Purl two together", categories: ["decreases"] },
+  {
+    abbr: "ssk",
+    english: "Slip, slip, knit",
+    categories: ["decreases", "lace"],
+  },
+  {
+    abbr: "skp",
+    english: "Slip, knit, pass slipped stitch over",
+    categories: ["decreases"],
+  },
+  {
+    abbr: "sk2p",
+    english: "Slip one, knit two together, pass slipped stitch over",
+    categories: ["decreases", "lace"],
+  },
+  {
+    abbr: "s2kp",
+    english: "Slip two together, knit one, pass both slipped stitches over",
+    categories: ["decreases"],
+  },
+  {
+    abbr: "CDD",
+    english: "Centered double decrease",
+    categories: ["decreases"],
+  },
+  {
+    abbr: "psso",
+    english: "Pass slipped stitch over",
+    categories: ["decreases"],
+  },
+  { abbr: "dec", english: "Decrease", categories: ["decreases"] },
+  { abbr: "C4F", english: "Cable four front", categories: ["cables"] },
+  { abbr: "C4B", english: "Cable four back", categories: ["cables"] },
+  { abbr: "C6F", english: "Cable six front", categories: ["cables"] },
+  { abbr: "C6B", english: "Cable six back", categories: ["cables"] },
+  { abbr: "T2F", english: "Twist two front", categories: ["cables"] },
+  { abbr: "T2B", english: "Twist two back", categories: ["cables"] },
+  {
+    abbr: "St st",
+    english: "Stockinette stitch (US) / Stocking stitch (UK)",
+    categories: ["stitch-patterns"],
+  },
+  { abbr: "g st", english: "Garter stitch", categories: ["stitch-patterns"] },
+  {
+    abbr: "rev St st",
+    english: "Reverse stockinette stitch",
+    categories: ["stitch-patterns"],
+  },
+  { abbr: "rib", english: "Ribbing", categories: ["stitch-patterns"] },
+  { abbr: "moss st", english: "Moss stitch", categories: ["stitch-patterns"] },
+  { abbr: "seed st", english: "Seed stitch", categories: ["stitch-patterns"] },
+  { abbr: "MB", english: "Make bobble", categories: ["stitch-patterns"] },
+] as const;
+const abbreviations = terms.map((item) => ({
+  ...item,
+  ...copy.entries[item.abbr],
+}));
+---
+
+<div class="abbr-wrapper">
+  <p>{copy.note}</p>
+  <div id="abbr-controls" hidden>
+    <label for="abbr-search">{copy.label}</label>
+    <input
+      type="search"
+      id="abbr-search"
+      class="search-input"
+      aria-controls="abbr-list"
+      placeholder={copy.example}
+      autocomplete="off"
+    />
+    <div class="category-filters" role="group" aria-label={copy.filters}>
+      {
+        Object.entries(categoryLabels).map(([key, label]) => (
+          <button
+            type="button"
+            class:list={["cat-btn", { "is-active": key === "all" }]}
+            data-cat={key}
+            aria-controls="abbr-list"
+            aria-pressed={key === "all" ? "true" : "false"}
+          >
+            {label}
+          </button>
+        ))
+      }
+    </div>
+    <p
+      id="abbr-status"
+      class="sr-only"
+      role="status"
+      data-count={copy.count}
+      data-empty={copy.empty}
+    >
+    </p>
+  </div>
+  <ul class="abbr-list" id="abbr-list" aria-label={title}>
+    {
+      abbreviations.map((item) => (
+        <li
+          class="abbr-row"
+          data-abbr={item.abbr.toLowerCase()}
+          data-cats={item.categories.join(" ")}
+          data-search={[
+            getAbbreviationSearchTerms(item.abbr),
+            item.term,
+            ...item.categories.map((cat) => categoryLabels[cat]),
+          ].join(" ")}
+        >
+          <span class="abbr-term" lang="en">
+            {item.abbr}
+          </span>
+          <strong>{item.term}</strong>
+          <span class="abbr-english" lang="en">
+            {item.english}
+          </span>
+          <span class="abbr-def">{item.action}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  const controls = document.getElementById("abbr-controls");
+  const input = document.querySelector<HTMLInputElement>("#abbr-search");
+  const status = document.getElementById("abbr-status");
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    "#abbr-controls .cat-btn",
+  );
+  const rows = Array.from(
+    document.querySelectorAll<HTMLLIElement>("#abbr-list li"),
+  );
+
+  if (controls && input && status) {
+    let category = "all";
+    const applyFilters = () => {
+      const query = input.value
+        .normalize("NFKC")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+      // Single-letter instructions and plural forms take priority over partial matches.
+      const exact = rows.find(
+        ({ dataset: { abbr } }) =>
+          abbr === query ||
+          abbr === `${query}(s)` ||
+          abbr?.replace("(s)", "s") === query,
+      );
+      let count = 0;
+      for (const row of rows) {
+        const inCategory =
+          category === "all" || row.dataset.cats?.split(" ").includes(category);
+        const matches = exact
+          ? row === exact
+          : `${row.dataset.search} ${row.textContent}`
+              .toLowerCase()
+              .includes(query);
+        row.hidden = !inCategory || !matches;
+        if (!row.hidden) count++;
+      }
+      status.className = count ? "sr-only" : "no-results";
+      status.textContent = count
+        ? `${status.dataset.count}: ${count}`
+        : (status.dataset.empty ?? "");
+    };
+
+    controls.hidden = false;
+    input.addEventListener("input", applyFilters);
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        category = button.dataset.cat!;
+        buttons.forEach((item) => {
+          item.classList.toggle("is-active", item === button);
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        applyFilters();
+      });
+    });
+  }
+</script>
+
+<style>
+  #abbr-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    column-gap: 24px;
+  }
+
+  #abbr-list .abbr-row {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 4px 12px;
+    padding-inline-end: 0;
+  }
+
+  #abbr-list .abbr-row[hidden] {
+    display: none;
+  }
+
+  .abbr-english,
+  .abbr-def {
+    grid-column: 1 / -1;
+  }
+
+  .abbr-english {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+</style>

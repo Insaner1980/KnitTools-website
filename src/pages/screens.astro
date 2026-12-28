@@ -1,100 +1,89 @@
 ---
 import PillLink from "../components/PillLink.astro";
+import PlanBadge from "../components/PlanBadge.astro";
 import PageLayout from "../layouts/PageLayout.astro";
+import { videoUrl } from "../lib/videoUrl";
 
-// Sovelluksen näkymät Pixel 9 -kuvakaappauksina. Pienet kuvat ovat WebP-muodossa,
-// ja täysikokoinen PNG avautuu katseluikkunaan (tai omaan välilehteen ilman JS:ää).
 const screens = [
   {
     file: "knittools-project-list",
-    name: "project list",
-    alt: "A list of projects with the last row or round saved for each one.",
     title: "Project list",
-    text: "See your active projects and where you left off.",
-  },
-  {
-    file: "knittools-project-details",
-    name: "project details",
-    alt: "A cardigan project with the last row saved for its right sleeve.",
-    title: "Project details",
-    text: "Return to the part of a project you last worked on.",
+    alt: "Striped Socks at row 36 of 60, with Nordic Sweater, Crochet Basket and Cable Beanie also in progress.",
+    free: "One active project.",
+    pro: "Unlimited active projects.",
   },
   {
     file: "knittools-row-counter",
-    name: "row counter",
-    alt: "Dark-mode row counter showing 86 of 164 rows on a cardigan sleeve.",
     title: "Row counter",
-    text: "Keep your place between knitting sessions.",
+    alt: "The Nordic Sweater counter shows 90 rows done and 50 left, with buttons to add, subtract or undo.",
+    free: "Count each row and undo an extra tap.",
   },
   {
     file: "knittools-crochet-round-counter",
-    name: "round counter",
-    alt: "Round counter for a crochet bag.",
-    title: "Round counter",
-    text: "Count rounds on a crochet project.",
+    title: "Crochet rounds",
+    alt: "The Crochet Basket counter in dark mode shows round 46 of 72.",
+    free: "Track rounds as you crochet, even in dark mode.",
+  },
+  {
+    file: "knittools-next-step",
+    title: "Next step",
+    alt: "A note under row 90 reads “Start the left sleeve”.",
+    free: "Leave a note for the next time you open your project.",
+  },
+  {
+    file: "knittools-lost-count",
+    title: "Counter history",
+    alt: "A photo at row 84 and two later taps explain why the counter now reads 86.",
+    free: "Review recent changes and correct your count.",
+    pro: "Save photos with your count.",
   },
   {
     file: "knittools-pdf-pattern-reader",
-    name: "pattern reader",
-    alt: "The Forest Cardigan PDF with a reading line and a row counter.",
     title: "Pattern reader",
-    text: "Keep a reading guide on the line you’re working on.",
+    alt: "An orange reading line marks row 86 on the Nordic Sweater colourwork chart.",
+    free: "Let the reading line move with your counter.",
   },
   {
     file: "knittools-pdf-pattern-markup",
-    name: "pattern markup",
-    alt: "A PDF open with pen, highlighter and eraser tools.",
     title: "Pattern markup",
-    text: "Highlight a size or mark a change directly on your PDF.",
+    alt: "Size M is highlighted and checked in a PDF measurement table.",
+    free: "Highlight your size and add marks directly to the PDF.",
+  },
+  {
+    file: "knittools-c2c-crochet",
+    title: "Corner-to-corner crochet",
+    alt: "A diagonal guide crosses the Sunset Blanket chart.",
+    free: "Follow a C2C chart diagonally, one row at a time.",
+  },
+  {
+    file: "knittools-progress-photos",
+    title: "Progress photos",
+    alt: "Two photos of the same patchwork blanket at counts 132 and 78.",
+    pro: "Save photos with your count to see how your work has grown.",
   },
   {
     file: "knittools-yarn-library",
-    name: "yarn stash",
-    alt: "The KnitTools yarn library with colours, skein counts and project names.",
-    title: "Yarn stash",
-    text: "Build a yarn library with Pro and see which projects use each yarn.",
-  },
-  {
-    file: "knittools-yarn-details",
-    name: "yarn details",
-    alt: "Details for a terracotta linen yarn linked to a bag project.",
-    title: "Yarn details",
-    text: "Record a yarn’s dye lot, weight and length per skein on a Pro yarn card.",
-  },
-  {
-    file: "knittools-project-yarn",
-    name: "project yarn",
-    alt: "Forest Moss and Natural Cream yarns linked to the same project.",
-    title: "Project yarn",
-    text: "Check which colours you set aside for a project.",
+    title: "Yarn library",
+    alt: "Three yarns with their colours, dye lots, skein counts and linked projects.",
+    pro: "Keep track of your stash and the projects that use it.",
   },
   {
     file: "knittools-cast-on-calculator",
-    name: "cast-on calculator",
-    alt: "Cast-on calculator with fields for width, gauge and stitch repeat.",
     title: "Cast-on calculator",
-    text: "Use your gauge to work out how many stitches to cast on.",
+    alt: "The calculator shows 102 stitches for 50 cm, including two edge stitches.",
+    free: "Use your gauge and stitch repeat to work out how many stitches to cast on.",
   },
   {
     file: "knittools-yarn-estimator",
-    name: "yarn estimator",
-    alt: "Yarn estimator with fields for the total length and length per skein.",
     title: "Yarn estimator",
-    text: "Work out how many skeins to buy.",
+    alt: "The estimator shows six 225-metre skeins for a project that needs 1,200 metres.",
+    free: "Find out how many whole skeins to buy.",
   },
   {
     file: "knittools-knitting-time-insights",
-    name: "making time",
-    alt: "A daily bar chart of time spent knitting and crocheting.",
-    title: "Making time",
-    text: "Look back at your making time with Pro.",
-  },
-  {
-    file: "knittools-project-time",
-    name: "time by project",
-    alt: "Time totals for individual projects in the Insights view.",
-    title: "Time by project",
-    text: "See how you divided your time between projects with Pro.",
+    title: "Weekly activity",
+    alt: "A dark-mode chart shows 11 hours and 23 minutes across seven days.",
+    pro: "Compare your knitting and crochet time day by day with the activity chart.",
   },
 ];
 ---
@@ -102,21 +91,35 @@ const screens = [
 <PageLayout
   title="KnitTools App Screens"
   browserTitle="KnitTools App Screens: Counter, Patterns, Yarn and Stats"
-  description="See the KnitTools Android app screen by screen: project list, row and round counters, pattern reader, yarn stash, calculators and making-time stats."
+  description="Watch a 42-second tour of KnitTools for Android or explore 13 screens, from row and round counters to PDF markup, yarn and project photos."
   canonicalPath="/screens/"
 >
   <div class="screens-main">
     <p class="back"><PillLink href="/#inside" label="Back to the app" /></p>
-    <h1>App <em>screens</em></h1>
-    <p class="intro">Select a screen to see it at full size.</p>
+    <div class="screens-heading">
+      <div>
+        <h1>App <em>screens</em></h1>
+        <p class="intro">Select a screen to see it at full size.</p>
+      </div>
+      <a
+        class="watch-tour"
+        href={videoUrl("/media/screens/knittools-tour.mp4")}
+        aria-haspopup="dialog"
+      >
+        <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true">
+          <path fill="currentColor" d="M2 1v18l15-9z"></path>
+        </svg>
+        Watch the 42-second tour
+      </a>
+    </div>
     <div class="screens-grid">
       {
         screens.map((screen, index) => (
           <figure>
             <a
               class="shot"
-              href={`/media/screens/${screen.file}.png`}
-              aria-label={`Enlarge ${screen.name} screenshot`}
+              href={`/media/screens/${screen.file}-full.webp`}
+              aria-label={`Enlarge screenshot of ${screen.title}`}
               aria-haspopup="dialog"
               data-shot
             >
@@ -124,13 +127,22 @@ const screens = [
                 src={`/media/screens/${screen.file}.webp`}
                 alt={screen.alt}
                 width="800"
-                height="1690"
+                height="1643"
                 loading={index === 0 ? undefined : "lazy"}
               />
             </a>
             <figcaption>
               <h2>{screen.title}</h2>
-              <p>{screen.text}</p>
+              {screen.free && (
+                <p>
+                  <PlanBadge plan="Free" /> {screen.free}
+                </p>
+              )}
+              {screen.pro && (
+                <p>
+                  <PlanBadge plan="Pro" /> {screen.pro}
+                </p>
+              )}
             </figcaption>
           </figure>
         ))
@@ -144,7 +156,23 @@ const screens = [
         >Close <span aria-hidden="true">×</span></button
       >
     </form>
-    <img alt="" width="1198" height="2531" />
+    <img alt="" width="1198" height="2460" />
+  </dialog>
+
+  <dialog id="tour-viewer" aria-label="KnitTools video tour">
+    <form method="dialog">
+      <button type="submit" autofocus
+        >Close <span aria-hidden="true">×</span></button
+      >
+    </form>
+    <video
+      controls
+      playsinline
+      preload="none"
+      width="720"
+      height="1280"
+      aria-label="KnitTools for Android. The tour shows counters, count recovery, crochet charts, PDF patterns, reminders, the home screen widget, gauge adjustments and activity charts."
+    ></video>
   </dialog>
 </PageLayout>
 
@@ -168,17 +196,39 @@ const screens = [
           viewer.scrollTop = 0;
         });
       });
-    // Klikkaus katseluikkunan ulkopuolelle sulkee sen
-    viewer.addEventListener("click", (event) => {
-      const bounds = viewer.getBoundingClientRect();
+  }
+
+  const tour = document.getElementById("tour-viewer");
+  const watch = document.querySelector<HTMLAnchorElement>(".watch-tour");
+  const video = tour?.querySelector("video");
+  if (tour instanceof HTMLDialogElement && watch && video) {
+    watch.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      video.poster = "/media/screens/knittools-tour.webp";
+      tour.showModal();
+      video.src = watch.href;
+      video.play().catch(() => {});
+    });
+    tour.addEventListener("close", () => {
+      video.removeAttribute("src");
+      video.load();
+    });
+  }
+
+  for (const dialog of [viewer, tour]) {
+    if (!(dialog instanceof HTMLDialogElement)) continue;
+    dialog.addEventListener("click", (event) => {
+      const bounds = dialog.getBoundingClientRect();
       if (
-        event.target === viewer &&
+        event.target === dialog &&
         (event.clientX < bounds.left ||
           event.clientX > bounds.right ||
           event.clientY < bounds.top ||
           event.clientY > bounds.bottom)
       )
-        viewer.close();
+        dialog.close();
     });
   }
 </script>
@@ -192,8 +242,28 @@ const screens = [
   .back {
     margin: 0 0 1rem;
   }
-  h1 {
+  .screens-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.25rem;
+    align-items: center;
     margin-top: 1rem;
+  }
+  .watch-tour {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.25rem;
+    border-radius: 2rem;
+    color: var(--on-dark);
+    background: var(--petrol);
+    font: 700 1.2rem/1.2 var(--font-label);
+  }
+  .watch-tour:hover {
+    background: var(--rust-deep);
+  }
+  h1 {
     font-size: clamp(2.2rem, 4vw, 4rem);
     line-height: 1.05;
   }
@@ -234,10 +304,15 @@ const screens = [
     line-height: 1.05;
   }
   figcaption p {
-    margin-top: 0.3rem;
+    margin-top: 0.55rem;
+  }
+  figcaption :global(.plan-badge) {
+    display: block;
+    width: fit-content;
+    margin-bottom: 0.35rem;
   }
 
-  #image-viewer {
+  dialog {
     margin: auto;
     padding: 0 1rem 1rem;
     width: min(100% - 1.5rem, 35rem);
@@ -247,17 +322,17 @@ const screens = [
     border: 1px solid var(--rule);
     border-radius: var(--radius-lg);
   }
-  #image-viewer::backdrop {
+  dialog::backdrop {
     background: rgb(18 17 13 / 0.88);
   }
-  #image-viewer form {
+  dialog form {
     position: sticky;
     top: 0;
     display: flex;
     justify-content: end;
     padding-block: 0.4rem;
   }
-  #image-viewer button {
+  dialog button {
     padding: 0.45rem 0.9rem;
     background: var(--card);
     color: var(--ink);
@@ -270,7 +345,15 @@ const screens = [
     width: 100%;
     height: auto;
   }
-  :global(body:has(#image-viewer[open])) {
+  #tour-viewer {
+    width: min(100% - 1.5rem, 30rem, (92svh - 5rem) * 9 / 16 + 2rem);
+  }
+  #tour-viewer video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  :global(body:has(#image-viewer[open], #tour-viewer[open])) {
     overflow: hidden;
   }
 </style>

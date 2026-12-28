@@ -1,5 +1,5 @@
 ---
-import type { LaunchPhase } from "../../config/pricing";
+import { PRICING, type LaunchPhase } from "../../config/pricing";
 
 interface Props {
   phase: LaunchPhase;
@@ -14,7 +14,7 @@ const faqItems = [
   },
   {
     q: "What does KnitTools include?",
-    a: "KnitTools includes a saved row and round counter, pattern viewer, yarn tools, project notes, progress photos, calculators, reference charts, and project stats.",
+    a: "Free lets you work on one active project at a time. You can count rows or rounds, mark up PDFs, track yarn and time, and use all four calculators. Pro adds unlimited active projects, extra counters, project notes, progress photos and more.",
   },
   {
     q: "Does KnitTools support crochet?",
@@ -29,8 +29,40 @@ const faqItems = [
     availability: true,
   },
   {
+    q: "Which Android versions does KnitTools support?",
+    a: "KnitTools runs on Android 10 and newer versions.",
+  },
+  {
+    q: "What happens when my free trial ends?",
+    a: `You choose when to start your ${PRICING.trialDays}-day Pro trial. It ends without a charge. You can keep working on your existing projects and viewing saved photos. To start a new project for free, finish your active projects first. You can buy Pro once to keep all its features.`,
+  },
+  {
+    q: "Can I use KnitTools offline?",
+    a: "Yes. You can count, use the calculators and read saved PDFs offline. You need an internet connection to browse Ravelry, download patterns or buy Pro through Google Play.",
+  },
+  {
+    q: "Can I use my own PDFs and paper patterns?",
+    a: "Yes. Import PDFs from your phone or save a PDF from the Ravelry website inside KnitTools. With Pro, you can also photograph paper pages, straighten them and put them in order before saving a PDF.",
+  },
+  {
+    q: "What if I lose count?",
+    a: "Check Counter History to see your recent changes. If you have a progress photo, tap “Lost count?” to compare it with later changes and confirm a correction yourself. Taking new progress photos requires Pro.",
+  },
+  {
+    q: "Why can’t I see my minutes per row?",
+    a: "Both Free and Pro show your pace when all the sessions in your selection were recorded in rows and you made net progress. Try selecting one project or a shorter period to leave out rounds, repeats or older sessions with no recorded unit.",
+  },
+  {
+    q: "How do I move my projects to a new phone?",
+    a: "In Settings, open Backup & restore to save your projects, PDFs and photos in a file. Transfer the file to your new phone and restore it there. Restoring replaces the project data on that phone. Keep the file private because it’s unencrypted. KnitTools doesn’t sync automatically between devices.",
+  },
+  {
     q: "Does KnitTools have ads or accounts?",
-    a: "No ads. No account required. Your project data stays on your device. Basic crash reports may be used to help find and fix bugs.",
+    a: "No ads. No KnitTools account required. Your projects stay on your device unless you choose to share or back them up. If you use Ravelry, you sign in on its website.",
+  },
+  {
+    q: "Can I choose what diagnostics to share?",
+    a: "Yes. Usage analytics and crash reporting in the app are both off by default. You can turn each one on or off separately under Privacy in Settings.",
   },
 ];
 ---

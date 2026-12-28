@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 120 88">
+  <g transform="rotate(-7 54 46)">
+    <rect width="62" height="64" x="22" y="15" fill="#437875" stroke="#492e21" stroke-width="2" rx="4"/>
+    <rect width="61" height="63" x="19" y="12" fill="#fff0c9" stroke="#492e21" stroke-width="2" rx="4"/>
+    <path fill="#edb145" stroke="#492e21" stroke-width="2" d="M20 17q0-5 4-5h52q4 0 4 5v9H20Z"/>
+    <rect width="4" height="10" x="27" y="8" fill="#ce9054" stroke="#492e21" stroke-width="1.6" rx="2"/>
+    <rect width="4" height="10" x="37" y="8" fill="#ce9054" stroke="#492e21" stroke-width="1.6" rx="2"/>
+    <rect width="4" height="10" x="47" y="8" fill="#ce9054" stroke="#492e21" stroke-width="1.6" rx="2"/>
+    <rect width="4" height="10" x="57" y="8" fill="#ce9054" stroke="#492e21" stroke-width="1.6" rx="2"/>
+    <rect width="4" height="10" x="67" y="8" fill="#ce9054" stroke="#492e21" stroke-width="1.6" rx="2"/>
+    <rect width="7" height="7" x="27" y="33" fill="#f7dfb0" stroke="#733d2f" stroke-width="1.4" rx="1"/>
+    <path fill="none" stroke="#733d2f" stroke-width="1.6" d="M40 37h24"/>
+    <rect width="7" height="7" x="27" y="45" fill="#f7dfb0" stroke="#733d2f" stroke-width="1.4" rx="1"/>
+    <path fill="none" stroke="#733d2f" stroke-width="1.6" d="M40 49h24"/>
+    <rect width="7" height="7" x="27" y="57" fill="#f7dfb0" stroke="#733d2f" stroke-width="1.4" rx="1"/>
+    <path fill="none" stroke="#733d2f" stroke-width="1.6" d="M40 61h24"/>
+    <path fill="none" stroke="#437875" stroke-width="2.8" d="m27 34 4 4 7-9M27 46l4 4 7-9"/>
+  </g>
+  <g transform="rotate(34 19.198 162.23)">
+    <rect width="12" height="46" x="-6" fill="#edb145" stroke="#492e21" stroke-width="2" rx="2"/>
+    <rect width="12" height="9" x="-6" y="-4" fill="#e59277" stroke="#492e21" stroke-width="2" rx="2"/>
+    <path fill="none" stroke="#733d2f" stroke-width="1.3" d="M-6 10H6m-6 2v32"/>
+    <path fill="#f7dfb0" stroke="#492e21" stroke-width="2" d="m-6 46 6 14 6-14Z"/>
+    <path fill="#492e21" stroke="#492e21" stroke-width="2" d="m-2 55 2 5 2-5Z"/>
+  </g>
+  <path fill="#edb145" stroke="#492e21" stroke-width=".91" d="M102 56q.7 6.3 5.6 7-4.9.7-5.6 7-.7-6.3-5.6-7 4.9-.7 5.6-7"/>
+</svg>

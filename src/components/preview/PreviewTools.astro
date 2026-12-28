@@ -1,0 +1,156 @@
+---
+import { getCollection } from "astro:content";
+import { getArticlePath, isArticleVisibleForLang } from "../../i18n/articles";
+import { getToolLinks, type ToolKey } from "../../i18n/tools";
+import { pathFor, routes } from "../../i18n/routes";
+import { yarnReferenceCopy } from "../../i18n/yarnReference";
+import { useTranslations } from "../../i18n/ui";
+import { previewCopy, type PreviewLang } from "../../i18n/preview";
+import ToolsIndexPage from "../ToolsIndexPage.astro";
+import LocalizedToolPage from "../LocalizedToolPage.astro";
+import CastOnCalculator from "../CastOnCalculator.astro";
+import YarnEstimator from "../YarnEstimator.astro";
+import NeedleSizes from "./NeedleSizes.astro";
+import YarnWeights from "./YarnWeights.astro";
+import Abbreviations from "./Abbreviations.astro";
+import SizeCharts from "./SizeCharts.astro";
+
+interface Props {
+  lang: PreviewLang;
+  page: ToolKey | "tools";
+}
+const { lang, page } = Astro.props;
+const t = useTranslations(lang);
+const copy = previewCopy[lang];
+const yarn = yarnReferenceCopy[lang];
+const cards = {
+  castOnCalculator: ["rust", "card-top-left"],
+  yarnEstimator: ["ochre", "card-top-right"],
+  yarnWeightChart: ["olive", "card-bl1"],
+  needleSizeChart: ["teal", "card-br1"],
+  knittingSizeCharts: ["rose", "card-bl2"],
+  knittingAbbreviations: ["brown", "card-br2"],
+} as const;
+const links = getToolLinks(lang);
+const tools = (Object.keys(cards) as ToolKey[]).map((key) => {
+  const { label, href } = links.find((link) => link.key === key)!;
+  const [variant, position] = cards[key];
+  return {
+    key,
+    href,
+    variant,
+    title: label,
+    className: `variant-${variant} ${position}`,
+    ...copy.tools[key],
+  };
+});
+const tool = tools.find((item) => item.key === page);
+const articles = tool
+  ? (await getCollection("articles"))
+      .filter(
+        (article) =>
+          isArticleVisibleForLang(article, lang) &&
+          article.body?.includes(`](${tool.href})`),
+      )
+      .sort((a, b) => a.data.title.localeCompare(b.data.title, lang))
+  : [];
+---
+
+{
+  page === "tools" ? (
+    <ToolsIndexPage
+      lang={lang}
+      title={copy.toolsTitle}
+      description={copy.intro}
+      canonicalPath={pathFor(routes.toolsIndex, lang)}
+      alternates={routes.toolsIndex}
+      collectionName={t("tools")}
+      collectionDescription={copy.intro}
+      heading={t("tools")}
+      intro={copy.intro}
+      tools={tools}
+    />
+  ) : (
+    tool && (
+      <LocalizedToolPage
+        lang={lang}
+        variant={tool.variant}
+        title={tool.title}
+        pageTitle={"pageTitle" in tool ? tool.pageTitle : undefined}
+        description={tool.description}
+        canonicalPath={tool.href}
+        alternates={routes.tool[page]}
+        intro={tool.intro}
+        schemaName={tool.title}
+        schemaDescription={tool.description}
+        faqs={tool.faqs}
+        wide={page !== "castOnCalculator" && page !== "yarnEstimator"}
+        enableResponsiveTableControls={page === "needleSizeChart"}
+        enableSizeChartControls={page === "knittingSizeCharts"}
+      >
+        <div slot="tool">
+          {page === "castOnCalculator" && <CastOnCalculator lang={lang} />}
+          {page === "yarnEstimator" && <YarnEstimator lang={lang} />}
+          {page === "needleSizeChart" && (
+            <NeedleSizes lang={lang} title={tool.title} />
+          )}
+          {page === "yarnWeightChart" && <YarnWeights lang={lang} />}
+          {page === "knittingAbbreviations" && (
+            <Abbreviations lang={lang} title={tool.title} />
+          )}
+          {page === "knittingSizeCharts" && (
+            <SizeCharts lang={lang} title={tool.title} />
+          )}
+        </div>
+        <div slot="content">
+          {page === "yarnEstimator" && <p>{yarn.limitations}</p>}
+          {page === "knittingSizeCharts" && (
+            <>
+              <h2>{copy.size.guide}</h2>
+              <p>{copy.size.measuring}</p>
+              <p>{copy.size.fit}</p>
+              <p>
+                {copy.size.source}{" "}
+                <a href="https://media.craftyarncouncil.com/sites/default/files/images/standards/CYC_YarnStandards-2018-11-06.pdf">
+                  Craft Yarn Council (PDF, 17–18)
+                </a>
+              </p>
+              <ul>
+                {Object.entries(copy.size.sources).map(([path, label]) => (
+                  <li>
+                    <a
+                      href={`https://www.craftyarncouncil.com/standards/${path}`}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {page === "yarnWeightChart" && (
+            <p>
+              <a href="https://www.craftyarncouncil.com/standards/how-measure-wraps-inch-wpi">
+                Craft Yarn Council (WPI)
+              </a>
+            </p>
+          )}
+          {articles.length > 0 && (
+            <>
+              <h2>{copy.related}</h2>
+              <ul>
+                {articles.map((article) => (
+                  <li>
+                    <a href={getArticlePath(article, lang)}>
+                      {article.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      </LocalizedToolPage>
+    )
+  )
+}

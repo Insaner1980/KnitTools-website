@@ -768,11 +768,11 @@ Marqueen CSS-peruskierros ja GSAP-looppi ovat molemmat 60 sekuntia yhdelle sisä
 
 src/config/pricing.ts on aluekohtaisen launch- ja regular-hinnan lähde.
 
-- 16 nimettyä hintatasoa sekä default
+- 174 Play-aluetta. Kukin käyttää oman alueensa valuuttaa, normaalihintaa ja julkaisutarjouksen hintaa.
 - SSR-oletus on US
 - tuntematon mutta saatu kaksikirjaiminen maakoodi käyttää default-tasoa
 - trialDays: 14
-- launchMonthLabel: Fall 2026
+- Julkaisutarjous kestää yhden kalenterikuukauden julkaisusta. Ajankohta asetetaan, kun julkinen julkaisupäivä on tiedossa.
 
 Selain yrittää tunnistaa maan Cloudflaren `/cdn-cgi/trace`-endpointista 1,2 sekunnin timeoutilla. Tulos tallennetaan sessionStorage-avaimeen `knittools-pricing-country`; cache sisältää maakoodin, ei hintatier-avainta. Navigator-localeen perustuvaa fallbackia ei ole. Jos fetch epäonnistuu, palauttaa tyhjän arvon tai sessionStorage ei ole käytettävissä, selain ei korvaa server-renderöityä US-hintaa. Jos saatu maakoodi ei ole `COUNTRY_TO_TIER`-kartassa, selain valitsee `default`-tason ja näyttää paikallisen valuutan huomautuksen.
 
@@ -788,9 +788,7 @@ Structured data -tarjoukset generoidaan nimetyistä hintatasoista, eivät defaul
 - Cloudflare trace -fallback
 - sessionStorage-käyttäytyminen
 
-`getStructuredOffers()` irrottaa hinnasta ensimmäisen numero-osan, normalisoi mahdollisen pilkun pisteeksi, liittää tierin ISO-valuutan ja johtaa `eligibleRegion`-listan `COUNTRY_TO_TIER`-kartasta. EU-tarjouksen aluejoukko ei synny automaattisesti euroalueesta tai EU-jäsenyydestä, vaan vain karttaan eksplisiittisesti luetelluista maista. Maa- tai valuuttamuutos kuuluu siksi sekä näkyvän hinnan että structured data -testaukseen.
-
-Fall 2026 on nyt nykyinen lähdekoodin launch-teksti ja hyväksytty liiketoimintapäätös.
+`getStructuredOffers()` käyttää samaa hintaa, valuuttaa ja aluelistaa kuin sivun kävijälle näkyvä hinta. Samassa valuutassa voi olla useita hintapareja. Esimerkiksi Suomessa ja Islannissa hinnat ovat euroissa, mutta summat eroavat.
 
 ## 16. SEO, analytiikka, tietoturva ja Sonar
 

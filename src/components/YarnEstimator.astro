@@ -1,10 +1,9 @@
 ---
-import type { Lang } from "../i18n/config";
 import { yarnReferences } from "../lib/yarnReferences";
 import { yarnReferenceCopy } from "../i18n/yarnReference";
 
 interface Props {
-  lang?: Lang;
+  lang?: keyof typeof yarnReferenceCopy;
 }
 
 const { lang = "en" } = Astro.props;
@@ -417,61 +416,369 @@ const copy = {
       pillowCover: "Pudebetræk",
     },
   },
+  ko: {
+    legend: "실 소요량 비교",
+    projectType: "작품 종류",
+    adultGarments: "성인 의류",
+    childGarments: "아동 의류",
+    babyGarments: "아기 옷과 소품",
+    hats: "모자와 헤어밴드",
+    hands: "장갑",
+    feet: "양말과 덧신",
+    neck: "목도리와 숄",
+    blankets: "담요",
+    home: "생활 소품",
+    error: "항목을 다시 선택해 주세요.",
+    metersLabel: "미터",
+    yardsLabel: "야드",
+    options: {
+      sweater: "스웨터",
+      cardigan: "카디건",
+      vest: "조끼",
+      poncho: "판초",
+      childSweater: "아동 스웨터",
+      childCardigan: "아동 카디건",
+      babySweater: "아기 스웨터",
+      babyCardigan: "아기 카디건",
+      babyBooties: "아기 덧신",
+      adultHat: "성인 모자",
+      childHat: "아동 모자",
+      babyHat: "아기 모자",
+      headband: "헤어밴드",
+      adultMittens: "성인용 손모아 장갑",
+      childMittens: "아동용 손모아 장갑",
+      adultGloves: "성인용 손가락장갑",
+      fingerlessMitts: "손가락 없는 장갑",
+      adultSocks: "성인 양말",
+      childSocks: "아기와 어린이 양말",
+      slippers: "실내화",
+      scarf: "목도리",
+      cowl: "넥워머",
+      shawl: "숄",
+      wrap: "스톨",
+      babyBlanket: "아기 담요",
+      throwBlanket: "소파용 담요",
+      lapBlanket: "무릎담요",
+      afghan: "침대 덮개",
+      dishcloth: "행주",
+      pillowCover: "쿠션 커버",
+    },
+  },
+  es: {
+    legend: "Cantidad de hilo",
+    projectType: "Tipo de labor",
+    adultGarments: "Prendas de adulto",
+    childGarments: "Prendas infantiles",
+    babyGarments: "Ropa y accesorios de bebé",
+    hats: "Gorros y cintas",
+    hands: "Guantes y manoplas",
+    feet: "Calcetines y zapatillas",
+    neck: "Cuello y hombros",
+    blankets: "Mantas",
+    home: "Hogar",
+    error: "Revisa la selección.",
+    metersLabel: "metros",
+    yardsLabel: "yardas",
+    options: {
+      sweater: "Jersey",
+      cardigan: "Cárdigan",
+      vest: "Chaleco",
+      poncho: "Poncho",
+      childSweater: "Jersey infantil",
+      childCardigan: "Cárdigan infantil",
+      babySweater: "Jersey de bebé",
+      babyCardigan: "Cárdigan de bebé",
+      babyBooties: "Patucos",
+      adultHat: "Gorro de adulto",
+      childHat: "Gorro infantil",
+      babyHat: "Gorro de bebé",
+      headband: "Cinta para el pelo",
+      adultMittens: "Manoplas de adulto",
+      childMittens: "Manoplas infantiles",
+      adultGloves: "Guantes de adulto",
+      fingerlessMitts: "Mitones",
+      adultSocks: "Calcetines de adulto",
+      childSocks: "Calcetines de bebé y niño",
+      slippers: "Zapatillas de casa",
+      scarf: "Bufanda",
+      cowl: "Cuello",
+      shawl: "Chal",
+      wrap: "Estola",
+      babyBlanket: "Manta de bebé",
+      throwBlanket: "Manta de sofá",
+      lapBlanket: "Manta para las piernas",
+      afghan: "Manta de cama",
+      dishcloth: "Paño",
+      pillowCover: "Funda de cojín",
+    },
+  },
+  it: {
+    legend: "Quantità di filato",
+    projectType: "Tipo di lavoro",
+    adultGarments: "Capi per adulti",
+    childGarments: "Capi per bambini",
+    babyGarments: "Capi e accessori per neonati",
+    hats: "Berretti e fasce",
+    hands: "Guanti e muffole",
+    feet: "Calze e pantofole",
+    neck: "Collo e spalle",
+    blankets: "Coperte",
+    home: "Casa",
+    error: "Controlla le opzioni selezionate.",
+    metersLabel: "metri",
+    yardsLabel: "iarde",
+    options: {
+      sweater: "Maglione",
+      cardigan: "Cardigan",
+      vest: "Gilet",
+      poncho: "Poncho",
+      childSweater: "Maglione da bambino",
+      childCardigan: "Cardigan da bambino",
+      babySweater: "Maglioncino da neonato",
+      babyCardigan: "Cardigan da neonato",
+      babyBooties: "Scarpine",
+      adultHat: "Berretto da adulto",
+      childHat: "Berretto da bambino",
+      babyHat: "Berretto da neonato",
+      headband: "Fascia per capelli",
+      adultMittens: "Muffole da adulto",
+      childMittens: "Muffole da bambino",
+      adultGloves: "Guanti da adulto",
+      fingerlessMitts: "Guanti senza dita",
+      adultSocks: "Calze da adulto",
+      childSocks: "Calze per neonati e bambini",
+      slippers: "Pantofole",
+      scarf: "Sciarpa",
+      cowl: "Scaldacollo",
+      shawl: "Scialle",
+      wrap: "Stola",
+      babyBlanket: "Copertina da neonato",
+      throwBlanket: "Plaid da divano",
+      lapBlanket: "Coperta per le gambe",
+      afghan: "Coperta da letto",
+      dishcloth: "Panno",
+      pillowCover: "Fodera per cuscino",
+    },
+  },
+  "pt-BR": {
+    legend: "Quantidade de fio",
+    projectType: "Tipo de peça",
+    adultGarments: "Roupas de adulto",
+    childGarments: "Roupas infantis",
+    babyGarments: "Roupas e acessórios de bebê",
+    hats: "Gorros e faixas",
+    hands: "Luvas",
+    feet: "Meias e pantufas",
+    neck: "Pescoço e ombros",
+    blankets: "Mantas",
+    home: "Casa",
+    error: "Confira as opções selecionadas.",
+    metersLabel: "metros",
+    yardsLabel: "jardas",
+    options: {
+      sweater: "Suéter",
+      cardigan: "Cardigã",
+      vest: "Colete",
+      poncho: "Poncho",
+      childSweater: "Suéter infantil",
+      childCardigan: "Cardigã infantil",
+      babySweater: "Suéter de bebê",
+      babyCardigan: "Cardigã de bebê",
+      babyBooties: "Sapatinhos de bebê",
+      adultHat: "Gorro de adulto",
+      childHat: "Gorro infantil",
+      babyHat: "Gorro de bebê",
+      headband: "Faixa de cabelo",
+      adultMittens: "Luvas de adulto com polegar separado",
+      childMittens: "Luvas infantis com polegar separado",
+      adultGloves: "Luvas de adulto com dedos",
+      fingerlessMitts: "Luvas sem dedos",
+      adultSocks: "Meias de adulto",
+      childSocks: "Meias de bebê e infantis",
+      slippers: "Pantufas",
+      scarf: "Cachecol",
+      cowl: "Gola",
+      shawl: "Xale",
+      wrap: "Estola",
+      babyBlanket: "Manta de bebê",
+      throwBlanket: "Manta para sofá",
+      lapBlanket: "Manta de colo",
+      afghan: "Coberta para cama",
+      dishcloth: "Pano de pia",
+      pillowCover: "Capa de almofada",
+    },
+  },
+  pt: {
+    legend: "Quantidade de fio",
+    projectType: "Tipo de peça",
+    adultGarments: "Roupa de adulto",
+    childGarments: "Roupa de criança",
+    babyGarments: "Roupa e acessórios de bebé",
+    hats: "Gorros e fitas",
+    hands: "Luvas e mitenes",
+    feet: "Meias e pantufas",
+    neck: "Pescoço e ombros",
+    blankets: "Mantas",
+    home: "Casa",
+    error: "Verifique as opções selecionadas.",
+    metersLabel: "metros",
+    yardsLabel: "jardas",
+    options: {
+      sweater: "Camisola",
+      cardigan: "Casaco",
+      vest: "Colete",
+      poncho: "Poncho",
+      childSweater: "Camisola de criança",
+      childCardigan: "Casaco de criança",
+      babySweater: "Camisola de bebé",
+      babyCardigan: "Casaco de bebé",
+      babyBooties: "Botinhas de bebé",
+      adultHat: "Gorro de adulto",
+      childHat: "Gorro de criança",
+      babyHat: "Gorro de bebé",
+      headband: "Fita de cabelo",
+      adultMittens: "Luvas de adulto só com polegar",
+      childMittens: "Luvas de criança só com polegar",
+      adultGloves: "Luvas de adulto com dedos",
+      fingerlessMitts: "Luvas sem dedos",
+      adultSocks: "Meias de adulto",
+      childSocks: "Meias de bebé e criança",
+      slippers: "Pantufas",
+      scarf: "Cachecol",
+      cowl: "Gola",
+      shawl: "Xaile",
+      wrap: "Estola",
+      babyBlanket: "Manta de bebé",
+      throwBlanket: "Manta de sofá",
+      lapBlanket: "Manta de colo",
+      afghan: "Colcha",
+      dishcloth: "Pano de cozinha",
+      pillowCover: "Capa de almofada",
+    },
+  },
+  ja: {
+    legend: "毛糸の使用量の目安",
+    projectType: "編みたいもの",
+    adultGarments: "大人のウェア",
+    childGarments: "子どものウェア",
+    babyGarments: "ベビーウェアと小物",
+    hats: "帽子とヘアバンド",
+    hands: "手袋とミトン",
+    feet: "靴下とルームシューズ",
+    neck: "首や肩に巻くもの",
+    blankets: "ブランケット",
+    home: "暮らしの小物",
+    error: "項目を選び直してください。",
+    metersLabel: "メートル",
+    yardsLabel: "ヤード",
+    options: {
+      sweater: "セーター",
+      cardigan: "カーディガン",
+      vest: "ベスト",
+      poncho: "ポンチョ",
+      childSweater: "子どものセーター",
+      childCardigan: "子どものカーディガン",
+      babySweater: "ベビーセーター",
+      babyCardigan: "ベビーカーディガン",
+      babyBooties: "ベビーシューズ",
+      adultHat: "大人のニット帽",
+      childHat: "子どものニット帽",
+      babyHat: "ベビー帽子",
+      headband: "ヘアバンド",
+      adultMittens: "大人のミトン",
+      childMittens: "子どものミトン",
+      adultGloves: "大人の五本指の手袋",
+      fingerlessMitts: "指なし手袋",
+      adultSocks: "大人の靴下",
+      childSocks: "赤ちゃんと子どもの靴下",
+      slippers: "ルームシューズ",
+      scarf: "マフラー",
+      cowl: "スヌード",
+      shawl: "ショール",
+      wrap: "ストール",
+      babyBlanket: "ベビーブランケット",
+      throwBlanket: "ソファ用ブランケット",
+      lapBlanket: "ひざ掛け",
+      afghan: "ベッド用ブランケット",
+      dishcloth: "ウォッシュクロス（ふきん）",
+      pillowCover: "クッションカバー",
+    },
+  },
 }[lang];
 
 const referenceCopy = yarnReferenceCopy[lang];
+const japanese = lang === "ja";
+const separator = japanese ? "：" : ": ";
+const cm = japanese || lang === "ko" ? "cm" : " cm";
+const singularStitch: Partial<Record<keyof typeof yarnReferenceCopy, string>> =
+  {
+    es: "punto",
+    it: "maglia",
+    "pt-BR": "ponto",
+    pt: "malha",
+  };
 const number = new Intl.NumberFormat(lang === "no" ? "nb" : lang, {
   maximumFractionDigits: 3,
 });
-const references = yarnReferences.map((item) => {
-  const dimensionLabel = item.dimensionLabel
-    ? referenceCopy[item.dimensionLabel]
-    : item.family === "cowl"
-      ? referenceCopy.cowlDimensions
-      : referenceCopy.flatDimensions;
-  const dimensions =
-    (item.gauge[2] === 10 ? "" : "≈ ") +
-    item.dimensionsCm.map((value) => number.format(value)).join(" × ") +
-    " cm";
-  return {
-    ...item,
-    label: item.name + " / " + item.size + " / " + dimensions,
-    sizeLabel: item.size + " / " + dimensions,
-    details: [
-      referenceCopy[item.basis],
-      referenceCopy.dimensions + ": " + dimensionLabel + " " + dimensions,
-      referenceCopy.gauge +
-        ": " +
-        item.gauge[0] +
-        " " +
-        referenceCopy.stitches +
-        (item.gauge[1] === null
-          ? ""
-          : " × " +
-            item.gauge[1] +
+const referenceText = Object.fromEntries(
+  yarnReferences.map((item) => {
+    const dimensionLabel = item.dimensionLabel
+      ? referenceCopy[item.dimensionLabel]
+      : item.family === "cowl"
+        ? referenceCopy.cowlDimensions
+        : referenceCopy.flatDimensions;
+    const dimensions =
+      (item.gauge[2] === 10 ? "" : japanese ? "約" : "≈ ") +
+      item.dimensionsCm.map((value) => number.format(value)).join(" × ") +
+      cm;
+    const [stitches, rows, width] = item.gauge;
+    const span = number.format(width);
+    const rowLabel =
+      item.family === "cowl" || item.rounds
+        ? referenceCopy.rounds
+        : referenceCopy.rows;
+    const stitchLabel =
+      stitches === 1
+        ? (singularStitch[lang] ?? referenceCopy.stitches)
+        : referenceCopy.stitches;
+    const stitchCount =
+      stitches + (japanese || lang === "ko" ? "" : " ") + stitchLabel;
+    const gauge = japanese
+      ? rows === null
+        ? `${span}cmに${stitchCount}`
+        : `${span}cm四方に${stitchCount}${rows}${rowLabel}`
+      : rows === null
+        ? `${stitchCount} / ${span}${cm}`
+        : `${stitchCount} × ${rows}${lang === "ko" ? "" : " "}${rowLabel} / ${span} × ${span}${cm}`;
+    return [
+      item.id,
+      {
+        sizeLabel: item.size + " / " + dimensions,
+        details: [
+          referenceCopy[item.basis],
+          referenceCopy.dimensions +
+            separator +
+            dimensionLabel +
             " " +
-            (item.family === "cowl" || item.rounds
-              ? referenceCopy.rounds
-              : referenceCopy.rows)) +
-        " / " +
-        number.format(item.gauge[2]) +
-        (item.gauge[1] === null ? "" : " × " + number.format(item.gauge[2])) +
-        " cm",
-      referenceCopy.construction + ": " + referenceCopy[item.family],
-      referenceCopy.yarn + ": " + item.yarn,
-      referenceCopy.materials + ": " + item.materials,
-      ...(item.bodyCm
-        ? [
-            referenceCopy.bodyBust +
-              ": " +
-              item.bodyCm.map((value) => number.format(value)).join("–") +
-              " cm",
-          ]
-        : []),
-      ...(item.fit ? [referenceCopy[item.fit]] : []),
-    ],
-  };
-});
+            dimensions,
+          referenceCopy.gauge + separator + gauge,
+          referenceCopy.construction + separator + referenceCopy[item.family],
+          referenceCopy.yarn + separator + item.yarn,
+          referenceCopy.materials + separator + item.materials,
+          ...(item.bodyCm
+            ? [
+                referenceCopy.bodyBust +
+                  separator +
+                  item.bodyCm.map((value) => number.format(value)).join("–") +
+                  cm,
+              ]
+            : []),
+          ...(item.fit ? [referenceCopy[item.fit]] : []),
+        ],
+      },
+    ] as const;
+  }),
+);
 ---
 
 <div
@@ -480,8 +787,19 @@ const references = yarnReferences.map((item) => {
   data-meters-label={copy.metersLabel}
   data-yards-label={copy.yardsLabel}
   data-lang={lang === "no" ? "nb" : lang}
-  data-references={JSON.stringify(references)}
+  data-references={JSON.stringify(referenceText)}
   data-unavailable={referenceCopy.unavailable}
+  data-unavailable-option={japanese
+    ? "該当なし"
+    : (
+        {
+          ko: "해당 없음",
+          es: "Sin datos",
+          it: "Nessun dato",
+          "pt-BR": "Sem dados",
+          pt: "Sem dados",
+        } as Partial<Record<keyof typeof yarnReferenceCopy, string>>
+      )[lang]}
   data-source-label={referenceCopy.source}
   data-disclaimer={referenceCopy.reference}
 >
@@ -497,7 +815,7 @@ const references = yarnReferences.map((item) => {
           <option value="sweater">{copy.options.sweater}</option>
           <option value="cardigan">{copy.options.cardigan}</option>
           <option value="vest">{copy.options.vest}</option>
-          <option value="poncho">Poncho</option>
+          <option value="poncho">{copy.options.poncho}</option>
         </optgroup>
         <optgroup label={copy.childGarments}>
           <option value="child-sweater">{copy.options.childSweater}</option>
@@ -553,7 +871,7 @@ const references = yarnReferences.map((item) => {
         {
           [
             ...new Map(
-              references
+              yarnReferences
                 .filter((item) => item.project === "sweater")
                 .map((item) => [item.family, item.name]),
             ).entries(),
@@ -567,11 +885,15 @@ const references = yarnReferences.map((item) => {
       <label for="project-size">{referenceCopy.case}</label>
       <select id="project-size">
         {
-          references
+          yarnReferences
             .filter(
               (item) => item.project === "sweater" && item.family === "novice",
             )
-            .map((item) => <option value={item.id}>{item.sizeLabel}</option>)
+            .map((item) => (
+              <option value={item.id}>
+                {referenceText[item.id].sizeLabel}
+              </option>
+            ))
         }
       </select>
       <p class="selected-label" aria-hidden="true" hidden></p>
@@ -599,7 +921,7 @@ const references = yarnReferences.map((item) => {
 </div>
 
 <script>
-  import { referenceQuantity } from "../lib/yarnReferences";
+  import { referenceQuantity, yarnReferences } from "../lib/yarnReferences";
 
   function initYarnEstimator() {
     document.querySelectorAll(".yarn-estimator").forEach((est) => {
@@ -628,18 +950,15 @@ const references = yarnReferences.map((item) => {
         !resultArea
       )
         return;
-      const references = JSON.parse(
-        est.getAttribute("data-references") || "[]",
-      ) as {
-        id: string;
-        project: string;
-        family: string;
-        name: string;
-        label: string;
-        sizeLabel: string;
-        details: string[];
-        source: string;
-      }[];
+      const referenceText = JSON.parse(
+        est.getAttribute("data-references") || "{}",
+      ) as Record<
+        string,
+        {
+          sizeLabel: string;
+          details: string[];
+        }
+      >;
       const format = new Intl.NumberFormat(
         est.getAttribute("data-lang") || "en",
         { maximumFractionDigits: 0 },
@@ -668,8 +987,12 @@ const references = yarnReferences.map((item) => {
       );
       resultEl.id = `yarn-result-${id}`;
 
+      const unavailable = est.getAttribute("data-unavailable") || "";
+      const unavailableOption =
+        est.getAttribute("data-unavailable-option") || unavailable;
+
       function updateSizes() {
-        const cases = references.filter(
+        const cases = yarnReferences.filter(
           (item) =>
             item.project === projectSelect.value &&
             item.family === patternSelect.value,
@@ -678,20 +1001,20 @@ const references = yarnReferences.map((item) => {
         for (const item of cases) {
           const option = document.createElement("option");
           option.value = item.id;
-          option.textContent = item.sizeLabel;
+          option.textContent = referenceText[item.id].sizeLabel;
           sizeSelect.appendChild(option);
         }
         if (!cases.length) {
           const option = document.createElement("option");
           option.value = "";
-          option.textContent = est.getAttribute("data-unavailable") || "";
+          option.textContent = unavailableOption;
           sizeSelect.appendChild(option);
         }
       }
       function updatePatterns() {
         patternSelect.textContent = "";
         const patterns = new Map(
-          references
+          yarnReferences
             .filter((item) => item.project === projectSelect.value)
             .map((item) => [item.family, item.name]),
         );
@@ -704,7 +1027,7 @@ const references = yarnReferences.map((item) => {
         if (!patterns.size) {
           const option = document.createElement("option");
           option.value = "";
-          option.textContent = est.getAttribute("data-unavailable") || "";
+          option.textContent = unavailableOption;
           patternSelect.appendChild(option);
         }
         updateSizes();
@@ -754,17 +1077,15 @@ const references = yarnReferences.map((item) => {
         if (!result || result.reference.family !== patternSelect.value) {
           const message = document.createElement("span");
           message.className = "form-error";
-          message.textContent = est.getAttribute("data-unavailable") || "";
+          message.textContent = unavailable;
           resultEl.appendChild(message);
           return;
         }
-        const details = references.find(
-          (item) => item.id === result.reference.id,
-        )!;
+        const details = referenceText[result.reference.id];
         const wrapper = document.createElement("div");
         wrapper.className = "tool-result";
         const title = document.createElement("p");
-        title.textContent = details.label;
+        title.textContent = result.reference.name + " / " + details.sizeLabel;
         wrapper.appendChild(title);
         const number = document.createElement("span");
         number.className =
@@ -793,7 +1114,7 @@ const references = yarnReferences.map((item) => {
           wrapper.appendChild(paragraph);
         }
         const link = document.createElement("a");
-        link.href = details.source;
+        link.href = result.reference.source;
         link.textContent = est.getAttribute("data-source-label") || "";
         wrapper.appendChild(link);
         resultEl.appendChild(wrapper);

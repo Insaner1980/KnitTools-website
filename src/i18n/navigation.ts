@@ -21,6 +21,7 @@ function internalLang(value: string): Lang | undefined {
   if (normalized === "nb" || normalized === "nb-no" || normalized === "no-no") {
     return "no";
   }
+  if (normalized === "pt-br") return "pt-BR";
   return isLang(normalized) ? normalized : undefined;
 }
 
@@ -42,7 +43,7 @@ export function buildLanguageOptions(
     const lang = internalLang(alternateLang);
     if (!lang) continue;
 
-    const exact = alternateLang.toLowerCase() === lang;
+    const exact = alternateLang.toLowerCase() === lang.toLowerCase();
     const existing = candidates.get(lang);
     if (!existing || (exact && !existing.exact)) {
       candidates.set(lang, { href: localHref(href), exact });

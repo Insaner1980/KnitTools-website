@@ -2,7 +2,7 @@
 title: "Toeren bijhouden tijdens het breien"
 description: "Zeven manieren om toeren bij te houden: voltooide toeren, patroonherhalingen en minderingen onderscheiden en na een pauze je plek terugvinden."
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 category: app-tools
 categoryOrder: 2
 tags:
@@ -74,7 +74,7 @@ Stel dat je mindert in toer 15, 25, 35 en 45: eerst in 15, daarna nog drie keer 
 
 Een overzicht van breisessies kan de telling aanvullen. Het toont appgebruik en ingevoerde voortgang, maar bewijst niet dat elke toer gebreid is of elke tik klopt.
 
-KnitTools wordt ontwikkeld voor Android met handmatig tellen door te tikken, het ongedaan maken van ondersteunde recente wijzigingen van de hoofdteller, extra projecttellers en het bijhouden van breisessies. Ongedaan maken wijzigt het getal, niet je breiwerk. Deze functies betekenen niet dat onafhankelijke tellers samen oplopen of dat herinneringen inbegrepen zijn.
+In KnitTools voor Android tel je toeren of rondes door op de teller te tikken. In de gratis versie kun je de laatste tik ongedaan maken, de geschiedenis van de teller bekijken en de tijd van een sessie bijhouden. Met Pro kun je extra tellers toevoegen en in de app herinneringen krijgen bij bepaalde toeren.
 
 ## 7. Methoden combineren
 

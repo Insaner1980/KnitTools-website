@@ -5,43 +5,33 @@ import {
   type ToolKey,
 } from "../../i18n/tools";
 import { KNITWORK } from "../../lib/knitwork";
-import { TOOL_CARDS } from "../../lib/toolCards";
+import ToolIllustration from "../ToolIllustration.astro";
 import "../../styles/pattern-card.css";
 import PillLink from "../PillLink.astro";
+import PlanBadge from "../PlanBadge.astro";
 
 // Osion nimen mukainen käsityökori
 const basket = KNITWORK.basket;
 
-// Ohjekorttien kuvaukset etusivulla; kuvat ja viivojen paikat ovat toolCards.ts:ssä
-const descriptions: Record<ToolKey, string> = {
-  castOnCalculator: "Stitches to cast on from your gauge",
-  yarnEstimator: "How many skeins to buy",
-  yarnWeightChart: "Weights, WPI and needle ranges",
-  needleSizeChart: "Metric, US and UK sizes",
-  knittingSizeCharts: "Body measurements by size",
-  knittingAbbreviations: "Common terms explained",
-};
-
-// Korttien järjestys: laskurit ensin, sitten taulukot
-const order: ToolKey[] = [
-  "castOnCalculator",
-  "yarnEstimator",
-  "yarnWeightChart",
-  "needleSizeChart",
-  "knittingSizeCharts",
-  "knittingAbbreviations",
+const cards: [ToolKey, string, string][] = [
+  ["castOnCalculator", "variant-rust", "Stitches to cast on from your gauge"],
+  ["yarnEstimator", "variant-ochre", "Compare yarn amounts by pattern"],
+  ["yarnWeightChart", "variant-olive", "Weights, WPI and needle ranges"],
+  ["needleSizeChart", "variant-teal", "Metric, US and UK sizes"],
+  ["knittingSizeCharts", "variant-rose", "Body measurements by size"],
+  ["knittingAbbreviations", "variant-brown", "Common terms explained"],
 ];
 const links = new Map(getToolLinks("en").map((tool) => [tool.key, tool]));
-const tools = order.map((key) => ({
+const tools = cards.map(([key, variant, text]) => ({
   ...links.get(key)!,
-  ...TOOL_CARDS[key],
-  text: descriptions[key],
+  variant,
+  text,
 }));
 ---
 
 <section class="wrap web-tools" id="tools" aria-labelledby="tools-title">
   <div class="supplement">
-    <p class="ribbon">Free pull-out</p>
+    <p class="ribbon"><PlanBadge plan="Free" /></p>
     <div class="supplement-top">
       <div class="supplement-intro">
         <h2 id="tools-title">From the <span class="ital">workbasket.</span></h2>
@@ -68,11 +58,8 @@ const tools = order.map((key) => ({
     <nav class="pattern-cards" aria-label="Free browser tools">
       {
         tools.map((tool) => (
-          <a
-            class="pattern-card"
-            style={`--card: url('${tool.image}'); --line: ${tool.line}`}
-            href={tool.href}
-          >
+          <a class:list={["pattern-card", tool.variant]} href={tool.href}>
+            <ToolIllustration tool={tool.key} />
             <span class="pc-title">{tool.label}</span>
             <span class="pc-text">{tool.text}</span>
           </a>

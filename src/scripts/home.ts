@@ -11,25 +11,44 @@ const PLAY_ICON = "M4 2l10 6-10 6z";
 const SEGMENTS = [
   {
     at: 0,
-    title: "Projects",
-    text: "Every project keeps its row, pattern and yarn.",
+    title: "Your projects",
+    text: "See where you left off on each project.",
   },
   {
-    at: 2.65,
-    title: "Row counter",
-    text: "Big buttons and a count that is always saved.",
+    at: 3,
+    title: "Count every row",
+    text: "Tap once per row. KnitTools saves your count.",
   },
   {
-    at: 5.9,
-    title: "Reading line",
-    text: "The line follows your counter through the pattern.",
+    at: 6,
+    title: "Follow your pattern",
+    text: "The reading line moves as you count.",
   },
   {
-    at: 9.55,
-    title: "Yarn estimator",
-    text: "Know how many skeins to buy before you start.",
+    at: 9,
+    title: "Crochet, too",
+    text: "Follow a corner-to-corner chart one block at a time.",
   },
-  { at: 12.0, title: "Insights", text: "See where your knitting time went." },
+  {
+    at: 12,
+    title: "Know your stash",
+    text: "Check your colours and skein counts.",
+  },
+  {
+    at: 15,
+    title: "Plan your yarn",
+    text: "Find out how many skeins to buy.",
+  },
+  {
+    at: 18,
+    title: "See your progress",
+    text: "Save a photo with your count as you go.",
+  },
+  {
+    at: 21,
+    title: "Your time, your craft",
+    text: "See your active days and time spent stitching.",
+  },
 ];
 
 // Neulonta: kerrosten määrä, yhden kerroksen kesto ja kerrosten väli (ms)
@@ -124,6 +143,10 @@ const createKnitIntro = (mark: HTMLElement, rowsHost: HTMLElement) => {
 };
 
 /* ---------- Videot: toisto vain näkyvissä, taukopainike, vähennetty liike ---------- */
+const playVideo = (video: HTMLVideoElement) => {
+  video.play().catch(() => {});
+};
+
 const initVideos = (reduced: boolean) => {
   document
     .querySelectorAll<HTMLButtonElement>(".home .play-toggle")
@@ -140,27 +163,38 @@ const initVideos = (reduced: boolean) => {
       };
       button.addEventListener("click", () => {
         video.dataset.userPaused = video.paused ? "" : "1";
-        if (video.paused) video.play().catch(() => {});
+        if (video.paused) playVideo(video);
         else video.pause();
       });
       video.addEventListener("play", sync);
       video.addEventListener("pause", sync);
+      video.addEventListener("emptied", sync);
       sync();
     });
 
-  const visibility = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((entry) => {
-        const video = entry.target as HTMLVideoElement;
-        if (reduced || video.dataset.userPaused) return;
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      }),
-    { threshold: 0.25 },
+  const visibility = new IntersectionObserver((entries) =>
+    entries.forEach((entry) => {
+      const video = entry.target as HTMLVideoElement;
+      video.toggleAttribute("data-in-view", entry.isIntersecting);
+      if (!entry.isIntersecting) video.pause();
+      else if (!reduced && !video.dataset.userPaused) playVideo(video);
+    }),
   );
-  document
-    .querySelectorAll<HTMLVideoElement>(".home video")
-    .forEach((video) => visibility.observe(video));
+  const feature = document.getElementById("feature-video");
+  if (feature instanceof HTMLVideoElement) {
+    const preview = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        if (!feature.poster && feature.dataset.poster)
+          feature.poster = feature.dataset.poster;
+        preview.disconnect();
+      },
+      { rootMargin: "500px" },
+    );
+    preview.observe(feature);
+    visibility.observe(feature);
+  }
+  return visibility;
 };
 
 /* ---------- Heron tietolaatikko seuraa videon kohtaa ---------- */
@@ -175,6 +209,8 @@ const initCaption = (reel: HTMLVideoElement) => {
     button.type = "button";
     button.setAttribute("aria-label", `Show ${segment.title}`);
     button.addEventListener("click", () => {
+      // Seeking before the first play also needs the selected frame when paused.
+      reel.preload = "auto";
       reel.currentTime = segment.at + 0.05;
     });
     host.append(button);
@@ -182,44 +218,57 @@ const initCaption = (reel: HTMLVideoElement) => {
   });
 
   let current = -1;
-  const tick = () => {
+  const update = () => {
     const time = reel.currentTime;
-    const duration = reel.duration || 16.2;
+    const duration = reel.duration || 25;
     let index = 0;
     SEGMENTS.forEach((segment, i) => {
       if (time >= segment.at) index = i;
     });
     const start = SEGMENTS[index].at;
     const end = SEGMENTS[index + 1]?.at ?? duration;
-    buttons.forEach((button, i) => {
-      const progress =
-        i < index
-          ? 1
-          : i > index
-            ? 0
-            : Math.min(1, (time - start) / (end - start));
-      button.style.setProperty("--p", String(progress));
-    });
     if (index !== current) {
       current = index;
       title.textContent = SEGMENTS[index].title;
       text.textContent = SEGMENTS[index].text;
+      buttons.forEach((button, i) => {
+        if (i !== index) button.style.setProperty("--p", i < index ? "1" : "0");
+      });
     }
-    requestAnimationFrame(tick);
+    const progress = Math.min(1, (time - start) / (end - start));
+    buttons[index].style.setProperty("--p", String(progress));
   };
-  tick();
+
+  let frame = 0;
+  const tick = () => {
+    update();
+    frame = requestAnimationFrame(tick);
+  };
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    update();
+  };
+  reel.addEventListener("playing", () => {
+    cancelAnimationFrame(frame);
+    tick();
+  });
+  reel.addEventListener("pause", stop);
+  reel.addEventListener("waiting", stop);
+  reel.addEventListener("seeked", update);
+  update();
 };
 
-/* ---------- Aukeavat nauhat: yksi kerrallaan auki, ja auki oleva vaihtaa puhelimen videon ---------- */
+/* ---------- Feature list and matching video ---------- */
 const initStripes = (reduced: boolean) => {
   const menu = document.querySelector<HTMLElement>(".stripes-menu");
   const video = document.getElementById("feature-video");
   if (!menu || !(video instanceof HTMLVideoElement)) return;
   const stripes = [...menu.querySelectorAll<HTMLElement>(".stripe")];
 
-  const open = (selected: HTMLElement) => {
+  const toggle = (selected: HTMLElement) => {
+    const collapse = selected.classList.contains("is-open");
     stripes.forEach((stripe) => {
-      const isOpen = stripe === selected;
+      const isOpen = !collapse && stripe === selected;
       stripe.classList.toggle("is-open", isOpen);
       stripe
         .querySelector(".stripe-btn")
@@ -227,10 +276,18 @@ const initStripes = (reduced: boolean) => {
       const panel = stripe.querySelector<HTMLElement>(".stripe-panel");
       if (panel) panel.inert = !isOpen;
     });
+    const src = selected.dataset.videoUrl;
+    if (collapse || !src || video.getAttribute("src") === src) return;
     video.poster = `${MEDIA_PATH}/feat-${selected.dataset.clip}.webp`;
-    video.src = `${MEDIA_PATH}/feat-${selected.dataset.clip}.mp4`;
+    video.src = src;
     video.setAttribute("aria-label", selected.dataset.label ?? "");
-    if (!reduced && !video.dataset.userPaused) video.play().catch(() => {});
+    if (
+      !reduced &&
+      !video.dataset.userPaused &&
+      video.hasAttribute("data-in-view")
+    ) {
+      playVideo(video);
+    }
   };
 
   stripes.forEach((stripe, index) => {
@@ -241,9 +298,7 @@ const initStripes = (reduced: boolean) => {
     if (panel) panel.inert = !isOpen;
     button.setAttribute("aria-expanded", String(isOpen));
     button.disabled = false;
-    button.addEventListener("click", () => {
-      if (!stripe.classList.contains("is-open")) open(stripe);
-    });
+    button.addEventListener("click", () => toggle(stripe));
     // Nuolinäppäimet siirtävät kohdistuksen seuraavaan tai edelliseen nauhaan
     button.addEventListener("keydown", (event) => {
       const next = (index + 1) % stripes.length;
@@ -281,33 +336,46 @@ export const initHome = () => {
     resizeTimer = window.setTimeout(intro.build, 80);
   }).observe(mark);
 
-  initVideos(reduced);
+  const visibility = initVideos(reduced);
   initCaption(reel);
   initStripes(reduced);
 
-  // Parallaksi: huivi ja lankakerä liikkuvat hieman vierityksen mukana
-  if (!reduced)
+  // Limit scroll-driven style invalidation to the two moving images.
+  if (!reduced) {
+    const images = document.querySelectorAll<HTMLElement>(
+      ".shawl, .faq-ball img",
+    );
     addEventListener(
       "scroll",
-      () => root.style.setProperty("--sy", String(scrollY)),
+      () => {
+        const offset = String(scrollY);
+        images.forEach((image) => image.style.setProperty("--sy", offset));
+      },
       { passive: true },
     );
+  }
 
-  document.fonts.ready.then(() => {
-    intro.build();
-    fitWordmark(closingMark);
-    if (reduced) {
-      root.classList.add("knit-done");
-      return;
-    }
-    root.classList.remove("intro-run");
-    root.classList.add("intro");
-    void root.offsetWidth;
-    intro.knit();
-    root.classList.add("intro-run");
-    reel.currentTime = 0;
-    window.setTimeout(() => {
-      if (!reel.dataset.userPaused) reel.play().catch(() => {});
-    }, REEL_START_DELAY);
-  });
+  root.setAttribute("data-intro-ready", "");
+  // Measure with the active wordmark face without requesting the fallback font.
+  const wordmarkFont = Array.from(document.fonts).find(
+    (face) => face.family === "Lalezar" && face.status !== "unloaded",
+  );
+  const ready = wordmarkFont?.loaded ?? document.fonts.ready;
+  ready
+    .catch(() => document.fonts.ready)
+    .then(() => {
+      intro.build();
+      fitWordmark(closingMark);
+      if (reduced) {
+        visibility.observe(reel);
+        root.classList.add("knit-done");
+        return;
+      }
+      root.classList.remove("intro-run");
+      root.classList.add("intro");
+      void root.offsetWidth;
+      intro.knit();
+      root.classList.add("intro-run");
+      window.setTimeout(() => visibility.observe(reel), REEL_START_DELAY);
+    });
 };

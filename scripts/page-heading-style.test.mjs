@@ -132,6 +132,34 @@ test("homepage hero uses one descriptive visible h1", () => {
   assert.doesNotMatch(wordmark, /<h1\b/);
 });
 
+test("home demos have a playable source and defer loading until needed", () => {
+  const device = read("src/components/home/HomeDevice.astro");
+  const video = device.match(/<video\b[^>]*>/)?.[0];
+  assert.ok(video);
+  assert.match(video, /\sposter=\{poster\}/);
+  assert.match(video, /\ssrc=\{src\}/);
+  assert.match(video, /\spreload="none"/);
+  assert.doesNotMatch(video, /\s(?:data-src=|autoplay\b)/);
+});
+
+test("the app tour stays opt-in and has a direct video link without JavaScript", () => {
+  const screens = read("src/pages/screens.astro");
+  const video = screens.match(/<video\b[^>]*>/)?.[0];
+  assert.ok(video);
+  assert.match(video, /\scontrols\b/);
+  assert.match(video, /\spreload="none"/);
+  assert.doesNotMatch(video, /\s(?:src=|autoplay\b)/);
+  assert.match(
+    screens,
+    /<a\b[^>]*href=\{videoUrl\("\/media\/screens\/[^"]+\.mp4"\)\}/,
+  );
+  assert.doesNotMatch(video, /\sposter=/);
+  assert.match(
+    screens,
+    /watch\.addEventListener\("click"[\s\S]*video\.poster = "\/media\/screens\/knittools-tour\.webp"/,
+  );
+});
+
 test("the autoplay demo caption stays outside live regions", () => {
   const hero = read("src/components/home/HomeHero.astro");
   const caption = hero.match(/<div class="caption"[^>]*>/)?.[0];
@@ -145,7 +173,7 @@ test("homepage features copy and FAQ stay specific", () => {
   const features = read("src/components/home/HomeFeatures.astro");
   const faq = read("src/components/home/HomeFaq.astro");
   const featureCopy =
-    "Start with knitting or crochet, and keep your counter, pattern, yarn and notes together.";
+    "Keep your counter, patterns, yarn and notes together for every project.";
 
   assert.match(
     normalizeText(features),
@@ -165,17 +193,24 @@ test("homepage features copy and FAQ stay specific", () => {
     "What does KnitTools include?",
     "Does KnitTools support crochet?",
     "Is KnitTools available yet?",
+    "What happens when my free trial ends?",
+    "How do I move my projects to a new phone?",
     "Does KnitTools have ads or accounts?",
+    "Can I choose what diagnostics to share?",
   ]) {
     assert.match(
       faq,
       new RegExp(question.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
     );
   }
+  assert.match(faq, /No ads\. No KnitTools account required\./);
+  assert.match(faq, /Your projects stay on your device/);
   assert.match(
     faq,
-    /No ads\. No account required\. Your project data stays on your device\. Basic crash reports may be used to help find and fix bugs\./,
+    /Usage analytics and crash reporting in the app are both off by default/,
   );
+  assert.match(faq, /Restoring replaces the project data/);
+  assert.match(faq, /ends without a charge/);
   assert.doesNotMatch(faq, /Does KnitTools have ads or tracking\?/);
   assert.doesNotMatch(faq, /No unnecessary tracking/);
 });

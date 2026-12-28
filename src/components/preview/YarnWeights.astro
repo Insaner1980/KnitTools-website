@@ -1,0 +1,155 @@
+---
+import { previewCopy, type PreviewLang } from "../../i18n/preview";
+import WpiIdentifier from "../WpiIdentifier.astro";
+import {
+  YARN_WEIGHT_BASE_ROWS,
+  formatEnglishRange,
+} from "../../lib/toolReferenceData";
+interface Props {
+  lang: PreviewLang;
+}
+const { lang } = Astro.props;
+const copy = previewCopy[lang].weightChart;
+const names = [
+  "Lace",
+  "Super Fine",
+  "Fine",
+  "Light",
+  "Medium",
+  "Bulky",
+  "Super Bulky",
+  "Jumbo",
+];
+const rows = YARN_WEIGHT_BASE_ROWS.map((row, i) => ({
+  ...row,
+  name: names[i],
+  regional: copy.terms[i],
+  uses: copy.examples[i],
+  gauge: formatEnglishRange(row.gaugeStitches),
+  mm: formatEnglishRange(row.needleRangeMm).replaceAll(
+    ".",
+    lang === "ko" ? "." : ",",
+  ),
+  us: formatEnglishRange(row.needleRangeUs),
+}));
+---
+
+<div id="weight-filter" hidden>
+  <label for="weight-search">{copy.label}</label>
+  <input
+    type="search"
+    id="weight-search"
+    class="search-input"
+    aria-controls="weight-list"
+    placeholder="DK, CYC 3"
+    autocomplete="off"
+  />
+  <p
+    class="sr-only"
+    id="weight-status"
+    role="status"
+    data-count={copy.count}
+    data-empty={copy.empty}
+  >
+  </p>
+</div>
+<div class="cat-list" id="weight-list">
+  {
+    rows.map((row) => (
+      <details
+        class="cat-card"
+        data-number={row.symbol}
+        data-names={`${row.name} ${row.regional} ${row.regionalFull}`}
+      >
+        <summary class="cat-summary">
+          <span class="cat-heading" lang="en">
+            <span>CYC {row.symbol}</span>
+            <span class="cat-name">{row.name}</span>
+          </span>
+          <span class="cat-regional">{row.regional}</span>
+          <span class="cat-toggle" aria-hidden="true">
+            +
+          </span>
+        </summary>
+        <div class="cat-body">
+          <dl class="cat-details">
+            <div class="cat-row">
+              <dt>{copy.names}</dt>
+              <dd lang="en">{row.regionalFull}</dd>
+            </div>
+            <div class="cat-row">
+              <dt>{copy.gauge}</dt>
+              <dd>{row.gauge}</dd>
+            </div>
+            <div class="cat-row">
+              <dt>{copy.needles}</dt>
+              <dd>
+                {row.mm} mm (US {row.us})
+              </dd>
+            </div>
+            <div class="cat-row">
+              <dt>{copy.wraps}</dt>
+              <dd>{row.wpi} WPI</dd>
+            </div>
+            <div class="cat-row">
+              <dt>{copy.uses}</dt>
+              <dd>{row.uses}</dd>
+            </div>
+          </dl>
+        </div>
+      </details>
+    ))
+  }
+</div>
+<p>
+  {copy.convention}
+  <a href="https://www.craftyarncouncil.com/standards/yarn-weight-system"
+    >Craft Yarn Council</a
+  >
+</p><WpiIdentifier lang={lang} />
+
+<script>
+  const filter = document.getElementById("weight-filter");
+  const search = document.querySelector<HTMLInputElement>("#weight-search");
+  const rows = document.querySelectorAll<HTMLDetailsElement>(
+    "#weight-list details",
+  );
+  const status = document.getElementById("weight-status");
+
+  if (filter && search && status) {
+    filter.hidden = false;
+    search.addEventListener("input", () => {
+      const query = search.value
+        .normalize("NFKC")
+        .trim()
+        .toLowerCase()
+        .replace(/(\d)\s*ply$/, "$1-ply");
+      const number = /^(?:cyc\s*)?(\d+)$/.exec(query);
+      let count = 0;
+      for (const row of rows) {
+        row.hidden = number
+          ? row.dataset.number !== number[1]
+          : !row.dataset.names?.toLowerCase().includes(query);
+        if (!row.hidden) count++;
+      }
+      status.className = count ? "sr-only" : "no-results";
+      status.textContent = count
+        ? `${status.dataset.count}: ${count}`
+        : (status.dataset.empty ?? "");
+    });
+  }
+</script>
+
+<style>
+  #weight-list .cat-summary {
+    padding-inline-end: 8px;
+    justify-content: space-between;
+    row-gap: 4px;
+  }
+
+  @media (max-width: 768px) {
+    .cat-regional {
+      order: 1;
+    }
+  }
+</style>

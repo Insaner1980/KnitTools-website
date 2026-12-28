@@ -1,0 +1,752 @@
+---
+import LocalizedToolPage from "../LocalizedToolPage.astro";
+import { pathFor, routes } from "../../i18n/routes";
+import { getAbbreviationSearchTerms } from "../../lib/toolSearch";
+
+const title = "棒針編みの略語";
+const description =
+  "英文パターンに出てくる棒針編みの略語を日本語で解説します。k2togとsskの違い、M1LとM1Rの編み方、目数リングの使い方などを、略語や技法名から探せます。";
+
+const categoryLabels = {
+  "cast-on-bind-off": "作り目と伏せ止め",
+  increases: "増し目",
+  decreases: "減らし目",
+  cables: "縄編みと交差編み",
+  lace: "透かし編み",
+  general: "基本の用語",
+  "stitch-patterns": "模様編み",
+};
+
+type Category = keyof typeof categoryLabels;
+interface Abbreviation {
+  abbr: string;
+  english: string;
+  term: string;
+  action: string;
+  search?: string;
+  categories: Category[];
+}
+
+const abbreviations: Abbreviation[] = [
+  {
+    abbr: "CO",
+    english: "Cast on",
+    term: "作り目",
+    action:
+      "「CO 40 sts」なら、針に40目作ります。作り方の指定があれば、それに従います。",
+    search: "作りめ",
+    categories: ["cast-on-bind-off"],
+  },
+  {
+    abbr: "BO",
+    english: "Bind off (US) / Cast off (UK)",
+    term: "伏せ止め",
+    action: "編み目がほどけないように、指定の目数だけ伏せます。",
+    search: "伏せ目 伏せどめ",
+    categories: ["cast-on-bind-off"],
+  },
+  {
+    abbr: "k",
+    english: "Knit",
+    term: "表目",
+    action: "「k5」なら、続けて5目、表目を編みます。",
+    search: "表編み おもてめ",
+    categories: ["general"],
+  },
+  {
+    abbr: "p",
+    english: "Purl",
+    term: "裏目",
+    action: "「p2」なら、続けて2目、裏目を編みます。",
+    search: "裏編み うらめ",
+    categories: ["general"],
+  },
+  {
+    abbr: "st(s)",
+    english: "Stitch / Stitches",
+    term: "目",
+    action: "編み目を数える単位です。1 stは1目、10 stsは10目です。",
+    search: "目数",
+    categories: ["general"],
+  },
+  {
+    abbr: "RS",
+    english: "Right side",
+    term: "表側",
+    action:
+      "作品の表になる面です。段の初めにRSとあれば、表側を自分に向けて編みます。",
+    categories: ["general"],
+  },
+  {
+    abbr: "WS",
+    english: "Wrong side",
+    term: "裏側",
+    action: "作品の裏になる面です。WSの段では裏側を自分に向けて編みます。",
+    categories: ["general"],
+  },
+  {
+    abbr: "rep",
+    english: "Repeat",
+    term: "繰り返す",
+    action:
+      "指定の部分を、指示された回数だけ、または指定の位置まで繰り返します。",
+    search: "繰り返し くり返し",
+    categories: ["general"],
+  },
+  {
+    abbr: "beg",
+    english: "Beginning",
+    term: "始め",
+    action: "「beg of row」は段の編み始め、「beg of rnd」は輪の編み始めです。",
+    categories: ["general"],
+  },
+  {
+    abbr: "rem",
+    english: "Remaining",
+    term: "残り",
+    action: "「3 sts rem」なら、残りは3目です。",
+    categories: ["general"],
+  },
+  {
+    abbr: "cont",
+    english: "Continue",
+    term: "続ける",
+    action: "「cont in patt」なら、それまでの模様を続けて編みます。",
+    categories: ["general"],
+  },
+  {
+    abbr: "alt",
+    english: "Alternate",
+    term: "交互に",
+    action:
+      "「alt rows」は1段おきです。たとえば1段目で増やしたら、次は3段目で増やします。",
+    categories: ["general"],
+  },
+  {
+    abbr: "approx",
+    english: "Approximately",
+    term: "約",
+    action: "「approx 15cm」なら、およそ15cmという意味です。",
+    categories: ["general"],
+  },
+  {
+    abbr: "tbl",
+    english: "Through back loop",
+    term: "目の向こう側から編む",
+    action:
+      "左針にかかっている目の向こう側の糸に右針を入れます。表目か裏目かは直前の指示を見ます。",
+    search: "ねじり目",
+    categories: ["general"],
+  },
+  {
+    abbr: "wyif",
+    english: "With yarn in front",
+    term: "糸を手前に",
+    action:
+      "編み糸を自分の側に置きます。裏側を見ながら編む段でも、自分の側が手前です。",
+    categories: ["general"],
+  },
+  {
+    abbr: "wyib",
+    english: "With yarn in back",
+    term: "糸を向こうに",
+    action:
+      "編み糸を自分から遠い側に置きます。糸の位置を変えるときは、左右の針先の間を通します。",
+    search: "糸を後ろに",
+    categories: ["general"],
+  },
+  {
+    abbr: "sl",
+    english: "Slip",
+    term: "すべり目",
+    action:
+      "編まずに左針から右針に目を移します。表目と裏目のどちらの向きに針を入れるか、指示を確かめます。",
+    search: "滑り目 すべらせる",
+    categories: ["general"],
+  },
+  {
+    abbr: "sl st",
+    english: "Slip stitch",
+    term: "すべり目",
+    action:
+      "1目を編まずに右針に移します。knitwiseなら表目、purlwiseなら裏目を編む向きに針を入れます。",
+    search: "滑り目 すべらせる",
+    categories: ["general"],
+  },
+  {
+    abbr: "pm",
+    english: "Place marker",
+    term: "目数リングを入れる",
+    action: "指定の位置まで編んだら、右針に目数リングを通します。",
+    search: "ステッチマーカー",
+    categories: ["general"],
+  },
+  {
+    abbr: "sm",
+    english: "Slip marker",
+    term: "目数リングを移す",
+    action:
+      "左針の先まで来たマーカーを右針に移します。このとき目は編みません。リングは目数に含めません。",
+    search: "ステッチマーカー",
+    categories: ["general"],
+  },
+  {
+    abbr: "MC",
+    english: "Main color",
+    term: "地色",
+    action: "編み地のベースになる色です。使う糸の色番号を確かめます。",
+    search: "main colour メインカラー",
+    categories: ["general"],
+  },
+  {
+    abbr: "CC",
+    english: "Contrast color",
+    term: "配色",
+    action:
+      "地色と組み合わせる色です。CC1、CC2とあれば、それぞれどの糸か確認します。",
+    search: "contrast colour 配色糸",
+    categories: ["general"],
+  },
+  {
+    abbr: "dpn(s)",
+    english: "Double-pointed needle(s)",
+    term: "両先針",
+    action:
+      "両端がとがった棒針です。靴下などを輪に編むときに、4本針や5本針を使います。",
+    search: "double pointed needles double-pointed needles",
+    categories: ["general"],
+  },
+  {
+    abbr: "cn",
+    english: "Cable needle",
+    term: "なわ編み針",
+    action: "目を交差させるときに、先にすくった目をこの針に休めます。",
+    search: "縄編み針",
+    categories: ["general"],
+  },
+  {
+    abbr: "rnd(s)",
+    english: "Round / Rounds",
+    term: "輪編みの1周",
+    action:
+      "編み始めの位置までぐるりと編んで1周です。「3 rnds」なら輪に3段編みます。",
+    categories: ["general"],
+  },
+  {
+    abbr: "M1",
+    english: "Make one",
+    term: "1目増やす",
+    action:
+      "目と目の間の渡り糸をすくってねじり増し目をするのが一般的です。増やし方や向きは作品の説明を見ます。",
+    search: "増目",
+    categories: ["increases"],
+  },
+  {
+    abbr: "M1L",
+    english: "Make one left",
+    term: "左ねじり増し目",
+    action:
+      "左針で渡り糸を手前から向こうへすくい、輪の向こう側に右針を入れて表目を編みます。左に傾く目が1目増えます。",
+    search: "左ねじり増目 ループ左上",
+    categories: ["increases"],
+  },
+  {
+    abbr: "M1R",
+    english: "Make one right",
+    term: "右ねじり増し目",
+    action:
+      "左針で渡り糸を向こうから手前へすくい、輪の手前側に右針を入れて表目を編みます。右に傾く目が1目増えます。",
+    search: "右ねじり増目 ループ右上",
+    categories: ["increases"],
+  },
+  {
+    abbr: "kfb",
+    english: "Knit front and back",
+    term: "表目の編み出し増し目",
+    action:
+      "表目を1目編み、元の目を左針に残したまま、同じ目の向こう側の糸をすくってもう1目表目を編みます。ここで元の目を左針から外すと、1目増えます。",
+    categories: ["increases"],
+  },
+  {
+    abbr: "pfb",
+    english: "Purl front and back",
+    term: "裏目の編み出し増し目",
+    action:
+      "裏目を1目編み、元の目を左針に残したまま、同じ目の向こう側の糸をすくってもう1目裏目を編みます。ここで元の目を左針から外すと、1目増えます。",
+    categories: ["increases"],
+  },
+  {
+    abbr: "yo",
+    english: "Yarn over",
+    term: "かけ目",
+    action:
+      "右針に糸をかけて1目増やします。透かし編みでは、このかけ目が模様の穴になります。",
+    search: "掛け目 レース",
+    categories: ["increases", "lace"],
+  },
+  {
+    abbr: "inc",
+    english: "Increase",
+    term: "増し目",
+    action:
+      "指定の位置で目を増やします。どの方法で何目増やすかは、作品の説明を確かめます。",
+    search: "増目",
+    categories: ["increases"],
+  },
+  {
+    abbr: "k2tog",
+    english: "Knit two together",
+    term: "左上2目一度",
+    action:
+      "左針の次の2目を一緒に表目で編みます。左の目が上になり、右に傾きます。1目減ります。",
+    search: "左上2目1度 knit 2 together",
+    categories: ["decreases", "lace"],
+  },
+  {
+    abbr: "p2tog",
+    english: "Purl two together",
+    term: "裏目の左上2目一度",
+    action:
+      "次の2目に一度に右針を入れ、一緒に裏目で編みます。2目が1目になります。",
+    search: "裏目の左上2目1度 purl 2 together",
+    categories: ["decreases"],
+  },
+  {
+    abbr: "ssk",
+    english: "Slip, slip, knit",
+    term: "右上2目一度",
+    action:
+      "表目を編む向きに1目ずつ、計2目すべらせます。目の向きを変えずに2目を左針に戻し、向こう側から一緒に表目で編みます。左に傾き、1目減ります。",
+    search: "右上2目1度 slip slip knit",
+    categories: ["decreases", "lace"],
+  },
+  {
+    abbr: "skp",
+    english: "Slip, knit, pass slipped stitch over",
+    term: "右上2目一度（かぶせる方法）",
+    action:
+      "表目を編む向きに1目すべらせ、次の1目を表目で編みます。すべらせた目を今編んだ目にかぶせます。左に傾き、1目減ります。",
+    search: "右上2目1度 slip knit pass",
+    categories: ["decreases"],
+  },
+  {
+    abbr: "sk2p",
+    english: "Slip one, knit two together, pass slipped stitch over",
+    term: "右上3目一度",
+    action:
+      "表目を編む向きに1目すべらせ、次の2目を一緒に表目で編みます。すべらせた目をかぶせます。左に傾き、2目減ります。",
+    search: "右上3目1度 sl1-k2tog-psso",
+    categories: ["decreases", "lace"],
+  },
+  {
+    abbr: "s2kp",
+    english: "Slip two together, knit one, pass both slipped stitches over",
+    term: "中上3目一度",
+    action:
+      "左上2目一度を編むように右針を入れ、2目一緒にすべらせます。次の1目を表目で編み、すべらせた2目を一緒にかぶせます。中央の目が上になり、2目減ります。",
+    search: "中上3目1度 s2kp2 sl2-k1-p2sso",
+    categories: ["decreases"],
+  },
+  {
+    abbr: "CDD",
+    english: "Centered double decrease",
+    term: "中央の目が上になる減らし目",
+    action:
+      "3目を1目にまとめて2目減らします。中上3目一度など、作品で指定された方法で編みます。",
+    search: "中上3目1度 centred double decrease",
+    categories: ["decreases"],
+  },
+  {
+    abbr: "psso",
+    english: "Pass slipped stitch over",
+    term: "すべらせた目をかぶせる",
+    action:
+      "先にすべらせておいた目を左針の先で持ち上げ、今編んだ目にかぶせて右針から外します。",
+    categories: ["decreases"],
+  },
+  {
+    abbr: "dec",
+    english: "Decrease",
+    term: "減らし目",
+    action:
+      "指定の位置で目を減らします。何目減らすか、どちらに傾けるかは作品の説明を見ます。",
+    search: "減目 減し目",
+    categories: ["decreases"],
+  },
+  {
+    abbr: "C4F",
+    english: "Cable four front",
+    term: "右上2目交差",
+    action:
+      "2目をなわ編み針に取って手前に休めます。次の2目を表目で編み、休めた2目も表目で編みます。",
+    search: "cable 4 front",
+    categories: ["cables"],
+  },
+  {
+    abbr: "C4B",
+    english: "Cable four back",
+    term: "左上2目交差",
+    action:
+      "2目をなわ編み針に取って向こう側に休めます。次の2目を表目で編み、休めた2目も表目で編みます。",
+    search: "cable 4 back",
+    categories: ["cables"],
+  },
+  {
+    abbr: "C6F",
+    english: "Cable six front",
+    term: "右上3目交差",
+    action:
+      "3目をなわ編み針に取って手前に休めます。次の3目を表目で編み、休めた3目も表目で編みます。",
+    search: "cable 6 front",
+    categories: ["cables"],
+  },
+  {
+    abbr: "C6B",
+    english: "Cable six back",
+    term: "左上3目交差",
+    action:
+      "3目をなわ編み針に取って向こう側に休めます。次の3目を表目で編み、休めた3目も表目で編みます。",
+    search: "cable 6 back",
+    categories: ["cables"],
+  },
+  {
+    abbr: "T2F",
+    english: "Twist two front",
+    term: "1目を手前に休めて交差",
+    action:
+      "1目を手前に休め、次の目、休めた目の順に編みます。それぞれ表目か裏目かは、作品の説明で確かめます。",
+    search: "右上1目交差 twist 2 front",
+    categories: ["cables"],
+  },
+  {
+    abbr: "T2B",
+    english: "Twist two back",
+    term: "1目を向こうに休めて交差",
+    action:
+      "1目を向こう側に休め、次の目、休めた目の順に編みます。それぞれ表目か裏目かは、作品の説明で確かめます。",
+    search: "左上1目交差 twist 2 back",
+    categories: ["cables"],
+  },
+  {
+    abbr: "St st",
+    english: "Stockinette stitch (US) / Stocking stitch (UK)",
+    term: "メリヤス編み",
+    action:
+      "往復編みでは表側で表目、裏側で裏目を編みます。表側を見て輪に編むなら、毎段表目を編みます。",
+    search: "メリヤス メリヤスあみ",
+    categories: ["stitch-patterns"],
+  },
+  {
+    abbr: "g st",
+    english: "Garter stitch",
+    term: "ガーター編み",
+    action:
+      "往復編みでは毎段表目を編みます。輪編みでは表目の段と裏目の段を交互に編みます。",
+    categories: ["stitch-patterns"],
+  },
+  {
+    abbr: "rev St st",
+    english: "Reverse stockinette stitch",
+    term: "裏メリヤス編み",
+    action:
+      "往復編みでは表側で裏目、裏側で表目を編みます。表側を見て輪に編むなら、毎段裏目を編みます。",
+    search: "reverse stocking stitch",
+    categories: ["stitch-patterns"],
+  },
+  {
+    abbr: "rib",
+    english: "Ribbing",
+    term: "ゴム編み",
+    action:
+      "表目と裏目を縦にそろえて編みます。1目ゴム編みなら表1目と裏1目を交互に編みます。",
+    search: "リブ編み",
+    categories: ["stitch-patterns"],
+  },
+  {
+    abbr: "moss st",
+    english: "Moss stitch",
+    term: "鹿の子編みの一種",
+    action:
+      "表目と裏目の位置を毎段入れ替えるものと、2段ごとに入れ替えるものがあります。何段で1模様か確かめます。",
+    search: "かのこ編み カノコ編み",
+    categories: ["stitch-patterns"],
+  },
+  {
+    abbr: "seed st",
+    english: "Seed stitch",
+    term: "鹿の子編み",
+    action:
+      "表1目と裏1目を交互に編み、次の段で表目と裏目の位置を入れ替えます。作品によって呼び方が違うので、模様の説明も見てください。",
+    search: "かのこ編み カノコ編み",
+    categories: ["stitch-patterns"],
+  },
+  {
+    abbr: "MB",
+    english: "Make bobble",
+    term: "玉編み（ボッブル）",
+    action:
+      "編み地に丸い玉を作ります。何目編み出し、何段編んでどうまとめるかは、作品の説明に従います。",
+    search: "ボッブル",
+    categories: ["stitch-patterns"],
+  },
+];
+
+const faqs = [
+  {
+    q: "英語の略語と日本の編み図の記号は、どう照らし合わせますか？",
+    a: "まず作品の記号の説明を見ます。たとえば表側の段でk2togとあれば、日本の編み図では左上2目一度に当たります。増減の前後で何目になるか、どちらの目が上に重なるかも確認すると、記号と手の動きが結びつきます。",
+  },
+  {
+    q: "編み方の途中にある「*」は何の印ですか？",
+    a: "繰り返しの始まりです。「rep from *」とあれば、*のところに戻って、指定の回数または位置まで繰り返します。丸かっこや角かっこは、繰り返す部分のほか、サイズごとの目数や、同じ1目に編み入れる操作をまとめる場合にも使います。",
+  },
+  {
+    q: "一覧にない略語が出てきたら、どこを見ればいいですか？",
+    a: "その作品だけの略語かもしれません。Abbreviations（略語一覧）、Stitch Definitions（編み方の説明）、注意書き、編み図の記号の説明を順に確認します。わからないまま別の編み方に置き換える前に、デザイナーに聞いてみましょう。",
+  },
+  {
+    q: "sskとskpはどう違いますか？",
+    a: "どちらも1目減って左に傾きます。一般的なsskでは、表目を編む向きに1目ずつ、計2目すべらせます。目の向きを変えずに左針に戻し、2目を向こう側から一緒に表目で編みます。skpでは表目を編む向きに1目すべらせ、次の1目を表目で編んでから、すべらせた目をかぶせます。見た目に違いが出るので、作品の指定に合わせましょう。",
+  },
+];
+---
+
+<LocalizedToolPage
+  pageTitle="英文パターンで使う棒針編みの略語一覧"
+  lang="ja"
+  title={title}
+  description={description}
+  canonicalPath={pathFor(routes.tool.knittingAbbreviations, "ja")}
+  alternates={routes.tool.knittingAbbreviations}
+  intro="「k2」なら表目を2目、「k2tog」なら2目を一緒に表目で編んで1目にします。英文パターンで迷ったら、略語や日本語の編み方の名前で探してみましょう。"
+  schemaName={title}
+  schemaDescription={description}
+  faqs={faqs}
+  variant="brown"
+>
+  <div slot="tool">
+    <div class="abbr-wrapper">
+      <p>
+        ここでは左針から右針へ編み、増し目や減らし目の傾きはメリヤス編みの表側から見ています。手前は自分の側、向こうは自分から遠い側です。作品に編み方の指定があるときは、そちらを優先してください。
+      </p>
+      <div id="abbr-controls" hidden>
+        <label for="abbr-search">略語や編み方を検索</label>
+        <input
+          type="search"
+          id="abbr-search"
+          class="search-input"
+          aria-controls="abbr-list"
+          placeholder="例　ssk、右上2目一度"
+          autocomplete="off"
+        />
+        <div class="category-filters" role="group" aria-label="種類で絞り込む">
+          {
+            Object.entries({ all: "すべて", ...categoryLabels }).map(
+              ([key, label]) => (
+                <button
+                  type="button"
+                  class:list={["cat-btn", { "is-active": key === "all" }]}
+                  data-cat={key}
+                  aria-controls="abbr-list"
+                  aria-pressed={key === "all" ? "true" : "false"}
+                >
+                  {label}
+                </button>
+              ),
+            )
+          }
+        </div>
+        <p id="abbr-status" class="sr-only" role="status"></p>
+      </div>
+      <ul class="abbr-list" id="abbr-list" aria-label={title}>
+        {
+          abbreviations.map((item) => (
+            <li
+              class="abbr-row"
+              data-abbr={item.abbr.toLowerCase()}
+              data-cats={item.categories.join(" ")}
+              data-search={[
+                getAbbreviationSearchTerms(item.abbr),
+                item.search,
+                ...item.categories.map((cat) => categoryLabels[cat]),
+              ].join(" ")}
+            >
+              <span class="abbr-term" lang="en">
+                {item.abbr}
+              </span>
+              <strong>{item.term}</strong>
+              <span class="abbr-english" lang="en">
+                {item.english}
+              </span>
+              <span class="abbr-def">{item.action}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div slot="content">
+    <h2>英文パターンの1行を読んでみましょう</h2>
+    <p>
+      「*k2, p2, rep from * to
+      end」なら、表目を2目、裏目を2目編み、段の終わりまでこの4目を繰り返します。たとえば24目なら6回です。「to
+      last 2 sts」とあれば、最後の2目を残したところで繰り返しを終えます。
+    </p>
+    <p>
+      目数リングを使うときは、pmとsmを見分けましょう。「k5,
+      pm」は、表目を5目編んで右針にリングを通す指示です。次の段で「sm」と出てきたら、そのリングを左針から右針に移します。すべり目のslと違って、移すのはリングだけです。
+    </p>
+
+    <h2>左上2目一度なのに、右に傾くのはなぜ？</h2>
+    <p>
+      「左上」の左は、編む前に並んでいた2目のうち、どちらが上に重なるかを表します。k2togは左の目が上になり、減らし目の線は右に傾きます。sskとskpは右の目が上になるので、線は左に傾きます。
+    </p>
+    <p>
+      透かし編みで「yo,
+      k2tog」とあれば、かけ目で1目増やしてから、左上2目一度で1目減らすので、目数は変わりません。「sl1-k2tog-psso」では、最初にすべらせた1目を、2目一度で編んだ目にかぶせます。こちらは3目が1目になります。
+    </p>
+
+    <p>
+      3目のうち中央の目を上にする減らし目は、CDD、s2kp、sl2-k1-p2ssoなどと書かれます。すべらせる目の数や針を入れる向きは、作品の説明を確かめましょう。
+    </p>
+    <p>
+      「increase
+      evenly」とあれば、段全体に均等に増し目を入れます。M1とkfbでは、その前に編む表目の数が違います。<a
+        href="/ja/articles/mashime-herashime-no-kankaku/"
+        >増し目と減らし目の間隔の決め方</a
+      >で、実際に何目ずつ編むかを確認できます。
+    </p>
+
+    <h2>交差編みの数字は何目を表す？</h2>
+    <p>
+      この一覧のC4Fは、4目のうち最初の2目を手前に休める右上2目交差です。Fは手前、Bは向こう側を表します。作品によってはLやRで交差の向きを示したり、交差する目の合計ではなく、移動する目の数だけを書いたりします。編み始める前に、なわ編み針に何目取るかを確認しましょう。
+    </p>
+
+    <h2>編み図の記号と段の読み方</h2>
+    <p>
+      英語の編み図では、表側から見て、空白のマスが表目、横線が裏目、丸がかけ目、右上がりの斜線がk2tog、左上がりの斜線がsskを表すことがあります。記号の意味は作品ごとに確認します。「no
+      stitch」とあるマスは目がないところです。編んだりすべらせたりせず、図の次のマスに進みます。
+    </p>
+    <p>
+      編み図はふつう下から上へ読みます。往復編みでは表側の段は右から左へ、裏側の段は左から右へ進みます。表側を見て輪に編むときは毎段右から左へ読みます。裏側の段を省いた図もあるので、段番号と注意書きを確認しましょう。
+    </p>
+    <p>
+      1マスが編み上がりの1目を表していても、2目一度では左針の2目を使います。交差の記号は数マスにまたがります。文章と編み図が合わないときは、どちらを優先するか注意書きを読み、指定がなければまず1模様試し編みしてみましょう。
+    </p>
+
+    <p>
+      括弧の数字がサイズか繰り返しの回数か迷ったら、<a
+        href="/ja/articles/eibun-pataan-no-yomikata/">英文パターンの読み方</a
+      >で、20目の練習例を一緒に追ってみましょう。
+    </p>
+
+    <h2>アメリカとイギリスで呼び方が違うもの</h2>
+    <p>
+      k、p、yo、k2togはどちらでも同じように使います。一方、伏せ止めはアメリカではbind
+      off、イギリスではcast off、メリヤス編みはそれぞれstockinette
+      stitchとstocking stitchです。seed stitchとmoss
+      stitchは、名前だけで決めず、何段ごとに表目と裏目を入れ替えるかを見ましょう。
+    </p>
+    <p>
+      ゲージの欄にはgaugeやtensionと書かれています。「20 sts and 26 rows in St
+      st」なら、メリヤス編みで横20目、縦26段です。指定の幅を確かめてから、<a
+        href="/ja/articles/gauge-no-hakarikata/">ゲージの測り方</a
+      >を参考に数えます。針のサイズは国によって番号が違うので、<a
+        href={pathFor(routes.tool.needleSizeChart, "ja")}
+        >棒針の号数と太さの対応表</a
+      >で直径を比べてください。
+    </p>
+    <p>
+      「M1」と「kfb」で増やす位置に迷ったら、<a
+        href="/ja/articles/amimono-no-keisan/">元の目をどこまで数えるか</a
+      >を例で確認できます。
+    </p>
+  </div>
+</LocalizedToolPage>
+
+<script>
+  const controls = document.getElementById("abbr-controls");
+  const input = document.querySelector<HTMLInputElement>("#abbr-search");
+  const status = document.getElementById("abbr-status");
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    "#abbr-controls .cat-btn",
+  );
+  const rows = Array.from(
+    document.querySelectorAll<HTMLLIElement>("#abbr-list li"),
+  );
+
+  if (controls && input && status) {
+    let category = "all";
+    const applyFilters = () => {
+      const query = input.value
+        .normalize("NFKC")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+      // Single-letter instructions and plural forms take priority over partial matches.
+      const exact = rows.find(
+        ({ dataset: { abbr } }) =>
+          abbr === query ||
+          abbr === `${query}(s)` ||
+          abbr?.replace("(s)", "s") === query,
+      );
+      let count = 0;
+      for (const row of rows) {
+        const inCategory =
+          category === "all" || row.dataset.cats?.split(" ").includes(category);
+        const matches = exact
+          ? row === exact
+          : `${row.dataset.search} ${row.textContent}`
+              .toLowerCase()
+              .includes(query);
+        row.hidden = !inCategory || !matches;
+        if (!row.hidden) count++;
+      }
+      status.className = count ? "sr-only" : "no-results";
+      status.textContent = count
+        ? `${count}件の略語を表示しています。`
+        : "該当する略語がありません。検索する言葉を変えるか、種類を「すべて」に戻してください。";
+    };
+
+    controls.hidden = false;
+    input.addEventListener("input", applyFilters);
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        category = button.dataset.cat!;
+        buttons.forEach((item) => {
+          item.classList.toggle("is-active", item === button);
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        applyFilters();
+      });
+    });
+  }
+</script>
+
+<style>
+  #abbr-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    column-gap: 24px;
+  }
+
+  #abbr-list .abbr-row {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 4px 12px;
+    padding-inline-end: 0;
+  }
+
+  #abbr-list .abbr-row[hidden] {
+    display: none;
+  }
+
+  .abbr-english,
+  .abbr-def {
+    grid-column: 1 / -1;
+  }
+
+  .abbr-english {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+</style>

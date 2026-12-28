@@ -1,79 +1,100 @@
 ---
 import HomeDevice from "./HomeDevice.astro";
-import PillLink from "../PillLink.astro";
+import PlanBadge from "../PlanBadge.astro";
+import { videoUrl } from "../../lib/videoUrl";
 
-// Aukeavat värinauhat: jokainen nauha vaihtaa puhelimen videon (media/home/feat-<clip>).
 const features = [
   {
     id: "counter",
-    clip: "row-counter",
-    button: "Counter",
-    title: "Row and round counter for knitting and crochet",
-    text: "Count rows, rounds, repeats, or anything else your pattern calls for. Miscount? Undo. Your count stays with the project.",
-    tier: "Free",
+    clip: "counters",
+    title: "Row & round counter",
+    free: "Count rows, rounds and repeats.",
+    pro: "Link extra counters and set row reminders.",
     label:
-      "The saved row counter counting rows, with buttons to add a row, subtract one or undo.",
+      "The stripe and cable counters advance with each sweater row. On the socks, row 36 brings up a reminder to switch to forest green.",
   },
   {
     id: "pattern",
-    clip: "pdf-reading-line",
-    button: "Pattern viewer",
-    title: "Pattern viewer that keeps your place",
-    text: "Open a PDF or bring in a pattern from Ravelry. Use the reading line, mark your place, and return to the spot you saved.",
-    tier: "Free",
+    clip: "patterns",
+    title: "Pattern viewer",
+    free: "Highlight your size in a PDF, bookmark a chart and let the reading line follow your counter.",
     label:
-      "A PDF pattern with a reading line that moves down a row as the counter goes up.",
+      "The reading line follows the row count on a knitting chart. The knitter highlights size M in the PDF and checks it off.",
   },
   {
     id: "yarn",
-    clip: "yarn-library",
-    button: "Yarn",
-    title: "Keep track of your yarn",
-    text: "Record yarn amounts in Free. With Pro, keep colours, dye lots and skein counts in your yarn library and link each yarn to a project.",
-    tier: "Free and Pro",
+    clip: "yarn",
+    title: "Yarn library",
+    free: "Track yarn use by project.",
+    pro: "Keep a yarn library with photos, dye lots and skein counts.",
     label:
-      "My Yarn, showing each yarn's colour, dye lot, skein count and linked project.",
+      "Of the 1,350 metres of merino set aside for the sweater, 935 metres are used and 415 metres remain.",
   },
   {
     id: "calculators",
-    clip: "cast-on-calculator",
-    button: "Calculators",
-    title: "Four calculators",
-    text: "Cast on, gauge, increases, yardage. The math your project already asked you to do.",
-    tier: "Free",
+    clip: "calculators",
+    title: "Calculators",
+    free: "Calculate your cast-on, adjust for gauge, space increases or decreases and estimate yarn.",
     label:
-      "The cast-on calculator working out how many stitches to cast on from width and gauge.",
+      "Three examples show a cast-on of 106 stitches, a gauge adjustment from 100 to 110 stitches and a yarn estimate of six skeins.",
   },
   {
     id: "stats",
-    clip: "project-insights",
-    button: "Stats",
-    title: "Project stats without the pressure",
-    text: "Time spent, project pace, and streaks. No leaderboards, no nudges, no comparing.",
-    tier: "Pro",
-    label: "Insights showing daily making time and a breakdown by project.",
+    clip: "activity",
+    title: "Project insights",
+    free: "See time by project and minutes per row.",
+    pro: "View activity charts, a completion timeline and streaks.",
+    label:
+      "The activity chart shows 16 active days and 29 hours 50 minutes across six projects, followed by the time spent on each one.",
   },
-];
+].map((feature) => ({
+  ...feature,
+  video: videoUrl(`/media/home/feat-${feature.clip}.mp4`),
+}));
 
-// Muistilaput: paperi, nuppineula ja kuvake ovat kuvassa, teksti kirjoitetaan päälle.
-const notes = [
+const patches = [
   {
-    title: "Ravelry, the way it should feel",
-    text: "Search, save, start a project in one tap. Log in through Ravelry itself. Your password never touches this app.",
+    icon: "ravelry",
+    title: "Ravelry",
+    text: "Browse Ravelry in the app and save a pattern PDF to your library.",
   },
   {
+    icon: "reference",
     title: "Reference library",
-    text: "Needles, sizes, chart symbols, and abbreviations, ready when you need them.",
+    text: "Look up needle sizes, body measurements, chart symbols and abbreviations.",
   },
   {
-    title: "Progress photos, just for you",
-    text: "One folder per project. Full resolution, on your device, nothing uploaded anywhere.",
+    icon: "photos",
+    title: "Progress photos",
+    text: "Save a photo with your count so you can see how far you’ve come.",
     pro: true,
   },
   {
-    title: "A counter widget on your home screen",
-    text: "Tap to count without opening the app. Your project stays close whenever you need it.",
+    icon: "widget",
+    title: "Counter widget",
+    text: "Count a row or round right from your Android home screen.",
     pro: true,
+  },
+  {
+    icon: "next-step",
+    title: "Next step",
+    text: "Jot down “Start the left sleeve” and see it when you return to your project.",
+  },
+  {
+    icon: "lost-count",
+    title: "Lost count?",
+    text: "Compare your latest photo with your counter history and adjust the count if needed.",
+  },
+  {
+    icon: "paper-patterns",
+    title: "Paper patterns",
+    text: "Photograph your pattern, straighten the pages and save them in order as a PDF.",
+    pro: true,
+  },
+  {
+    icon: "backup",
+    title: "Backup & restore",
+    text: "Back up your projects, photos and PDFs and restore them on a new phone.",
   },
 ];
 
@@ -92,8 +113,8 @@ const [first] = features;
           Your projects, <span class="ital">in one home.</span>
         </h2>
         <p class="lead">
-          Start with knitting or crochet, and keep your counter, pattern, yarn
-          and notes together.
+          Keep your counter, patterns, yarn and notes together for every
+          project.
         </p>
         <div class="stripes-menu">
           {
@@ -101,18 +122,25 @@ const [first] = features;
               <div
                 class:list={["stripe", { "is-open": index === 0 }]}
                 data-clip={feature.clip}
+                data-video-url={feature.video}
                 data-label={feature.label}
               >
-                <button
-                  class="stripe-btn"
-                  type="button"
-                  id={`stripe-${feature.id}`}
-                  aria-expanded="true"
-                  aria-controls={`panel-${feature.id}`}
-                  disabled
-                >
-                  <span class="stripe-label">{feature.button}</span>
-                </button>
+                <h3>
+                  <button
+                    class="stripe-btn"
+                    type="button"
+                    id={`stripe-${feature.id}`}
+                    aria-expanded="true"
+                    aria-controls={`panel-${feature.id}`}
+                    disabled
+                  >
+                    <span class="stripe-number" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    {feature.title}
+                    <span class="stripe-icon" aria-hidden="true" />
+                  </button>
+                </h3>
                 <div
                   class="stripe-panel"
                   id={`panel-${feature.id}`}
@@ -121,16 +149,14 @@ const [first] = features;
                 >
                   <div>
                     <div class="stripe-body">
-                      <h3>{feature.title}</h3>
-                      <p>{feature.text}</p>
-                      <div class="stripe-foot">
-                        <span class="stripe-tier">{feature.tier}</span>
-                        <PillLink
-                          href="/screens/"
-                          label="See all 13 app screens"
-                          direction="forward"
-                        />
-                      </div>
+                      <p>
+                        <PlanBadge plan="Free" /> {feature.free}
+                      </p>
+                      {feature.pro && (
+                        <p>
+                          <PlanBadge plan="Pro" /> {feature.pro}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -138,13 +164,14 @@ const [first] = features;
             ))
           }
         </div>
+        <a class="screens-link" href="/screens/">See all 13 app screens</a>
       </div>
 
       <div class="feature-photo">
         <div class="feature-stage">
           <HomeDevice
             videoId="feature-video"
-            src={`/media/home/feat-${first.clip}.mp4`}
+            src={first.video}
             poster={`/media/home/feat-${first.clip}.webp`}
             label={first.label}
           />
@@ -165,22 +192,20 @@ const [first] = features;
       <h3>Also in KnitTools</h3>
       <div class="more-grid">
         {
-          notes.map((note) =>
-            note.pro ? (
-              <article class="info-card">
-                <div class="card-heading">
-                  <h4>{note.title}</h4>
-                  <span class="pill pro-pill">Pro</span>
-                </div>
-                <p>{note.text}</p>
-              </article>
-            ) : (
-              <article class="info-card">
-                <h4>{note.title}</h4>
-                <p>{note.text}</p>
-              </article>
-            ),
-          )
+          patches.map((patch) => (
+            <article class={`feature-patch patch-${patch.icon}`}>
+              <img
+                src={`/media/home/patch-${patch.icon}.svg`}
+                alt=""
+                width="120"
+                height="88"
+                loading="lazy"
+              />
+              <h4>{patch.title}</h4>
+              {patch.pro && <span class="patch-pro">Pro</span>}
+              <p>{patch.text}</p>
+            </article>
+          ))
         }
       </div>
     </div>

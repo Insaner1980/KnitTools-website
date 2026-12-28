@@ -51,6 +51,46 @@ test("configured regional amounts survive campaign selection", () => {
   assert.equal(pricing.getPrice("permanent", "EU"), "€14.99");
 });
 
+test("the built page uses one shared price table for all Play regions", () => {
+  const document = parse(
+    readFileSync(new URL("../dist/index.html", import.meta.url), "utf8"),
+  );
+  function findPrice(node) {
+    if (node.attrs?.some((attr) => attr.name === "data-current-price"))
+      return node;
+    return node.childNodes?.map(findPrice).find(Boolean);
+  }
+  const price = findPrice(document);
+  assert.ok(price);
+  assert.ok(price.attrs.some((attr) => attr.name === "data-regional-price"));
+  assert.ok(
+    !price.attrs.some((attr) =>
+      /^data-\w+-(launch|permanent)$/.test(attr.name),
+    ),
+  );
+  for (const phase of ["launch", "permanent"]) {
+    const seen = new Set();
+    for (const offer of pricing.getStructuredOffers(phase)) {
+      for (const country of offer.eligibleRegion) {
+        assert.match(country, /^[A-Z]{2}$/);
+        assert.equal(seen.has(country), false, country);
+        seen.add(country);
+        const tier = pricing.getPricingTier(country);
+        assert.notEqual(tier, pricing.FALLBACK_PRICING_TIER);
+        const visible = pricing.getPrice(phase, tier);
+        const prefix =
+          { USD: "$", EUR: "€", GBP: "£" }[offer.priceCurrency] ??
+          offer.priceCurrency + " ";
+        assert.equal(visible, prefix + offer.price, country);
+        assert.ok(Number(offer.price) > 0, country);
+        const amounts = pricing.PRICING_TIERS[tier].amounts;
+        assert.ok(Number(amounts.launch) < Number(amounts.permanent), country);
+      }
+    }
+    assert.equal(seen.size, 174);
+  }
+});
+
 test("built landing page renders the configured phase and matching structured prices", () => {
   const document = parse(
     readFileSync(new URL("../dist/index.html", import.meta.url), "utf8"),
@@ -75,6 +115,8 @@ test("built landing page renders the configured phase and matching structured pr
     (node) => attribute(node, "data-pricing-schema") !== undefined,
   );
   const renderedAtMs = Number(attribute(schema, "data-pricing-rendered-at"));
+  assert.equal(attribute(schema, "data-launch-offers"), undefined);
+  assert.equal(attribute(schema, "data-permanent-offers"), undefined);
   assert.ok(Number.isSafeInteger(renderedAtMs) && renderedAtMs > 0);
   const phase = pricing.getLaunchPhase(
     renderedAtMs,
@@ -95,10 +137,30 @@ test("built landing page renders the configured phase and matching structured pr
   const body = visibleText(document).replace(/\s+/g, " ");
   assert.doesNotMatch(
     body,
-    /Fall 2026|Eleven languages|11 languages|price.*?later\./,
+    /Fall 2026|Eleven languages|11 languages|Twelve languages|12 languages|price.*?later\./,
   );
-  // Etusivun hoito-ohjelappu kertoo kielimäärän numerolla
-  assert.match(body, /Twelve languages|12 languages/);
+  const languages = nodes.filter(
+    (node) => node.tagName === "li" && attribute(node, "lang"),
+  );
+  assert.equal(languages.length, 14);
+  assert.deepEqual(
+    app.inLanguage,
+    languages.map((node) => attribute(node, "lang")),
+  );
+  assert.match(body, /14 languages/);
+  assert.match(body, /日本語/);
+  assert.match(body, /한국어/);
+  const plan = (id) =>
+    visibleText(
+      nodes.find((node) => attribute(node, "aria-labelledby") === id),
+    ).replace(/\s+/g, " ");
+  assert.match(plan("free-title"), /One active project/);
+  assert.match(plan("free-title"), /minutes per row/);
+  assert.match(plan("pro-title"), /Activity charts/);
+  assert.doesNotMatch(
+    plan("pro-title"),
+    /pace over time|minutes per row|Paste a written instruction/i,
+  );
   assert.match(
     body,
     /Google Play confirms your price and currency for your billing country/,

@@ -2,6 +2,7 @@
 import LaunchPriceCopy from "../LaunchPriceCopy.astro";
 import RegionalPrice from "../RegionalPrice.astro";
 import RegionalPricingNote from "../RegionalPricingNote.astro";
+import { APP_LANGUAGES } from "../../config/brand";
 import { PRICING, getPricePhase, type LaunchPhase } from "../../config/pricing";
 import { KNITWORK, describeKnit } from "../../lib/knitwork";
 import { useTranslations } from "../../i18n/ui";
@@ -20,26 +21,31 @@ const loneGnomeText = describeKnit("en", t("knittedGnome"), loneGnome);
 const gnomeCrowdText = describeKnit("en", t("knittedGnomes"), gnomeCrowd);
 
 const freeInclusions = [
-  "Saved row and round counter",
-  "Pattern viewer (PDF or Ravelry)",
-  "Four calculators (gauge, cast-on, increases, yardage)",
-  "Ravelry sign-in",
+  "One active project, plus your finished projects",
+  "Row and round counter with history and Undo",
+  "Project folders and a saved next step",
+  "PDF reading guide, bookmarks and markup",
+  "Browse Ravelry and save pattern PDFs",
+  "Four calculators (gauge, cast-on, increases/decreases and yarn)",
   "Reference library (needles, sizes, symbols, abbreviations)",
-  "One project",
-  "Twelve languages",
+  "Yarn amounts by project",
+  "Time by project and completion history",
+  "Average minutes per row when tracking rows",
+  "Manual backup and restore",
+  `${APP_LANGUAGES.length} languages, including Japanese and Korean in the next version`,
 ];
 
 const proInclusions = [
-  "Unlimited projects",
+  "Unlimited active projects",
   "Project notes",
   "Extra counters for repeats, shaping, and row sections",
   "Row reminders inside the app",
   "Progress photos linked to your project count",
-  "Project stats, streaks, and pace over time",
+  "Activity charts and a view of your active days by project",
+  "Completion timeline and streaks",
   "Home-screen counter widget",
   "Yarn library",
-  "Photograph paper patterns into a PDF",
-  "Paste a written instruction to fill in a calculator",
+  "Turn photos of paper patterns into a PDF",
 ];
 ---
 
@@ -67,12 +73,16 @@ const proInclusions = [
           decoding="async"
         />
       </span>
-      <h3 id="free-title">Free</h3>
-      <p class="price"><span class="amount">$0</span><i>free forever</i></p>
-      <ul class="inclusions">
-        {freeInclusions.map((item) => <li>{item}</li>)}
-      </ul>
-      <p class="free-note">No trial expiry. No card.</p>
+      <div class="plan-patch">
+        <h3 id="free-title">Free</h3>
+        <p class="price"><span class="amount">$0</span><i>free forever</i></p>
+        <ul class="inclusions">
+          {freeInclusions.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="free-note">
+          Use Free for as long as you like. No card required.
+        </p>
+      </div>
     </article>
     <article class="coupon coupon-pro" aria-labelledby="pro-title">
       <span
@@ -90,24 +100,27 @@ const proInclusions = [
           decoding="async"
         />
       </span>
-      <p class="stamp"><span>Recommended</span></p>
-      <h3 id="pro-title">Pro</h3>
-      <p class="price">
-        <span class="amount"
-          ><RegionalPrice phase={getPricePhase(phase)} current /></span
-        ><i>one-time</i>
-      </p>
-      <p class="trial">
-        {PRICING.trialDays}-day free trial. No credit card required.
-      </p>
-      <h4>Everything in Free, plus:</h4>
-      <ul class="inclusions">
-        {proInclusions.map((item) => <li>{item}</li>)}
-      </ul>
-      <p class="terms">
-        <LaunchPriceCopy phase={phase} />
-        <RegionalPricingNote />
-      </p>
+      <div class="plan-patch">
+        <span class="patch-pro">Recommended</span>
+        <h3 id="pro-title">Pro</h3>
+        <p class="price">
+          <span class="amount"
+            ><RegionalPrice phase={getPricePhase(phase)} current /></span
+          ><i>one-time</i>
+        </p>
+        <p class="trial">
+          Start your {PRICING.trialDays}-day free trial when you’re ready. No
+          card required. No automatic charge.
+        </p>
+        <h4>Everything in Free, plus:</h4>
+        <ul class="inclusions">
+          {proInclusions.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="terms">
+          <LaunchPriceCopy phase={phase} />{" "}
+          <RegionalPricingNote />
+        </p>
+      </div>
     </article>
   </div>
 </section>

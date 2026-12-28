@@ -77,6 +77,7 @@ test("static asset headers improve browser caching without caching HTML", () => 
 
   assert.ok(pageHeaders, "root Cloudflare Pages header rule is missing");
   assert.equal(pageHeaders.get("cache-control"), "no-transform");
+  assert.equal(pageHeaders.get("vary"), "Accept-Encoding");
   for (const pattern of ["/", "/*/", "/*.html", "/404"])
     assert.equal(
       rules.get(pattern)?.get("cache-control"),
@@ -97,6 +98,7 @@ test("static asset headers improve browser caching without caching HTML", () => 
     "/brand/*",
     "/media/*.webp",
     "/media/*.png",
+    "/media/*.mp4",
     "/favicon.*",
     "/android-chrome-*.png",
     "/apple-touch-icon.png",
@@ -148,6 +150,7 @@ test("overlapping Pages rules preserve asset freshness and revalidate HTML and c
     "/brand/logo.webp",
     "/media/knits/photo.webp",
     "/media/screens/screenshot.png",
+    "/media/home/hero-showcase.mp4",
     "/favicon.ico",
     "/favicon.svg",
     "/android-chrome-192x192.png",

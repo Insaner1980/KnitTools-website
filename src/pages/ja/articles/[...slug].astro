@@ -1,0 +1,141 @@
+---
+import "../../../styles/listing.css";
+import "../../../styles/japanese.css";
+import { getCollection, render } from "astro:content";
+import ArticleCard from "../../../components/ArticleCard.astro";
+import PillLink from "../../../components/PillLink.astro";
+import ArticleLayout from "../../../layouts/ArticleLayout.astro";
+import PageLayout from "../../../layouts/PageLayout.astro";
+import {
+  CATEGORY_COLORS,
+  getCategoryDescription,
+  getCategoryLabel,
+  getCategoryPageTitle,
+} from "../../../lib/categories";
+import {
+  buildLocalizedArticleStaticPaths,
+  getArticlePath,
+  getArticleTranslationKey,
+  type LocalizedArticleRouteProps,
+} from "../../../i18n/articles";
+import { pathFor, routes } from "../../../i18n/routes";
+import { useTranslations } from "../../../i18n/ui";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles");
+  return buildLocalizedArticleStaticPaths({ articles, lang: "ja" });
+}
+
+type Props = LocalizedArticleRouteProps;
+const props = Astro.props;
+const t = useTranslations("ja");
+const index = pathFor(routes.articlesIndex, "ja");
+const intro =
+  "マフラーを編むなら毛糸は何玉必要？ 作り目は何目？ ラベルを見て糸を選ぶところから、ゲージの測り方、仕上がり幅に合わせた目数の計算までを紹介します。";
+const rendered =
+  props.view === "article" ? await render(props.article) : undefined;
+const Content = rendered?.Content;
+---
+
+{
+  props.view === "article" && Content && (
+    <ArticleLayout
+      {...props.article.data}
+      articleKey={getArticleTranslationKey(props.article)}
+      canonicalPath={getArticlePath(props.article, "ja")}
+      alternates={props.article.data.draft ? undefined : props.alternates}
+      lang="ja"
+    >
+      <Content />
+    </ArticleLayout>
+  )
+}
+{
+  props.view === "category" && (
+    <PageLayout
+      title={getCategoryPageTitle(props.category, "ja")}
+      description={getCategoryDescription(props.category, "ja")}
+      canonicalPath={pathFor(routes.category[props.category], "ja")}
+      alternates={routes.category[props.category]}
+      contentPage
+      lang="ja"
+    >
+      <section
+        class:list={["cat-header-section", CATEGORY_COLORS[props.category]]}
+      >
+        <div class="cat-header-inner">
+          <p class="back">
+            <PillLink href={index} label={t("allArticles")} />
+          </p>
+          <h1>{getCategoryLabel(props.category, "ja")}</h1>
+          <p class="cat-intro">
+            {getCategoryDescription(props.category, "ja")}
+          </p>
+        </div>
+      </section>
+      <section class="cat-grid-section">
+        <div class="articles-grid">
+          {props.articles.length === 0 && <p>{t("noArticlesInCategory")}</p>}
+          {props.articles.map((article) => (
+            <ArticleCard
+              article={article}
+              lang="ja"
+              showCategory={false}
+              headingLevel={2}
+            />
+          ))}
+        </div>
+      </section>
+    </PageLayout>
+  )
+}
+{
+  props.view === "index" && (
+    <PageLayout
+      title="編み物の基礎とコツ"
+      description={intro}
+      canonicalPath={index}
+      alternates={routes.articlesIndex}
+      contentPage
+      lang="ja"
+    >
+      <section class="articles-header">
+        <div class="articles-header-inner">
+          <h1>編み物の基礎とコツ</h1>
+          <p class="articles-intro">{intro}</p>
+          <nav class="cat-nav" aria-label="記事のカテゴリー">
+            {props.sections.map((section) => (
+              <a href={`#${section.slug}`} class="cat-nav-link">
+                {section.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </section>
+      {props.sections.map((section) => (
+        <section class="cat-section" id={section.slug}>
+          <div class="cat-section-inner">
+            <header class="cat-header">
+              <div class="cat-header-text">
+                <h2 class="cat-eyebrow">{section.label}</h2>
+                <p class="cat-description">{section.description}</p>
+              </div>
+              {section.remainingCount > 0 && (
+                <PillLink
+                  href={pathFor(routes.category[section.slug], "ja")}
+                  label={`ほか${section.remainingCount}件を見る`}
+                  direction="forward"
+                />
+              )}
+            </header>
+            <div class="articles-grid">
+              {section.articles.map((article) => (
+                <ArticleCard article={article} lang="ja" showCategory={false} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+    </PageLayout>
+  )
+}

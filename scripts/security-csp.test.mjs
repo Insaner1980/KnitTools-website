@@ -6,6 +6,33 @@ import test from "node:test";
 import { parse } from "parse5";
 import { hashInlineScripts } from "./inline-script-csp.mjs";
 
+test("animation preloads follow the CSP and respect the page and motion settings", () => {
+  const assets = readdirSync("dist/_assets");
+  const motion = assets.find((name) => /^motion\.[\w-]+\.js$/.test(name));
+  const reveal = assets.find((name) =>
+    /^revealAnimations\.[\w-]+\.js$/.test(name),
+  );
+  assert.ok(motion && reveal);
+  for (const route of ["/", "/tools/yarn-estimator/", "/articles/"]) {
+    const html = readFileSync(`dist${route}index.html`, "utf8");
+    const head = html.slice(0, html.indexOf("</head>"));
+    const links = head.match(/<link rel="modulepreload"[^>]*>/g) ?? [];
+    for (const link of links)
+      assert.ok(head.indexOf(link) > head.indexOf("content-security-policy"));
+    assert.equal(
+      links.some((link) => link.includes(`/_assets/${motion}`)),
+      route !== "/articles/",
+    );
+    const animation = links.find((link) => link.includes(`/_assets/${reveal}`));
+    if (route === "/tools/yarn-estimator/")
+      assert.match(
+        animation ?? "",
+        /media="\(prefers-reduced-motion: no-preference\)"/,
+      );
+    else assert.equal(animation, undefined);
+  }
+});
+
 test("built pages allow their own scripts without allowing arbitrary inline JavaScript", () => {
   const files = readdirSync("dist", { recursive: true }).filter((file) =>
     file.endsWith(".html"),

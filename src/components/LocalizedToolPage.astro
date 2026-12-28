@@ -20,6 +20,7 @@ interface Faq {
 
 interface Props {
   title: string;
+  pageTitle?: string;
   description: string;
   canonicalPath: string;
   alternates: LocalizedPath;
@@ -37,6 +38,7 @@ interface Props {
 
 const {
   title,
+  pageTitle = title,
   description,
   canonicalPath,
   alternates,
@@ -56,7 +58,7 @@ const toolsIndexPath = getToolsIndexPath(lang);
 ---
 
 <PageLayout
-  title={title}
+  title={pageTitle}
   description={description}
   canonicalPath={canonicalPath}
   lang={lang}

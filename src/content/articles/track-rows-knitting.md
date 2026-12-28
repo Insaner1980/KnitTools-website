@@ -5,7 +5,7 @@ description: "Seven ways to track knitting rows and rounds, with clear counter s
 category: "app-tools"
 categoryOrder: 2
 publishDate: "2026-05-01"
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 tags:
   - "track rows knitting"
   - "knitting row counter"
@@ -70,7 +70,7 @@ Suppose decreases belong on rows 15, 25, 35, and 45: the first is on 15, then th
 
 Session records can complement your counter, but they are records of app use and entered progress. They do not prove that every row was knitted or that every tap was correct.
 
-The [KnitTools app](/) is being built for Android with manual tap counting, undo for supported recent main-counter changes, additional project counters, and session tracking. Undo changes the recorded number; it does not undo knitting. These features do not imply that independent counters advance together or that reminders are included. The website offers launch information and signup, not an app download.
+In the [KnitTools app](/) for Android, tap to count each row or round. You can undo a recent tap, check your counter history and time a session for free. Pro lets you add extra counters and set in-app row reminders. If you’ve saved a progress photo, open “Lost count?” in Counter History to compare it with later changes before correcting your count.
 
 ## 7. Combination approaches
 

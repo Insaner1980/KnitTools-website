@@ -2,7 +2,7 @@
 title: "Kerrosten seuraaminen neuloessa"
 description: "Seitsemän tapaa seurata neuleen kerroksia. Selkeä laskutapa, mallikertojen seuranta ja ohjeet kerrosluvun tarkistamiseen keskeytysten jälkeen."
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 category: app-tools
 categoryOrder: 2
 tags:
@@ -73,7 +73,7 @@ Oletetaan, että kavennat kerroksilla 15, 25, 35 ja 45: ensimmäinen kavennusker
 
 Työskentelykertojen historia täydentää kerroslukua, mutta kuvaa sovelluksen käyttöä ja kirjattua etenemistä. Se ei todista, että jokainen kerros on neulottu tai napautus tehty oikein.
 
-KnitTools-sovellusta rakennetaan Androidille. Siinä on manuaalinen napautuslaskenta, tuettujen viimeaikaisten päälaskurimuutosten peruutus, projektin lisälaskurit ja työskentelykertojen seuranta. Peruutus muuttaa kirjattua lukua, ei neuletta. Nämä ominaisuudet eivät tarkoita, että erilliset laskurit etenisivät yhdessä tai että mukana olisi muistutuksia.
+KnitToolsin Android-sovelluksessa lasket kerroksia tai kierroksia napauttamalla laskuria. Ilmaisversiossa voit perua viimeisimmän napautuksen, tarkistaa laskurin historian ja mitata työskentelyaikaa. Prossa voit lisätä laskureita ja asettaa kerrosmuistutuksia, jotka näkyvät sovelluksessa.
 
 ## 7. Yhdistelmämenetelmät
 

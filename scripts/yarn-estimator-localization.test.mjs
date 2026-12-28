@@ -82,7 +82,22 @@ test("unsupported projects, sizes, legacy factors and mismatched cases return no
   assert.equal(new Set(yarnReferences.map((r) => r.id)).size, 133);
 });
 
-for (const lang of ["en", "fi", "de", "sv", "no", "da", "fr", "nl"]) {
+for (const lang of [
+  "en",
+  "fi",
+  "de",
+  "sv",
+  "no",
+  "da",
+  "fr",
+  "nl",
+  "ko",
+  "es",
+  "it",
+  "pt-BR",
+  "pt",
+  "ja",
+]) {
   test(`${lang}: every method, limitation, quantity basis and construction has localized text`, () => {
     const copy = yarnReferenceCopy[lang];
     assert.deepEqual(
@@ -97,7 +112,11 @@ for (const lang of ["en", "fi", "de", "sv", "no", "da", "fr", "nl"]) {
         copy.coverage.includes("XXL") &&
         copy.coverage.includes("5XL"),
     );
-    assert.ok(copy.method.includes(lang === "en" ? "0.9144" : "0,9144"));
+    assert.ok(
+      copy.method.includes(
+        ["en", "ja", "ko"].includes(lang) ? "0.9144" : "0,9144",
+      ),
+    );
     if (lang !== "en")
       for (const key of [
         "intro",

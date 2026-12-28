@@ -2,7 +2,7 @@
 title: "Je breitijd en tempo bijhouden"
 description: "Houd breitijd bij met een stopwatch, notities of een projectapp. Bereken vergelijkbare toeren per uur en onderscheid gemeten tijd van geschatte resterende tijd."
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 category: app-tools
 categoryOrder: 7
 tags:
@@ -58,7 +58,9 @@ Een projectapp kan tijdmeting en tellen bij elkaar houden. Controleer wat de app
 
 KnitTools wordt ontwikkeld met werksessies bij de [toerenteller](/nl/artikelen/toeren-bijhouden-tijdens-het-breien/). In de huidige uitvoering start je zelf een sessie, verwerk je tellerwijzigingen tijdens het breien en stop je daarna om het overzicht op te slaan of te verwerpen. De geschiedenis bewaart datum, duur en begin- en eindstand bij het project. Tikken op de teller start geen tijdmeting en herkent geen actief breien.
 
-Om een pauze uit te sluiten beëindig je de sessie en sla je die op; bij terugkomst start je een nieuwe. Een opgeslagen sessie kun je uit de geschiedenis verwijderen, maar die geschiedenis is geen algemene editor voor tijdnotities. Bewaar een gecorrigeerde tijd apart als je start of stop vergat. Insights gebruikt opgeslagen sessies voor tijdtotalen en minuten per toer. Die cijfers weerspiegelen registraties, geen onafhankelijk waargenomen breiwerk. Ga er niet van uit dat alle grafieken in de gratis versie zitten.
+Wil je een pauze buiten de tijdmeting houden? Stop de sessie en sla die op. Start een nieuwe zodra je verdergaat. Je kunt een opgeslagen sessie uit de geschiedenis verwijderen. Ben je vergeten de timer te starten of te stoppen, noteer de juiste tijd dan apart.
+
+Zowel de gratis versie als Pro toont de geregistreerde tijd per project. Insights toont ook het aantal minuten per toer als je in alle geselecteerde sessies toeren hebt geteld en het totale aantal toeren is toegenomen. Bevat je selectie rondes, herhalingen of oude sessies zonder opgeslagen eenheid? Filter dan op project of periode. Met Pro krijg je activiteitengrafieken en zie je hoeveel dagen achter elkaar je hebt gebreid.
 
 ## Wat de cijfers je echt vertellen
 

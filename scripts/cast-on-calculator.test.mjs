@@ -11,7 +11,22 @@ import {
 
 const GAUGE_SPIN = { step: "0.5", min: "1", max: "100" };
 const WIDTH_SPIN = { step: "0.1", min: "0.1", max: "1000" };
-const LANGUAGES = ["en", "fi", "de", "sv", "no", "fr", "nl", "da"];
+const LANGUAGES = [
+  "en",
+  "fi",
+  "de",
+  "sv",
+  "no",
+  "fr",
+  "nl",
+  "da",
+  "ko",
+  "es",
+  "it",
+  "pt-BR",
+  "pt",
+  "ja",
+];
 
 const stepValue = (rawValue, direction, limits, usesDecimalComma = false) =>
   getSteppedInputValue({
@@ -440,14 +455,17 @@ describe("cast-on calculator localization", () => {
     });
   });
 
-  test("keeps all eight locale configurations complete and correctly unit-scoped", () => {
+  test("keeps all locale configurations complete and correctly unit-scoped", () => {
     assert.deepEqual(Object.keys(CAST_ON_LOCALE_CONFIGS), LANGUAGES);
 
     for (const lang of LANGUAGES) {
       const config = CAST_ON_LOCALE_CONFIGS[lang];
       assert.ok(config.copy.error.length > 0, `${lang} error`);
       assert.ok(config.copy.resultLabel.length > 0, `${lang} result label`);
-      assert.equal(config.numericInputType, lang === "en" ? "number" : "text");
+      assert.equal(
+        config.numericInputType,
+        ["en", "ja", "ko"].includes(lang) ? "number" : "text",
+      );
       assert.equal(config.metricOnly, ["fr", "nl", "da"].includes(lang));
     }
   });
@@ -475,8 +493,9 @@ describe("cast-on calculator localization", () => {
         "alert",
       );
 
-      harness.gaugeInput.value = lang === "en" ? "20.5" : "20,5";
-      harness.widthInput.value = lang === "en" ? "10.5" : "10,5";
+      const decimalPoint = harness.config.numericInputType === "number";
+      harness.gaugeInput.value = decimalPoint ? "20.5" : "20,5";
+      harness.widthInput.value = decimalPoint ? "10.5" : "10,5";
       harness.calculateButton.click();
 
       assert.equal(harness.resultElement.children.length, 1, lang);

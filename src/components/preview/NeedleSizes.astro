@@ -1,0 +1,92 @@
+---
+import { previewCopy, type PreviewLang } from "../../i18n/preview";
+import { getNeedleSizeRows } from "../../lib/toolReferenceData";
+interface Props {
+  lang: PreviewLang;
+  title: string;
+}
+const { lang, title } = Astro.props;
+const copy = previewCopy[lang].needle;
+const rows = getNeedleSizeRows();
+const local = (size: string) => (lang === "ko" ? size : size.replace(".", ","));
+---
+
+<div class="table-wrapper">
+  <label for="needle-search">{copy.label}</label>
+  <p id="needle-help">{copy.help}</p>
+  <input
+    type="search"
+    id="needle-search"
+    class="search-input"
+    aria-describedby="needle-help"
+    aria-controls="needle-table"
+    placeholder="US 7, JP 8"
+    autocomplete="off"
+  />
+  <p>{copy.note}</p><div class="table-scroll">
+    <table
+      class="needle-table"
+      id="needle-table"
+      aria-label={title}
+      data-mobile-table="cards"
+    >
+      <thead>
+        <tr>
+          <th scope="col">{copy.diameter}</th>
+          <th scope="col">US</th>
+          <th scope="col">UK</th>
+          <th scope="col">{copy.japan}</th>
+          <th scope="col">{copy.yarn}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map(([mm, us, uk, jp, weight]) => (
+            <tr data-mm={mm} data-us={us} data-uk={uk} data-jp={jp}>
+              <td class="col-mm">{local(mm)} mm</td>
+              <td>{us === "-" ? "—" : local(us)}</td>
+              <td>{uk === "-" ? "—" : uk}</td>
+              <td>{jp === "-" ? "—" : jp}</td>
+              <td>
+                <span lang="en">{weight}</span>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p
+    class="sr-only"
+    id="needle-status"
+    role="status"
+    data-count={copy.count}
+    data-empty={copy.empty}
+  >
+  </p>
+</div>
+
+<script>
+  import { matchesJapaneseNeedleSize } from "../../lib/toolSearch";
+
+  const search = document.querySelector<HTMLInputElement>("#needle-search");
+  const rows = document.querySelectorAll<HTMLTableRowElement>(
+    "#needle-table tbody tr",
+  );
+  const status = document.getElementById("needle-status");
+
+  if (search && status) {
+    search.addEventListener("input", () => {
+      let count = 0;
+      for (const row of rows) {
+        const match = matchesJapaneseNeedleSize(row.dataset, search.value);
+        row.style.display = match ? "" : "none";
+        if (match) count++;
+      }
+      status.className = count ? "sr-only" : "no-results";
+      status.textContent = count
+        ? `${status.dataset.count}: ${count}`
+        : (status.dataset.empty ?? "");
+    });
+  }
+</script>

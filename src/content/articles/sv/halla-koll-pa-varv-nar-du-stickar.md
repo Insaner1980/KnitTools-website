@@ -2,7 +2,7 @@
 title: "Så håller du koll på varv när du stickar"
 description: "Sju sätt att hålla koll på stickade varv. Tydlig räkning av färdiga varv, rapporter och minskningar, med hjälp när du tappar räkningen."
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 category: app-tools
 categoryOrder: 2
 tags:
@@ -75,7 +75,7 @@ Anta att du ska minska på varv 15, 25, 35 och 45: först på 15 och sedan ytter
 
 En historik över arbetspass kan komplettera räknaren. Den visar appanvändning och registrerade framsteg, men bevisar inte att varje varv har stickats eller varje tryck blivit rätt.
 
-KnitTools-appen utvecklas för Android med manuell varvräkning, möjlighet att ångra de senaste ändringar av huvudräknaren som funktionen stöder, extra projekträknare och registrering av arbetspass. Ångra ändrar siffran, inte stickningen. Det innebär inte att fristående räknare följs åt eller att påminnelser ingår.
+I KnitTools för Android räknar du varv genom att trycka på räknaren. I gratisversionen kan du ångra det senaste trycket, se räknarens historik och ta tid på ett pass. Med Pro kan du lägga till fler räknare och få påminnelser i appen vid valda varv.
 
 ## 7. Kombinerade metoder
 

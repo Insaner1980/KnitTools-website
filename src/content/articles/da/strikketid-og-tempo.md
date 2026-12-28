@@ -2,7 +2,7 @@
 title: "Hold styr på strikketid og tempo"
 description: "Registrer strikketid med stopur, noter eller en projektapp. Beregn sammenligneligt tempo, og skeln mellem målt arbejdstid og skøn over, hvornår du er færdig."
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 category: app-tools
 categoryOrder: 7
 tags:
@@ -58,7 +58,9 @@ En projektapp kan samle tidtagning og optælling. Kontrollér, hvad den gemmer, 
 
 KnitTools udvikles med arbejdssessioner ved [pinde- og omgangstælleren](/da/artikler/hold-styr-paa-pinde-og-omgange/). I den nuværende implementering starter du selv sessionen, registrerer ændringer på tælleren under arbejdet og stopper, før du vælger at gemme eller kassere oversigten. Historikken beholder dato, varighed og tællerens start- og slutværdi sammen med projektet. Tryk på tælleren starter ikke tidtagningen og registrerer ikke aktiv strikning automatisk.
 
-For at udelade en pause afslutter og gemmer du sessionen og starter en ny, når du fortsætter. En gemt session kan slettes fra historikken, men historikken er ikke en generel editor til tidsregistreringer. Gem en rettet tidsnote separat, hvis du glemte start eller stop. Insights bruger gemte sessioner til samlet tid og minutter pr. pind eller omgang. Tallene bygger på registreringerne, ikke uafhængigt observeret strikning. Antag ikke, at alle diagrammer er med i gratisniveauet.
+Vil du holde en pause uden for tidsmålingen, så afslut og gem sessionen. Start en ny, når du fortsætter. Du kan slette en gemt session fra historikken. Hvis du glemte at starte eller stoppe uret, kan du skrive den korrigerede tid ned for sig.
+
+Både gratisversionen og Pro viser den registrerede tid pr. projekt. Insights viser også minutter pr. pind, når du har talt rækker i alle de valgte sessioner, og det samlede antal pinde er steget. Hvis udvalget indeholder omgange, gentagelser eller ældre sessioner uden gemt enhed, kan du filtrere efter projekt eller periode. Med Pro får du aktivitetsdiagrammer og kan se, hvor mange dage i træk du har strikket.
 
 ## Hvad data faktisk fortæller
 

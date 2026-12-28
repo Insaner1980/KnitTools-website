@@ -108,9 +108,12 @@ test("footer seal and nav icon use optimized WebP assets", () => {
   const footer = fs.readFileSync("src/components/Footer.astro", "utf8");
   const navbar = fs.readFileSync("src/components/Navbar.astro", "utf8");
   const logo = fs.statSync("public/logo.webp");
+  const mask = fs.statSync("public/images/footer-mask.webp");
   const icon = fs.statSync("public/images/app-icon.webp");
 
   assert.match(footer, /url\("\/logo\.webp"\)/);
+  assert.match(footer, /url\("\/images\/footer-mask\.webp"\)/);
+  assert.ok(mask.size < logo.size, "the standalone mask should save bytes");
   assert.ok(logo.size < 80_000, `footer logo is ${logo.size} bytes`);
   assert.match(navbar, /src="\/images\/app-icon\.webp"/);
   assert.ok(icon.size < 20_000, `nav icon is ${icon.size} bytes`);

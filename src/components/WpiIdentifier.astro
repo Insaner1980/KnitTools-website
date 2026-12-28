@@ -1,5 +1,4 @@
 ---
-import type { Lang } from "../i18n/config";
 import { getWpiCategories } from "../lib/toolReferenceData";
 
 interface Copy {
@@ -18,7 +17,7 @@ interface Copy {
 }
 
 interface Props {
-  lang?: Lang;
+  lang?: keyof typeof wpiCategoryCopy;
 }
 
 const { lang = "en" } = Astro.props;
@@ -156,29 +155,130 @@ const copy: Copy = {
     fallback:
       "JavaScript er slået fra. Sammenlign alle kategorier, hvis WPI-intervaller indeholder dit tal, og tjek med en strikkeprøve.",
   },
+  ko: {
+    heading: "WPI로 실 굵기 알아보기",
+    intro:
+      "연필의 굵기가 일정한 부분에 실을 늘이지 않고 감아 주세요. 틈이 생기거나 겹치지 않게 나란히 감은 뒤 자를 대고 1인치(2.54cm) 안에 몇 번 감겼는지 세세요. 여러 곳에서 잰 평균도 쓸 수 있어요.",
+    note: "1부터 40까지 입력할 수 있고 소수도 쓸 수 있어요. 레이스용 실은 40을 넘기도 해요. WPI만으로는 소재나 게이지, 필요한 양을 알 수 없으니 스와치를 떠 보세요.",
+    placeholder: "예시 12",
+    prompt: "1인치에 감긴 횟수를 입력하세요(1~40).",
+    invalid: "1에서 40 사이의 숫자를 입력해 주세요.",
+    between: "에 맞는 구간이 없어요. 다시 감아 보고 스와치를 떠 보세요.",
+    swatch: "스와치를 떠서 게이지와 편물의 느낌을 확인하세요.",
+    suggests: "라면 이 굵기에 가까워요.",
+    matches: "라면 여러 굵기에 해당해요.",
+    or: "또는",
+    fallback:
+      "자바스크립트가 꺼져 있어요. 표에서 측정값이 들어가는 WPI 구간을 모두 확인한 뒤 스와치를 떠 보세요.",
+  },
+  es: {
+    heading: "Estima el grosor del hilo contando las vueltas por pulgada (WPI)",
+    intro:
+      "Enrolla el hilo sin tensarlo alrededor de la parte del lápiz que tenga un grosor uniforme. Junta las vueltas sin dejar huecos ni superponerlas. Con una regla, cuenta las que caben en una pulgada (2,54 cm). Repite en varios tramos y usa la media.",
+    note: "Puedes introducir valores entre 1 y 40, incluidos los decimales. Los hilos de encaje pueden superar 40 WPI. Este dato orienta sobre el grosor, pero no identifica la fibra ni predice la tensión o el consumo.",
+    placeholder: "Ej. 12",
+    prompt: "Indica cuántas vueltas hay en una pulgada (1 a 40).",
+    invalid: "Escribe un número entre 1 y 40.",
+    between:
+      "El valor queda entre dos intervalos de la tabla. Vuelve a medir y teje una muestra.",
+    swatch: "Teje una muestra para comprobar la tensión y la caída.",
+    suggests: "El hilo podría ser de la categoría",
+    matches: "El grosor podría corresponder a",
+    or: "o",
+    fallback:
+      "Sin JavaScript, abre los apartados de la tabla y busca todos los intervalos WPI que incluyan tu medida. Teje una muestra.",
+  },
+  it: {
+    heading: "Stima lo spessore contando gli avvolgimenti per pollice (WPI)",
+    intro:
+      "Avvolgi il filo senza tenderlo intorno alla parte cilindrica di una matita. Accosta le spire senza lasciare spazi e senza sovrapporle. Con un righello, conta quante spire ci sono in un pollice (2,54 cm). Ripeti in più punti e usa la media.",
+    note: "Puoi inserire valori decimali da 1 a 40. I filati da pizzo possono superare 40 WPI. Lo spessore stimato non indica la fibra, la tensione né la quantità necessaria.",
+    placeholder: "Es. 12",
+    prompt: "Inserisci il numero di spire per pollice (da 1 a 40).",
+    invalid: "Inserisci un numero da 1 a 40.",
+    between:
+      "Il valore è compreso fra due intervalli della tabella. Misura di nuovo e lavora un campione.",
+    swatch:
+      "Lavora un campione per verificare la tensione e la consistenza del tessuto.",
+    suggests: "Il filato potrebbe rientrare nella categoria",
+    matches: "Lo spessore potrebbe corrispondere a",
+    or: "oppure",
+    fallback:
+      "Con JavaScript disattivato, apri le voci della tabella, cerca tutti gli intervalli WPI compatibili e lavora un campione.",
+  },
+  "pt-BR": {
+    heading: "Estime a espessura do fio pelas voltas por polegada (WPI)",
+    intro:
+      "Enrole o fio sem esticá-lo, numa parte do lápis em que a espessura seja uniforme. Encoste as voltas sem deixar espaços nem sobrepor os fios. Com uma régua, conte as voltas em 1 polegada (2,54 cm). Repita em outros trechos e use a média.",
+    note: "Digite um valor de 1 a 40. Você pode usar casas decimais. Fios para renda podem passar de 40 WPI. O resultado dá uma ideia da espessura, mas não revela a fibra, a tensão nem o consumo.",
+    placeholder: "Ex. 12",
+    prompt: "Digite o número de voltas por polegada (1 a 40).",
+    invalid: "Digite um número de 1 a 40.",
+    between:
+      "O valor fica entre duas faixas da tabela. Meça de novo e faça uma amostra.",
+    swatch: "Faça uma amostra para avaliar a tensão e o caimento.",
+    suggests: "O fio pode ser da categoria",
+    matches: "A espessura pode corresponder a",
+    or: "ou",
+    fallback:
+      "Sem JavaScript, abra os itens da tabela e procure todas as faixas de WPI que incluem sua medida. Faça uma amostra.",
+  },
+  pt: {
+    heading: "Estime a espessura pelas voltas por polegada (WPI)",
+    intro:
+      "Enrole o fio sem o esticar numa zona do lápis de espessura uniforme. Encoste as voltas umas às outras sem deixar espaços nem as sobrepor. Com uma régua, conte as voltas numa polegada (2,54 cm). Repita em vários pontos e use a média.",
+    note: "Pode introduzir valores decimais de 1 a 40. Os fios de renda podem ultrapassar 40 WPI. O resultado dá uma indicação da espessura, mas não permite identificar a fibra, prever a tensão ou calcular o consumo.",
+    placeholder: "Ex. 12",
+    prompt: "Indique o número de voltas por polegada (1 a 40).",
+    invalid: "Introduza um número de 1 a 40.",
+    between:
+      "O valor fica entre dois intervalos da tabela. Volte a medir e tricote uma amostra.",
+    swatch: "Tricote uma amostra para avaliar a tensão e o cair da malha.",
+    suggests: "O fio poderá ser da categoria",
+    matches: "A espessura pode corresponder a",
+    or: "ou",
+    fallback:
+      "Sem JavaScript, abra as secções da tabela, procure todos os intervalos de WPI que incluem a sua medida e tricote uma amostra.",
+  },
+  ja: {
+    heading: "ラベルのない糸の太さをWPIで調べる",
+    intro:
+      "WPIは、糸を1インチ幅に巻いたときの巻き数です。鉛筆の太さが一定のところに、糸を引っ張らずに巻きます。すき間や重なりがないように並べ、定規を当てて、ちょうど1インチ（2.54cm）に何回巻けたか数えます。何か所かで測り、巻き数かその平均を入力してください。",
+    note: "入力できる範囲は1〜40WPIで、小数も使えます。表のLaceには40WPIを超える糸も含まれます。WPIでわかるのは太さの目安です。糸の素材や編み地のゲージ、必要な糸の量まではわかりません。",
+    placeholder: "例　12",
+    prompt: "1インチあたりの巻き数を入力してください（1〜40）。",
+    invalid: "巻き数は1〜40の範囲で、数字で入力してください。",
+    between:
+      "は表のどの範囲にも入りません。もう一度巻き数を数え、試し編みでゲージを確かめましょう。",
+    swatch: "試し編みをして、ゲージと編み地の風合いを確かめましょう。",
+    suggests: "なら、太さの目安は",
+    matches: "に当てはまるのは",
+    or: "、",
+    fallback:
+      "JavaScriptが無効です。表の各区分を開いて、測った巻き数がWPIの範囲に入るものをすべて確認し、試し編みをしてみましょう。",
+  },
 }[lang];
 
+const englishWeightNames = [
+  { name: "Lace", regional: "Cobweb/Lace" },
+  { name: "Super Fine", regional: "Sock/Fingering" },
+  { name: "Fine", regional: "Sport" },
+  { name: "Light", regional: "DK/8-ply" },
+  { name: "Medium", regional: "Worsted/Aran" },
+  { name: "Bulky", regional: "Chunky" },
+  { name: "Super Bulky", regional: "Super Chunky" },
+  { name: "Jumbo", regional: "Jumbo" },
+] as const;
+
 const wpiCategoryCopy = {
-  en: [
-    { name: "Lace", regional: "Cobweb/Lace" },
-    { name: "Super Fine", regional: "Sock/Fingering" },
-    { name: "Fine", regional: "Sport" },
-    { name: "Light", regional: "DK/8-ply" },
-    { name: "Medium", regional: "Worsted/Aran" },
-    { name: "Bulky", regional: "Chunky" },
-    { name: "Super Bulky", regional: "Super Chunky" },
-    { name: "Jumbo", regional: "Jumbo" },
-  ],
-  fi: [
-    { name: "Lace", regional: "Cobweb/Lace" },
-    { name: "Super Fine", regional: "Sock/Fingering" },
-    { name: "Fine", regional: "Sport" },
-    { name: "Light", regional: "DK/8-ply" },
-    { name: "Medium", regional: "Worsted/Aran" },
-    { name: "Bulky", regional: "Chunky" },
-    { name: "Super Bulky", regional: "Super Chunky" },
-    { name: "Jumbo", regional: "Jumbo" },
-  ],
+  en: englishWeightNames,
+  fi: englishWeightNames,
+  ja: englishWeightNames,
+  ko: englishWeightNames,
+  es: englishWeightNames,
+  it: englishWeightNames,
+  "pt-BR": englishWeightNames,
+  pt: englishWeightNames,
   de: [
     { name: "Lace", regional: "Cobweb/Lace" },
     { name: "Fingering / Sockengarn", regional: "Super Fine" },
@@ -289,9 +389,23 @@ const categories = getWpiCategories(wpiCategoryCopy[lang]);
     };
 
     const formatMatches = (matches) => {
+      if (wpiLocale === "ja") {
+        const single = matches.length === 1;
+        const names = matches.map(({ name, cyc, regional }) =>
+          single && name !== regional
+            ? `${name}（CYC ${cyc}、${regional}）`
+            : `${name}（CYC ${cyc}）`,
+        );
+        return `${single ? wpiCopy.suggests : wpiCopy.matches}${names.join(wpiCopy.or)}です。${wpiCopy.swatch}`;
+      }
+
       if (matches.length === 1) {
         const match = matches[0];
-        return `${wpiCopy.suggests} ${match.name} (CYC ${match.cyc}), ${match.regional}. ${wpiCopy.swatch}`;
+        const omitRepeat =
+          ["ko", "es", "it", "pt-BR", "pt"].includes(wpiLocale) &&
+          match.name === match.regional;
+        const alias = omitRepeat ? "" : `, ${match.regional}`;
+        return `${wpiCopy.suggests} ${match.name} (CYC ${match.cyc})${alias}. ${wpiCopy.swatch}`;
       }
 
       const parts = matches.map((match) => `${match.name} (CYC ${match.cyc})`);
@@ -299,7 +413,11 @@ const categories = getWpiCategories(wpiCategoryCopy[lang]);
     };
 
     input.addEventListener("input", () => {
-      const raw = input.value.trim();
+      const raw = (
+        wpiLocale === "ja" || wpiLocale === "ko"
+          ? input.value.normalize("NFKC")
+          : input.value
+      ).trim();
       if (raw === "") {
         input.removeAttribute("aria-invalid");
         result.textContent = wpiCopy.prompt;
@@ -324,10 +442,16 @@ const categories = getWpiCategories(wpiCategoryCopy[lang]);
       const matches = wpiCategories.filter(
         (category) => value >= category.min && value <= category.max,
       );
-      result.textContent =
-        matches.length === 0
-          ? `${displayedValue} WPI ${wpiCopy.between}`
-          : `${displayedValue} WPI ${formatMatches(matches)}`;
+      const unit =
+        wpiLocale === "ja" || wpiLocale === "ko"
+          ? "WPI"
+          : ["es", "it", "pt-BR", "pt"].includes(wpiLocale)
+            ? " WPI. "
+            : " WPI ";
+      const feedback = matches.length
+        ? formatMatches(matches)
+        : wpiCopy.between;
+      result.textContent = `${displayedValue}${unit}${feedback}`;
     });
   })();
 </script>

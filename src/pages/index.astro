@@ -15,6 +15,7 @@ import {
   getStructuredOffers,
 } from "../config/pricing";
 import {
+  APP_LANGUAGES,
   CONTACT_MAILTO,
   FINNVEK_URL,
   ORGANIZATION_ID,
@@ -53,22 +54,9 @@ const jsonLd = {
         "@id": ORGANIZATION_ID,
       },
       description:
-        "An all-in-one knitting and crochet project toolkit for Android. Row and round counter, pattern viewer, four calculators, Ravelry integration, project notes, progress photos, project stats, and a home-screen counter widget. One-time purchase, no subscription.",
+        "KnitTools helps you count rows and rounds, mark up PDF patterns, save PDFs from Ravelry and track time and yarn for knitting and crochet projects. The free Android app includes four calculators and manual backups. Pro adds extra counters, progress photos, activity charts and a home-screen widget for a one-time purchase.",
       offers: structuredOffers,
-      inLanguage: [
-        "en",
-        "fi",
-        "sv",
-        "da",
-        "nb",
-        "nl",
-        "de",
-        "fr",
-        "it",
-        "pt",
-        "pt-BR",
-        "es",
-      ],
+      inLanguage: APP_LANGUAGES.map(([code]) => code),
     },
   ],
 };
@@ -77,7 +65,7 @@ const jsonLd = {
 <PageLayout
   title="KnitTools: Knitting and Crochet Projects on Android"
   browserTitle="KnitTools: Knitting and Crochet Projects on Android"
-  description="KnitTools is an Android app for knitting and crochet projects with row and round counters, patterns, yarn, notes, photos, stats, Ravelry and a 14-day trial."
+  description="Count rows and rounds, mark up PDF patterns and track yarn and time with KnitTools for Android. Keep one active project free or try Pro for 14 days."
   canonicalPath="/"
   bodyClass="home"
 >
@@ -86,8 +74,6 @@ const jsonLd = {
     type="application/ld+json"
     data-pricing-schema={phase}
     data-pricing-rendered-at={renderedAtMs}
-    data-launch-offers={JSON.stringify(getStructuredOffers("launch"))}
-    data-permanent-offers={JSON.stringify(getStructuredOffers("permanent"))}
     set:html={JSON.stringify(jsonLd)}
   />
   <!-- Intro piilottaa heron osat ennen ensimmäistä piirtoa; home.ts ajaa sen.
@@ -96,6 +82,12 @@ const jsonLd = {
   <script is:inline data-csp-hash>
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
       document.documentElement.classList.add("intro");
+    document.addEventListener("DOMContentLoaded", () => {
+      if (document.documentElement.hasAttribute("data-intro-ready")) return;
+      document.documentElement.classList.remove("intro");
+      const video = document.getElementById("feature-video");
+      if (video?.dataset.poster) video.poster = video.dataset.poster;
+    });
   </script>
 
   <HomeHero phase={phase} />

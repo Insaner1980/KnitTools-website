@@ -4,7 +4,7 @@ description: "Sept méthodes pour suivre les rangs et les tours : distinguer ran
 category: "app-tools"
 categoryOrder: 2
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 tags:
   [
     "compter les rangs",
@@ -73,7 +73,7 @@ Supposons des diminutions aux rangs 15, 25, 35 et 45 : la première au rang 15, 
 
 L’historique des séances peut compléter le compteur, mais il décrit l’utilisation de l’application et la progression saisie. Il ne prouve pas que chaque rang a été tricoté ni que chaque appui était correct.
 
-KnitTools est en développement pour Android avec comptage manuel par appui, annulation des dernières modifications prises en charge du compteur principal, compteurs supplémentaires par projet et suivi des séances. L’annulation modifie le nombre enregistré, pas le tricot. Ces fonctions n’impliquent ni que des compteurs indépendants avancent ensemble ni que des rappels soient inclus.
+Dans KnitTools pour Android, tu comptes les rangs ou les tours en appuyant sur le compteur. La version gratuite te permet d’annuler le dernier appui, de consulter l’historique du compteur et de chronométrer une séance. Avec la version Pro, tu peux ajouter des compteurs et programmer des rappels qui s’affichent dans l’application aux rangs choisis.
 
 ## 7. Les approches combinées
 

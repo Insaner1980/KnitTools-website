@@ -2,7 +2,7 @@
 title: "Neulonta-ajan ja nopeuden seuraaminen"
 description: "Seuraa neulonta-aikaa sekuntikellolla, muistiinpanoilla tai sovelluksella. Laske vertailukelpoinen kerrosvauhti ja erota mitattu aika valmistumisarviosta."
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 category: app-tools
 categoryOrder: 7
 tags:
@@ -57,7 +57,9 @@ Projektisovellus voi pitää ajanoton ja kerroslaskurin samassa paikassa. Tarkis
 
 KnitTools-sovellusta kehitetään niin, että työskentelykertojen seuranta on [kerroslaskurin](/fi/artikkelit/kerrosten-seuraaminen-neuloessa/) yhteydessä. Nykyisessä toteutuksessa aloitat työskentelykerran itse, kirjaat laskurimuutokset neuloessasi ja lopuksi lopetat sekä tallennat tai hylkäät yhteenvedon. Historiaan jäävät projektin yhteyteen päivä, kesto ja laskurin alku- ja loppulukema. Laskurin napautukset eivät käynnistä ajanottoa tai tunnista aktiivista neulontaa.
 
-Jos haluat jättää tauon pois tästä seurannasta, lopeta ja tallenna työskentelykerta ja aloita uusi palatessasi. Tallennetun merkinnän voi poistaa historiasta; historia ei ole yleinen aikamerkintöjen muokkain. Pidä korjattu aika erillisessä muistiinpanossa, jos aloitus tai lopetus unohtui. Insights laskee tallennetuista kerroista kokonaisaikaa ja minuutteja kerrosta kohti. Luvut kuvaavat kirjauksia, eivät itsenäisesti havaittua neulontaa. Kaikkia kaavioita ei pidä olettaa ilmaistason ominaisuuksiksi.
+Jos haluat jättää tauon pois ajanotosta, lopeta ja tallenna työskentelykerta. Aloita uusi, kun palaat neuleen pariin. Voit poistaa tallennetun työskentelykerran historiasta. Jos unohdit käynnistää tai pysäyttää ajanoton, kirjaa korjattu aika erikseen.
+
+Sekä ilmaisversiossa että Prossa näet, paljonko aikaa olet käyttänyt kuhunkin projektiin. Näet myös keskimääräisen ajan kerrosta kohti, kun kaikilla valituilla työskentelykerroilla on laskettu kerroksia ja kerrosmäärä on kasvanut yhteensä. Jos mukana on kierroksia, toistoja tai vanhoja merkintöjä, joista laskentayksikkö puuttuu, kokeile rajata näkymää projektin tai ajanjakson mukaan. Aktiivisuuskaaviot ja peräkkäisten työskentelypäivien seuranta kuuluvat Prohon.
 
 ## Mitä data oikeasti kertoo
 

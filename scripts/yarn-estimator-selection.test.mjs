@@ -30,7 +30,7 @@ test("script extraction accepts HTML closing-tag variants without matching other
 
 // Execute the entire production initializer; fake geometry tests visibility
 // decisions only. Actual text fitting and wrapping require browser verification.
-function setup() {
+function setup(unavailableOption) {
   const element = () => ({
     children: [],
     text: "",
@@ -104,6 +104,7 @@ function setup() {
   };
   runInNewContext(script, {
     referenceQuantity,
+    yarnReferences,
     document: {
       querySelectorAll: () => [
         {
@@ -111,15 +112,19 @@ function setup() {
           getAttribute: (name) =>
             ({
               "data-references": JSON.stringify(
-                yarnReferences.map((r) => ({
-                  ...r,
-                  label: r.name + " / " + r.size,
-                  sizeLabel:
-                    r.size + " / " + r.dimensionsCm.join(" × ") + " cm",
-                  details: [r.basis, r.yarn, r.materials],
-                })),
+                Object.fromEntries(
+                  yarnReferences.map((r) => [
+                    r.id,
+                    {
+                      sizeLabel:
+                        r.size + " / " + r.dimensionsCm.join(" × ") + " cm",
+                      details: [r.basis, r.yarn, r.materials],
+                    },
+                  ]),
+                ),
               ),
               "data-unavailable": "No supported estimate",
+              "data-unavailable-option": unavailableOption,
               "data-meters-label": "meters",
               "data-yards-label": "yards",
               "data-lang": "en",
@@ -195,6 +200,17 @@ test("initial reference and project changes synchronize options and visible labe
   h.click();
   assert.equal(h.result.textContent, "No supported estimate");
   h.verify();
+});
+
+test("short Japanese options keep the full explanation in the result", () => {
+  const h = setup("該当なし");
+  h.project.change("ストール", "wrap");
+  for (const field of [h.pattern, h.size]) {
+    assert.equal(field.value, "");
+    assert.equal(field.selectedOptions[0].textContent, "該当なし");
+  }
+  h.click();
+  assert.equal(h.result.textContent, "No supported estimate");
 });
 
 test("every selector clears both supported results and unsupported feedback", () => {

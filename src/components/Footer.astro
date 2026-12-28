@@ -156,6 +156,11 @@ const gnomeText = describeKnit(lang, t("knittedGnome"), gnome);
     -webkit-mask: url("/logo.webp") center / contain no-repeat;
     mask: url("/logo.webp") center / contain no-repeat;
   }
+  /* Reuse the full logo on pages with an app CTA. Other pages need only its alpha channel. */
+  :global(.page-wrapper:not(:has(.app-cta))) .site-footer::after {
+    -webkit-mask-image: url("/images/footer-mask.webp");
+    mask-image: url("/images/footer-mask.webp");
+  }
   /* Tonttu istuu alatunnisteen yläreunalla jalat roikkuen. Se on omassa
      nollakorkeassa rivissään, koska alatunniste leikkaa sisältönsä
      (logoleima). Istumakohta on kuvan korkeudesta 64 %. */

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,7 +11,39 @@ const DEFAULT_URL_PARITY_REPORT = "reports/url-parity-audit.json";
 const DEFAULT_JSON_REPORT = "reports/seo-release-gate.json";
 const DEFAULT_MARKDOWN_REPORT = "reports/seo-release-gate.md";
 
-export function buildReleaseGate({ liveSeo, localSeo, urlParity }) {
+// SHA-256 of the sorted absolute preview URLs approved in LOCALIZATION.md,
+// with a newline after every URL. Never derive this from the build under test.
+const LOCALIZATION_ADDITIONS_HASH =
+  "13168308046174800708026e9ede1207f1cde1dc1cba7b824152a34437bd5d9b";
+
+function matchesLocalizationRelease(localSeo, liveSeo, parity) {
+  const urls = parity.addedLocally;
+  return (
+    parity.siteUrl === "https://knittoolsapp.com" &&
+    parity.liveCount === 411 &&
+    parity.shared === 411 &&
+    parity.localCount === 717 &&
+    parity.removedFromLocal?.length === 0 &&
+    parity.errors === 0 &&
+    parity.warnings === 0 &&
+    liveSeo.summary?.sitemapUrls === 411 &&
+    liveSeo.summary.pagesScanned === 411 &&
+    localSeo.summary?.sitemapUrls === 717 &&
+    localSeo.summary.pagesScanned === 718 &&
+    Array.isArray(urls) &&
+    urls.length === 306 &&
+    createHash("sha256")
+      .update([...urls].sort().join("\n") + "\n")
+      .digest("hex") === LOCALIZATION_ADDITIONS_HASH
+  );
+}
+
+export function buildReleaseGate({
+  liveSeo,
+  localSeo,
+  urlParity,
+  localizationRelease = false,
+}) {
   const blockers = [];
   const localIssues = localSeo.issues ?? [];
   const liveIssues = liveSeo.issues ?? [];
@@ -62,7 +95,19 @@ export function buildReleaseGate({ liveSeo, localSeo, urlParity }) {
     });
   }
 
-  if ((urlParity.warnings ?? 0) > 0 || urlParity.addedLocally?.length > 0) {
+  if (localizationRelease) {
+    if (!matchesLocalizationRelease(localSeo, liveSeo, urlParity)) {
+      blockers.push({
+        code: "localization-release-mismatch",
+        count: 1,
+        message:
+          "Expected the 411 existing URLs and exactly the 306 approved additions from the six-language release.",
+      });
+    }
+  } else if (
+    (urlParity.warnings ?? 0) > 0 ||
+    urlParity.addedLocally?.length > 0
+  ) {
     blockers.push({
       code: "url-parity-additions",
       count: urlParity.addedLocally?.length ?? urlParity.warnings,
@@ -75,6 +120,7 @@ export function buildReleaseGate({ liveSeo, localSeo, urlParity }) {
 
   return {
     blockers,
+    ...(localizationRelease && { localizationRelease: true }),
     deployPendingLiveIssues,
     generatedAt: new Date().toISOString(),
     readyForBatchDeploy: status === "pass",
@@ -104,7 +150,9 @@ export function buildReleaseGate({ liveSeo, localSeo, urlParity }) {
 
 export function buildReleaseGateMarkdown(result) {
   const lines = [
-    "# SEO Release Gate",
+    result.localizationRelease
+      ? "# SEO Release Gate – Localization release"
+      : "# SEO Release Gate",
     "",
     `Generated: ${result.generatedAt}`,
     "",
@@ -164,9 +212,11 @@ export function runReleaseGate({
   localSeoReport = DEFAULT_LOCAL_SEO_REPORT,
   markdownReport = DEFAULT_MARKDOWN_REPORT,
   strict = false,
+  localizationRelease = false,
   urlParityReport = DEFAULT_URL_PARITY_REPORT,
 } = {}) {
   const result = buildReleaseGate({
+    localizationRelease,
     liveSeo: readJson(liveSeoReport),
     localSeo: readJson(localSeoReport),
     urlParity: readJson(urlParityReport),
@@ -216,6 +266,8 @@ function parseArgs(argv) {
     const arg = argv[index];
     if (arg === "--strict") {
       options.strict = true;
+    } else if (arg === "--localization-release") {
+      options.localizationRelease = true;
     } else if (arg === "--local-seo") {
       options.localSeoReport = argv[++index];
     } else if (arg === "--live-seo") {
@@ -232,9 +284,12 @@ function parseArgs(argv) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const result = runReleaseGate(parseArgs(process.argv.slice(2)));
+  const options = parseArgs(process.argv.slice(2));
+  const result = runReleaseGate(options);
   console.log(
     `SEO release gate ${result.status}: ${result.blockers.length} blockers, ${result.deployPendingLiveIssues.length} deploy-pending live issues.`,
   );
-  console.log(`Reports: ${DEFAULT_JSON_REPORT}, ${DEFAULT_MARKDOWN_REPORT}`);
+  console.log(
+    `Reports: ${options.jsonReport ?? DEFAULT_JSON_REPORT}, ${options.markdownReport ?? DEFAULT_MARKDOWN_REPORT}`,
+  );
 }

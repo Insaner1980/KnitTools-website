@@ -2,7 +2,7 @@
 title: "Så följer du din sticktid och hastighet"
 description: "Följ sticktid med stoppur, anteckningar eller en projektapp. Räkna ut jämförbara varv per timme och skilj uppmätt tid från uppskattad tid till färdigt plagg."
 publishDate: 2026-05-01
-updatedDate: 2026-10-18
+updatedDate: 2026-12-22
 category: app-tools
 categoryOrder: 7
 tags:
@@ -58,7 +58,9 @@ En projektapp kan samla tidtagning och varvräkning. Kontrollera vad appen spara
 
 KnitTools-appen utvecklas med arbetspass vid [varvräknaren](/sv/artiklar/halla-koll-pa-varv-nar-du-stickar/). I den nuvarande implementationen startar du själv ett pass, registrerar räknarändringar medan du arbetar och stoppar sedan passet för att spara eller kasta sammanfattningen. Historiken behåller datum, tid samt räknarens start- och slutvärde i projektet. Tryck på räknaren startar inte tidtagningen och känner inte av aktiv stickning.
 
-För att lämna en paus utanför tiden avslutar och sparar du passet och startar ett nytt när du återvänder. Ett sparat pass kan raderas ur historiken, men historiken är ingen allmän redigerare för tidsuppgifter. Spara en rättad anteckning separat om du glömt start eller stopp. Insights använder sparade pass för total tid och minuter per varv. Siffrorna bygger på registreringarna, inte på oberoende upptäckt av stickning. Utgå inte från att alla diagram ingår i gratisnivån.
+Vill du räkna bort en paus avslutar du passet och sparar det. Starta ett nytt när du fortsätter. Du kan ta bort ett sparat pass ur historiken. Om du glömde att starta eller stoppa tidtagningen kan du anteckna den rättade tiden separat.
+
+Både gratisversionen och Pro visar tiden per projekt. Insights visar också minuter per varv om du har räknat varv under alla valda pass och antalet varv har ökat totalt. Om urvalet innehåller rundor, upprepningar eller äldre pass utan sparad enhet kan du filtrera på projekt eller tidsperiod. Aktivitetsdiagram och statistik över hur många dagar i rad du har stickat ingår i Pro.
 
 ## Vad datan faktiskt berättar
 

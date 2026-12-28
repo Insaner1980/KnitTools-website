@@ -3,6 +3,7 @@ import GooglePlayBadge from "../GooglePlayBadge.astro";
 import RegionalPrice from "../RegionalPrice.astro";
 import HomeDevice from "./HomeDevice.astro";
 import HomeWordmark from "./HomeWordmark.astro";
+import { videoUrl } from "../../lib/videoUrl";
 import { getPricePhase, type LaunchPhase } from "../../config/pricing";
 
 interface Props {
@@ -40,11 +41,9 @@ const { phase } = Astro.props;
         />
         <HomeDevice
           videoId="reel"
-          src="/media/home/hero-reel-light.mp4"
-          poster="/media/home/hero-reel-light.webp"
-          preload="auto"
-          aspect="720 / 1416"
-          label="Short demo of KnitTools: projects, row counter, pattern reading line, yarn estimator and insights."
+          src={videoUrl("/media/home/hero-showcase.mp4")}
+          poster="/media/home/hero-showcase.webp"
+          label="Open a project, count rows, follow knitting and crochet charts, check your yarn, estimate skeins and review progress photos and time spent crafting."
         />
       </div>
 
@@ -61,8 +60,8 @@ const { phase } = Astro.props;
             ></button
           >
         </div>
-        <h2 id="cap-title">Projects</h2>
-        <p id="cap-text">Every project keeps its row, pattern and yarn.</p>
+        <h2 id="cap-title">Your projects</h2>
+        <p id="cap-text">See where you left off on each project.</p>
         <div class="segments" id="segments"></div>
       </div>
     </div>
